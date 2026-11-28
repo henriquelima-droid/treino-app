@@ -4,7 +4,7 @@ android {
     namespace = "br.com.treinohg.app"
     compileSdk = rootProject.ext.compileSdkVersion
     defaultConfig {
-        applicationId "br.com.treinohg.app"
+        applicationId(System.getenv("PLAY_APP_ID") ?: "br.com.treinohg.app")
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
         versionCode((System.getenv("APP_BUILD") ?: System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInteger())
@@ -17,6 +17,12 @@ android {
         }
     }
     signingConfigs {
+        play {
+            storeFile file(System.getenv("PLAY_KEYSTORE") ?: 'treinohg.keystore')
+            storePassword System.getenv("PLAY_KEYSTORE_PASS") ?: 'treinohg123'
+            keyAlias System.getenv("PLAY_KEY_ALIAS") ?: 'treinohg'
+            keyPassword System.getenv("PLAY_KEY_PASS") ?: 'treinohg123'
+        }
         treino {
             storeFile file('treinohg.keystore')
             storePassword 'treinohg123'
@@ -29,7 +35,7 @@ android {
             signingConfig signingConfigs.treino
         }
         release {
-            signingConfig signingConfigs.treino
+            signingConfig(System.getenv("PLAY_KEYSTORE") ? signingConfigs.play : signingConfigs.treino)
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android.txt'), 'proguard-rules.pro'
         }

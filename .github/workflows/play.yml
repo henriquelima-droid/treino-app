@@ -1,0 +1,84 @@
+name: Build Play Store (AAB)
+
+# Gera o pacote .aab assinado com a chave de upload, para enviar ao Google Play Console.
+# Rode manualmente em Actions > "Build Play Store (AAB)" > Run workflow.
+on:
+  workflow_dispatch:
+    inputs:
+      version_name:
+        description: "Versão exibida na loja (ex.: 1.1.0)"
+        required: true
+        default: "1.1.0"
+
+permissions:
+  contents: write
+
+env:
+  PLAY_APP_ID: com.growupfitness.app
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Conferir segredos
+        env:
+          K: ${{ secrets.PLAY_KEYSTORE_B64 }}
+        run: |
+          if [ -z "$K" ]; then echo "::error::Falta o segredo PLAY_KEYSTORE_B64 (veja o guia de publicação)"; exit 1; fi
+          grep -q "\"package_name\": \"$PLAY_APP_ID\"" android/app/google-services.json || { echo "::error::O google-services.json ainda não tem o app $PLAY_APP_ID. Cadastre o app Android no Firebase e substitua o arquivo."; exit 1; }
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Versão Play (sem atualizador próprio, links da loja)
+        run: |
+          sed -i "s#<head>#<head><script>window.GU_PLAY='$PLAY_APP_ID'</script>#" www/index.html
+          grep -c "GU_PLAY" www/index.html
+
+      - name: Sync web app into Android project
+        run: npx cap sync android
+
+      - name: Permissões exigidas pela Play
+        run: |
+          M=android/app/src/main/AndroidManifest.xml
+          sed -i '/android.permission.USE_EXACT_ALARM/d' $M
+          sed -i 's#<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" android:maxSdkVersion="32" />#<uses-permission android:name="android.permission.SCHEDULE_EXACT_ALARM" />#' $M
+          grep -o 'uses-permission[^/]*' $M
+
+      - name: Build AAB
+        working-directory: android
+        env:
+          PLAY_KEYSTORE_B64: ${{ secrets.PLAY_KEYSTORE_B64 }}
+          PLAY_KEYSTORE_PASS: ${{ secrets.PLAY_KEYSTORE_PASS }}
+          PLAY_KEY_PASS: ${{ secrets.PLAY_KEYSTORE_PASS }}
+          PLAY_KEY_ALIAS: growup-upload
+          APP_BUILD: ${{ github.run_number }}0
+          APP_VERSION_NAME: ${{ inputs.version_name }}
+        run: |
+          echo "$PLAY_KEYSTORE_B64" | base64 -d > $RUNNER_TEMP/upload.jks
+          export PLAY_KEYSTORE=$RUNNER_TEMP/upload.jks
+          chmod +x gradlew
+          ./gradlew bundleRelease --no-daemon --stacktrace
+          rm -f $RUNNER_TEMP/upload.jks
+
+      - name: Rename
+        run: cp android/app/build/outputs/bundle/release/app-release.aab GrowUp-play-${{ inputs.version_name }}.aab
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GrowUp-play-aab
+          path: GrowUp-play-*.aab
