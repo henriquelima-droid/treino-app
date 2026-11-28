@@ -1774,7 +1774,7 @@ function render(){ensureTick();
   else{if(ui.tab==='workout'||ui.tab==='editor')ui.tab='home';
     const body=pageBody;
     h=`<div class="wrap tab-${esc(ui.tab)}">${topBar()}${S.active?activeBanner():''}`+body()+`</div>`+navBar();}
-  $('#app').innerHTML=h;
+  $('#app').innerHTML=h;if(ui.tab==='social'&&typeof socImgSync==='function')socImgSync();
   if(ui._lt!==ui.tab){const w=$('#app .wrap');if(w){w.classList.add('enter');if(ui._lt&&PROFILE_PAGES.includes(ui._lt)&&ui.tab==='profile')w.classList.add('back');}ui._lt=ui.tab;}
   if(!(ui.tab==='workout'&&S.active)&&!T)$('#timerbar').classList.add('hidden');
   hydrate();
@@ -2589,7 +2589,7 @@ function statusBarTheme(){const P=CP();if(!P.StatusBar)return;const light=themeR
 const UPD_REPO='henriquelima-droid/treino-app';
 let UPD=null,APPV=null;
 async function appVersion(){if(APPV)return APPV;const P=CP();try{if(P.App&&P.App.getInfo){const i=await P.App.getInfo();APPV={version:i.version,build:parseInt(i.build,10)||0};}}catch(e){}return APPV;}
-async function checkUpdate(force){if(!NATIVE)return null;const v=await appVersion();if(!v)return null;
+async function checkUpdate(force){if(!NATIVE||window.GU_PLAY)return null;const v=await appVersion();if(!v)return null;
   const c=S.prefs.updCache;
   if(!force&&c&&c.build>v.build){UPD=c;return UPD;}
   if(!force&&c&&Date.now()-(S.prefs.updChecked||0)<30*60e3){UPD=null;return null;}
@@ -2612,7 +2612,7 @@ function updModal(){if(!UPD)return;const cur=APPV?'v'+APPV.version:'';
     {l:L('Baixar e instalar','Download & install'),c:'primary',fn:()=>{const u=UPD.url;closeModal();location.href=u;}}]);}
 function appCard(){if(!NATIVE)return '';const v=APPV?'v'+APPV.version:'—';
   return `<div class="card"><div class="hd" style="font-size:19px">${L('Aplicativo','App')}</div><div class="sub" style="margin:4px 0 10px">${L('Versão instalada','Installed version')}: <b style="color:var(--tx)">${esc(v)}</b>${UPD?` · <span style="color:var(--redTx)">${esc(UPD.tag)} ${L('disponível','available')}</span>`:''}</div>
-   ${UPD?`<button class="btn primary block" data-act="updinfo">${L('Instalar ','Install ')}${esc(UPD.tag)}</button>`:`<button class="btn block" data-act="updcheck">${L('Verificar atualizações','Check for updates')}</button>`}</div>`;}
+   ${window.GU_PLAY?'':UPD?`<button class="btn primary block" data-act="updinfo">${L('Instalar ','Install ')}${esc(UPD.tag)}</button>`:`<button class="btn block" data-act="updcheck">${L('Verificar atualizações','Check for updates')}</button>`}</div>`;}
 
 /* ---------- passos e saúde: Health Connect (relógio + celular) ou sensor do celular ---------- */
 let LSH='treinoapp:health:v1';
@@ -3637,7 +3637,8 @@ function hydrateVids(){document.querySelectorAll('video[data-vid]').forEach(asyn
   const u=await loadVid(v.dataset.vid);v.src=u;v.muted=vMuted();
   try{await v.play();}catch(e){v.muted=true;try{await v.play();}catch(e2){}}vIcons();});}
 Object.assign(A,{vmute:b=>{const v=b.parentElement.querySelector('video');const m=v?!v.muted:!vMuted();S.prefs.vidMute=m;persist('prefs');document.querySelectorAll('video[data-vid]').forEach(x=>{x.muted=m;});if(v&&v.paused)v.play().catch(()=>{});vIcons();}});
-function exThumb(id,size){size=size||44;if(hasVid(id))return `<video class="exthumb vthumb ${id==='cadeira-extensora'?'vr':''}" data-tvid="${id}" poster="img/vid/${id}.jpg" muted loop playsinline preload="none" disablepictureinpicture style="width:${size}px;height:${size}px;object-fit:cover"></video>`;if(EXST.has(id))return `<img class="exthumb" src="img/ex/${id}-s.jpg" alt="" style="width:${size}px;height:${size}px" loading="lazy">`;if(hasImg(id))return `<img class="exthumb" src="img/ex/${id}-0.jpg" alt="" style="width:${size}px;height:${size}px" loading="lazy">`;
+const THS=new Set(["abdominal-bicicleta", "abdominal-infra", "abdominal-maquina", "abdominal-polia", "abducao-elastico", "abducao-polia", "abdutora", "aducao-elastico", "aducao-polia", "afundo", "afundo-elastico", "afundo-pc", "afundo-smith", "agachamento", "agachamento-bulgaro", "agachamento-frontal", "agachamento-goblet", "agachamento-isometrico", "agachamento-livre-pc", "agachamento-profundo", "agachamento-smith", "agachamento-sumo", "agachamento-sumo-cinto", "agachamento-sumo-pc", "air-bike", "ao-redor-mundo-kb", "barra-fixa", "barra-fixa-assistida", "barra-fixa-supinada", "bicicleta-pernas-elevadas", "bike-ergometrica", "bike-horizontal", "boxe", "bulgaro-halter", "bulgaro-pc", "cadeira-adutora", "cadeira-extensora", "cadeira-flexora", "caminhada", "cd-outro", "chest-press", "chest-press-inclinado", "ciclismo", "coice-solo", "corrida", "crossover", "crossover-alto", "crossover-baixo-alto", "crucifixo-baixo-cabo", "crucifixo-elastico", "crucifixo-halteres", "crucifixo-inverso", "crucifixo-inverso-apoio", "crucifixo-inverso-halteres", "crucifixo-maquina", "dead-bug", "desenvolvimento-barra", "desenvolvimento-elastico", "desenvolvimento-halteres", "desenvolvimento-maquina", "elevacao-joelhos-barra", "elevacao-lateral", "elevacao-lateral-elastico", "elevacao-lateral-polia", "elevacao-lateral-unilateral", "elevacao-pernas", "elevacao-pernas-paralelas", "eliptico", "encolhimento", "escada-andares", "escada-degraus", "esteira", "extensao-panturrilha", "face-pull", "flexao", "flexao-declinada", "flexao-inclinada", "flexao-joelhos", "flexao-pike", "flexora-elastico", "gluteo-elastico", "gluteo-polia", "good-morning", "good-morning-elastico", "hack", "hidrante", "hiit", "hip-thrust", "hip-thrust-maquina", "hip-thrust-smith", "hip-thrust-unilateral", "hiperextensao", "hollow-rock", "kb-swing", "leg-press", "mesa-flexora", "natacao", "nordico", "pallof", "panturrilha-halter", "panturrilha-leg", "panturrilha-pe", "panturrilha-pe-pc", "panturrilha-sentada", "panturrilha-unilateral", "panturrilha-unilateral-pc", "paralelas", "passada-caminhando-pc", "patinacao", "peck-deck", "pistol-assistido", "ponte-gluteo", "ponte-gluteo-parcial", "ponte-gluteo-pc", "ponte-gluteo-solo", "prancha", "prancha-lateral", "pular-corda", "pull-apart", "pulldown-braco-estendido", "pullover-halter", "puxada-aberta", "puxada-ajoelhada-elastico", "puxada-elastico", "puxada-escapular", "puxada-maquina", "puxada-neutra", "puxada-unilateral", "rack-pull", "remada-apoiada", "remada-baixa", "remada-cavalinho", "remada-curvada", "remada-elastico", "remada-invertida", "remada-maquina", "remada-sentada-aberta", "remada-sentada-barra", "remada-sentada-maquina", "remada-unilateral", "remo-maquina", "roda-abdominal", "rosca-alternada", "rosca-direta", "rosca-elastico", "rosca-inclinada", "rosca-martelo", "rosca-polia", "rosca-scott", "rosca-scott-halter", "rosca-scott-maquina", "rosca-w", "sissy", "ski-erg", "spinning", "sprints", "step-up", "step-up-pc", "stiff", "stiff-halteres", "superman", "supino-halteres", "supino-inclinado-barra", "supino-inclinado-halteres", "supino-inclinado-maquina", "supino-inclinado-smith", "supino-isolateral", "supino-reto", "supino-smith", "terra", "terra-pernas-estendidas", "terra-sumo", "triceps-banco", "triceps-barra-v", "triceps-chao", "triceps-corda", "triceps-elastico", "triceps-frances-barra", "triceps-frances-halter", "triceps-frances-polia", "triceps-halter", "triceps-paralela", "triceps-pulley-barra", "triceps-testa", "triceps-testa-halter", "triceps-testa-w", "trilha"]);
+function exThumb(id,size){size=size||44;if(THS.has(id))return `<img class="exthumb ${id==='cadeira-extensora'?'vr':''}" src="img/th/${id}.webp" alt="" style="width:${size}px;height:${size}px" loading="lazy" decoding="async">`;if(hasVid(id))return `<video class="exthumb vthumb ${id==='cadeira-extensora'?'vr':''}" data-tvid="${id}" poster="img/vid/${id}.jpg" muted loop playsinline preload="none" disablepictureinpicture style="width:${size}px;height:${size}px;object-fit:cover"></video>`;if(EXST.has(id))return `<img class="exthumb" src="img/ex/${id}-s.jpg" alt="" style="width:${size}px;height:${size}px" loading="lazy">`;if(hasImg(id))return `<img class="exthumb" src="img/ex/${id}-0.jpg" alt="" style="width:${size}px;height:${size}px" loading="lazy">`;
   const x=XL[id];if(x&&x.pat==='cardio'&&typeof cdIconFor==='function')return cdIconFor(id,size);return `<span class="exthumb mm" style="width:${size}px;height:${size}px">${x?avatarSVG({mini:1,hi:{p:x.mp,s:x.ms},view:muscleView(x.mp)}):svgSz(IC.dumb,size*0.55)}</span>`;}
 
 /* ---------- avatar 2D (provador) e mapa muscular ---------- */
@@ -4390,7 +4391,8 @@ Object.assign(ES,{"Divisão ABC": "División ABC", "Divisão ABCD": "División A
 
 /* ---------- conta e backup na nuvem (Firebase) ---------- */
 const FBCFG=(()=>{const a={"apiKey": "AIzaSyBT8IMAgpmwPX1CBkbY8qQmPvndp7mhmmc", "authDomain": "grow-up-ded86.firebaseapp.com", "projectId": "grow-up-ded86", "storageBucket": "grow-up-ded86.firebasestorage.app", "messagingSenderId": "209647298910", "appId": "1:209647298910:android:23db17e2e551bf63e147cf"},w={"apiKey": "AIzaSyAZazybRfu-aDR1IY4WhYZAw89cVsQJ28g", "authDomain": "grow-up-ded86.firebaseapp.com", "projectId": "grow-up-ded86", "storageBucket": "grow-up-ded86.firebasestorage.app", "messagingSenderId": "209647298910", "appId": "1:209647298910:web:8086921339988cd4e147cf"};return NATIVE?a:(w||a);})();
-const APK_URL='https://github.com/henriquelima-droid/treino-app/releases/latest/download/GrowUp.apk';
+const PLAY=!!window.GU_PLAY;const PLAY_URL='https://play.google.com/store/apps/details?id='+(window.GU_PLAY||'');
+const APK_URL=PLAY?PLAY_URL:'https://github.com/henriquelima-droid/treino-app/releases/latest/download/GrowUp.apk';
 const WEB_URL='https://henriquelima-droid.github.io/treino-app/';
 const CL={ready:false,user:null,busy:false,dirty:false,t:null,meta:null};
 let FB=null,fbApp=null,fbAuth=null,fbDb=null,fbInitP=null;
@@ -4523,7 +4525,7 @@ async function cloudDelete(){const guestFree=!slotHasData('local');
    <p class="sub" style="margin-top:8px">${L('E os dados deste aparelho (treinos, medidas e fotos)?','And the data on this device (workouts, measurements, photos)?','¿Y los datos de este dispositivo (entrenos, medidas y fotos)?')}</p>`,
   [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal}].concat(guestFree?[{l:L('Manter sem conta','Keep without account','Mantener sin cuenta'),fn:()=>{closeModal();doDelete(true);}}]:[]).concat([{l:L('Apagar tudo','Delete all','Borrar todo'),c:'primary',fn:()=>{closeModal();doDelete(false);}}]));}
 async function doDelete(keepLocal){toast(L('Excluindo…','Deleting…','Eliminando…'));const uid=CL.user.uid;CL.switching=true;
-  try{if(typeof socWipe==='function')await socWipe();
+  try{if(typeof coachWipe==='function')await coachWipe();if(typeof socWipe==='function')await socWipe();
     await delChunks(uid);
     await FB.deleteDoc(FB.doc(fbDb,'users',uid,'private','backup')).catch(()=>{});if(CL.code)await FB.deleteDoc(FB.doc(fbDb,'codes',CL.code)).catch(()=>{});await FB.deleteDoc(FB.doc(fbDb,'users',uid)).catch(()=>{});
     await FB.deleteUser(fbAuth.currentUser);
@@ -4704,7 +4706,8 @@ const SV=()=>ui.sv||(ui.sv={v:'feed'});
 function socGo(v,id,extra){ui.sv=Object.assign({v,id:id||null},extra||{});render();window.scrollTo(0,0);}
 function socStop(){SOC.un.forEach(f=>{try{f();}catch(e){}});Object.values(SOC.uu).forEach(f=>{try{f();}catch(e){}});Object.assign(SOC,{on:false,uid:null,fr:[],friends:[],users:{},posts:[],msgs:[],ch:[],un:[],uu:{}});}
 function socStart(){if(!logged()||SOC.on&&SOC.uid===CL.user.uid)return;socStop();const me=CL.user.uid;SOC.on=true;SOC.uid=me;const q=FB.query,w=FB.where,c=n=>FB.collection(fbDb,n);
-  const upd=()=>{if(ui.tab==='social')softRender();else{const n=$('.bnav');if(n)n.outerHTML=navBar();}};
+  const upd=()=>{clearTimeout(SOC.ut);SOC.ut=setTimeout(()=>{if(ui.tab==='social')softRender();else{const n=$('.bnav');if(n)n.outerHTML=navBar();}},150);};
+  setTimeout(()=>{if(SOC.on)loadSug();},4000);
   SOC.un.push(FB.onSnapshot(q(c('friendships'),w('members','array-contains',me)),sn=>{SOC.fr=sn.docs.map(d=>Object.assign({id:d.id},d.data()));
     SOC.friends=SOC.fr.filter(f=>f.status==='accepted').map(f=>f.members.find(x=>x!==me));
     SOC.friends.forEach(fid=>{if(SOC.uu[fid])return;SOC.uu[fid]=FB.onSnapshot(FB.doc(fbDb,'users',fid),d=>{if(d.exists())SOC.users[fid]=d.data();upd();},()=>{});});
@@ -4735,7 +4738,10 @@ const trainedToday=uid=>uid===SOC.uid?S.sessions.some(s=>s.type==='workout'&&s.d
 /* imagens das publicações: carregadas sob demanda e guardadas no aparelho */
 async function postImg(pid){if(SOC.img[pid])return SOC.img[pid];if(SOC.imgP[pid])return SOC.imgP[pid];
   SOC.imgP[pid]=(async()=>{let d=await getImg('pi-'+pid);if(!d){try{const x=await FB.getDoc(FB.doc(fbDb,'pimg',pid));if(x.exists()){d=x.data().d;putImg('pi-'+pid,d,{});}}catch(e){}}if(d)SOC.img[pid]=d;delete SOC.imgP[pid];return d;})();return SOC.imgP[pid];}
-function socHydrate(){reelHydrate();document.querySelectorAll('[data-pimg]').forEach(async el=>{if(el.dataset.ok)return;const d=await postImg(el.dataset.pimg);if(d){el.style.backgroundImage=`url("${d}")`;el.dataset.ok='1';el.classList.add('ld');}});}
+/* imagens já baixadas entram na hora (sem piscar a cada atualização); as outras só quando chegam perto da tela */
+function socImgSync(){document.querySelectorAll('[data-pimg]:not([data-ok])').forEach(el=>{const d=SOC.img[el.dataset.pimg];if(d){el.style.backgroundImage=`url("${d}")`;el.dataset.ok='1';el.classList.add('ld');}});}
+const PIO=('IntersectionObserver' in window)?new IntersectionObserver(es=>es.forEach(async en=>{if(!en.isIntersecting)return;const el=en.target;PIO.unobserve(el);const d=await postImg(el.dataset.pimg);if(d&&el.isConnected){el.style.backgroundImage=`url("${d}")`;el.dataset.ok='1';el.classList.add('ld');}}),{rootMargin:'600px 300px'}):null;
+function socHydrate(){reelHydrate();socImgSync();document.querySelectorAll('[data-pimg]:not([data-ok]):not([data-io])').forEach(async el=>{if(PIO){el.dataset.io='1';PIO.observe(el);return;}const d=await postImg(el.dataset.pimg);if(d){el.style.backgroundImage=`url("${d}")`;el.dataset.ok='1';el.classList.add('ld');}});}
 
 const findPost=id=>SOC.posts.find(x=>x.id===id)||(SOC.extra||{})[id];
 /* ---------- página ---------- */
@@ -5078,8 +5084,9 @@ async function setPublic(on){const me=SOC.uid;S.profile.pub=on;persist('profile'
     toast(on?L('Agora outros usuários podem te encontrar','Other users can now find you','Ahora otros usuarios pueden encontrarte'):L('Você não aparece mais nas sugestões','You no longer appear in suggestions','Ya no apareces en las sugerencias'));}
   catch(e){toast(cErr(e));}}
 const SUG={list:null,at:0,busy:false,pp:{},ppPosts:{}};
-async function loadSug(force){if(SUG.busy||(!force&&SUG.list&&Date.now()-SUG.at<120000))return;SUG.busy=true;
-  try{const sn=await FB.getDocs(FB.query(FB.collection(fbDb,'pubprofiles'),FB.limit(60)));SUG.list=sn.docs.map(d=>Object.assign({uid:d.id},d.data()));SUG.at=Date.now();}catch(e){SUG.list=SUG.list||[];}
+async function loadSug(force){if(!SUG.list&&!SUG.cached){SUG.cached=1;try{const c=await idbGet('sug:'+SOC.uid);if(c&&!SUG.list){const o=JSON.parse(c);SUG.list=o.l;SUG.at=o.at||0;if(ui.tab==='social')softRender();}}catch(e){}}
+  if(SUG.busy||(!force&&SUG.list&&Date.now()-SUG.at<600000))return;SUG.busy=true;
+  try{const sn=await FB.getDocs(FB.query(FB.collection(fbDb,'pubprofiles'),FB.limit(60)));SUG.list=sn.docs.map(d=>Object.assign({uid:d.id},d.data()));SUG.at=Date.now();try{idbPut('sug:'+SOC.uid,JSON.stringify({l:SUG.list,at:SUG.at}));}catch(e){}}catch(e){SUG.list=SUG.list||[];}
   SUG.busy=false;if(ui.tab==='social')softRender();}
 /* ordem: quem treinou nos últimos 7 dias, nível de jogo parecido e constância */
 function sugScore(u,my){const t=today();let s=0;if(u.last&&u.last>=addD(t,-7))s+=4;else if(u.last&&u.last>=addD(t,-30))s+=1.5;
@@ -5371,7 +5378,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261127.1747";
+const BUILD_AT="261128.1350";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
@@ -5979,6 +5986,12 @@ function proBodyHtml(l,sh,imp){const canEd=l.perms&&l.perms.body==='edit';let h=
   const w=latest('waist'),ht=num(sh.profile&&sh.profile.altura);if(w&&ht){const r=w.waist/ht;h+=`<div class="note-box">${L('Relação cintura/altura: ','Waist-to-height ratio: ','Relación cintura/altura: ')}<b style="color:var(--tx)">${fmtN(r,2)}</b> · ${r<0.5?L('abaixo de 0,5 (faixa saudável)','below 0.5 (healthy range)','por debajo de 0,5 (rango saludable)'):L('meta: abaixo de 0,5','goal: below 0.5','meta: por debajo de 0,5')}</div>`;}
   return h+`</div>`;}
 Object.assign(A,{almsel:b=>{PRO.msSel=b.dataset.v;render();}});
+
+/* exclusão de conta: remove vínculos (como aluno e como personal), dados compartilhados e solicitação de personal */
+async function coachWipe(){if(!logged())return;const me=CL.user.uid;
+  for(const f of ['student','pro']){try{const sn=await FB.getDocs(FB.query(C_('links'),FB.where(f,'==',me)));
+    for(const d of sn.docs)await unlink(Object.assign({id:d.id},d.data()),true);}catch(e){}}
+  await FB.deleteDoc(D_('proReqs',me)).catch(()=>{});}
 
 /* ---------- boot ---------- */
 ensureTick();/* o cronômetro não pode depender do restante da abertura dar certo */
