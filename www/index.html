@@ -2587,7 +2587,7 @@ function statusBarTheme(){const P=CP();if(!P.StatusBar)return;const light=themeR
 const UPD_REPO='henriquelima-droid/treino-app';
 let UPD=null,APPV=null;
 async function appVersion(){if(APPV)return APPV;const P=CP();try{if(P.App&&P.App.getInfo){const i=await P.App.getInfo();APPV={version:i.version,build:parseInt(i.build,10)||0};}}catch(e){}return APPV;}
-async function checkUpdate(force){if(!NATIVE)return null;const v=await appVersion();if(!v)return null;
+async function checkUpdate(force){if(!NATIVE||window.GU_PLAY)return null;const v=await appVersion();if(!v)return null;
   const c=S.prefs.updCache;
   if(!force&&c&&c.build>v.build){UPD=c;return UPD;}
   if(!force&&c&&Date.now()-(S.prefs.updChecked||0)<30*60e3){UPD=null;return null;}
@@ -2610,7 +2610,7 @@ function updModal(){if(!UPD)return;const cur=APPV?'v'+APPV.version:'';
     {l:L('Baixar e instalar','Download & install'),c:'primary',fn:()=>{const u=UPD.url;closeModal();location.href=u;}}]);}
 function appCard(){if(!NATIVE)return '';const v=APPV?'v'+APPV.version:'—';
   return `<div class="card"><div class="hd" style="font-size:19px">${L('Aplicativo','App')}</div><div class="sub" style="margin:4px 0 10px">${L('Versão instalada','Installed version')}: <b style="color:var(--tx)">${esc(v)}</b>${UPD?` · <span style="color:var(--redTx)">${esc(UPD.tag)} ${L('disponível','available')}</span>`:''}</div>
-   ${UPD?`<button class="btn primary block" data-act="updinfo">${L('Instalar ','Install ')}${esc(UPD.tag)}</button>`:`<button class="btn block" data-act="updcheck">${L('Verificar atualizações','Check for updates')}</button>`}</div>`;}
+   ${window.GU_PLAY?'':UPD?`<button class="btn primary block" data-act="updinfo">${L('Instalar ','Install ')}${esc(UPD.tag)}</button>`:`<button class="btn block" data-act="updcheck">${L('Verificar atualizações','Check for updates')}</button>`}</div>`;}
 
 /* ---------- passos e saúde: Health Connect (relógio + celular) ou sensor do celular ---------- */
 let LSH='treinoapp:health:v1';
@@ -4388,7 +4388,8 @@ Object.assign(ES,{"Divisão ABC": "División ABC", "Divisão ABCD": "División A
 
 /* ---------- conta e backup na nuvem (Firebase) ---------- */
 const FBCFG=(()=>{const a={"apiKey": "AIzaSyBT8IMAgpmwPX1CBkbY8qQmPvndp7mhmmc", "authDomain": "grow-up-ded86.firebaseapp.com", "projectId": "grow-up-ded86", "storageBucket": "grow-up-ded86.firebasestorage.app", "messagingSenderId": "209647298910", "appId": "1:209647298910:android:23db17e2e551bf63e147cf"},w={"apiKey": "AIzaSyAZazybRfu-aDR1IY4WhYZAw89cVsQJ28g", "authDomain": "grow-up-ded86.firebaseapp.com", "projectId": "grow-up-ded86", "storageBucket": "grow-up-ded86.firebasestorage.app", "messagingSenderId": "209647298910", "appId": "1:209647298910:web:8086921339988cd4e147cf"};return NATIVE?a:(w||a);})();
-const APK_URL='https://github.com/henriquelima-droid/treino-app/releases/latest/download/GrowUp.apk';
+const PLAY=!!window.GU_PLAY;const PLAY_URL='https://play.google.com/store/apps/details?id='+(window.GU_PLAY||'');
+const APK_URL=PLAY?PLAY_URL:'https://github.com/henriquelima-droid/treino-app/releases/latest/download/GrowUp.apk';
 const WEB_URL='https://henriquelima-droid.github.io/treino-app/';
 const CL={ready:false,user:null,busy:false,dirty:false,t:null,meta:null};
 let FB=null,fbApp=null,fbAuth=null,fbDb=null,fbInitP=null;
@@ -4521,7 +4522,7 @@ async function cloudDelete(){const guestFree=!slotHasData('local');
    <p class="sub" style="margin-top:8px">${L('E os dados deste aparelho (treinos, medidas e fotos)?','And the data on this device (workouts, measurements, photos)?','¿Y los datos de este dispositivo (entrenos, medidas y fotos)?')}</p>`,
   [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal}].concat(guestFree?[{l:L('Manter sem conta','Keep without account','Mantener sin cuenta'),fn:()=>{closeModal();doDelete(true);}}]:[]).concat([{l:L('Apagar tudo','Delete all','Borrar todo'),c:'primary',fn:()=>{closeModal();doDelete(false);}}]));}
 async function doDelete(keepLocal){toast(L('Excluindo…','Deleting…','Eliminando…'));const uid=CL.user.uid;CL.switching=true;
-  try{if(typeof socWipe==='function')await socWipe();
+  try{if(typeof coachWipe==='function')await coachWipe();if(typeof socWipe==='function')await socWipe();
     await delChunks(uid);
     await FB.deleteDoc(FB.doc(fbDb,'users',uid,'private','backup')).catch(()=>{});if(CL.code)await FB.deleteDoc(FB.doc(fbDb,'codes',CL.code)).catch(()=>{});await FB.deleteDoc(FB.doc(fbDb,'users',uid)).catch(()=>{});
     await FB.deleteUser(fbAuth.currentUser);
@@ -5369,7 +5370,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261127.1747";
+const BUILD_AT="261128.1308";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
@@ -5977,6 +5978,12 @@ function proBodyHtml(l,sh,imp){const canEd=l.perms&&l.perms.body==='edit';let h=
   const w=latest('waist'),ht=num(sh.profile&&sh.profile.altura);if(w&&ht){const r=w.waist/ht;h+=`<div class="note-box">${L('Relação cintura/altura: ','Waist-to-height ratio: ','Relación cintura/altura: ')}<b style="color:var(--tx)">${fmtN(r,2)}</b> · ${r<0.5?L('abaixo de 0,5 (faixa saudável)','below 0.5 (healthy range)','por debajo de 0,5 (rango saludable)'):L('meta: abaixo de 0,5','goal: below 0.5','meta: por debajo de 0,5')}</div>`;}
   return h+`</div>`;}
 Object.assign(A,{almsel:b=>{PRO.msSel=b.dataset.v;render();}});
+
+/* exclusão de conta: remove vínculos (como aluno e como personal), dados compartilhados e solicitação de personal */
+async function coachWipe(){if(!logged())return;const me=CL.user.uid;
+  for(const f of ['student','pro']){try{const sn=await FB.getDocs(FB.query(C_('links'),FB.where(f,'==',me)));
+    for(const d of sn.docs)await unlink(Object.assign({id:d.id},d.data()),true);}catch(e){}}
+  await FB.deleteDoc(D_('proReqs',me)).catch(()=>{});}
 
 /* ---------- boot ---------- */
 ensureTick();/* o cronômetro não pode depender do restante da abertura dar certo */
