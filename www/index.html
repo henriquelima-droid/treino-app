@@ -2965,7 +2965,12 @@ const isMain=s=>['top','backoff','working','final'].includes(stype(s));
 const TECHS=[['','Nenhuma','None'],['drop','Drop set','Drop set'],['restpause','Rest-pause','Rest-pause']];
 
 /* ---------- measurements ---------- */
-const MFIELDS=[['waist','Cintura','Waist','cm'],['abdomen','Abdômen','Abdomen','cm'],['chest','Peito','Chest','cm'],['hip','Quadril','Hips','cm'],['arm','Braço','Arm','cm'],['thigh','Coxa','Thigh','cm'],['calf','Panturrilha','Calf','cm'],['bf','% gordura','Body fat','%']];
+/* ordem do formulário: pares esquerdo/direito lado a lado; 'old' = medidas antigas sem lado (só aparecem no histórico de quem já tem) */
+const MFIELDS=[['neck','Pescoço','Neck','cm'],['shoulders','Ombros','Shoulders','cm'],['chest','Peito','Chest','cm'],['waist','Cintura','Waist','cm'],['abdomen','Abdômen','Abdomen','cm'],['hip','Quadril','Hips','cm'],
+ ['armL','Braço esq.','Left arm','cm'],['armR','Braço dir.','Right arm','cm'],['forearmL','Antebraço esq.','Left forearm','cm'],['forearmR','Antebraço dir.','Right forearm','cm'],
+ ['thighL','Coxa esq.','Left thigh','cm'],['thighR','Coxa dir.','Right thigh','cm'],['calfL','Panturrilha esq.','Left calf','cm'],['calfR','Panturrilha dir.','Right calf','cm'],['bf','% gordura','Body fat','%'],
+ ['arm','Braço (sem lado)','Arm (no side)','cm','old'],['thigh','Coxa (sem lado)','Thigh (no side)','cm','old'],['calf','Panturrilha (sem lado)','Calf (no side)','cm','old']];
+const MFORM=MFIELDS.filter(f=>!f[4]);
 const mName=k=>{const f=MFIELDS.find(x=>x[0]===k);return f?L(f[1],f[2]):k;};
 const mUnit=k=>{const f=MFIELDS.find(x=>x[0]===k);return f?(f[3]==='cm'?UL():f[3]):'';};
 const FREQ=[['weekly','Semanal','Weekly',7],['biweekly','Quinzenal','Every 2 weeks',14],['monthly','Mensal','Monthly',28],['off','Desligado','Off',0]];
@@ -2982,16 +2987,20 @@ function measureHow(){const it=[[L('Regras gerais','General rules','Reglas gener
   [L('Peito','Chest','Pecho'),L('Na linha dos mamilos, passando pelas axilas e pelas escápulas, braços relaxados ao lado do corpo.','Across the nipple line, under the armpits and over the shoulder blades, arms relaxed at your sides.','En la línea de los pezones, bajo las axilas y sobre las escápulas, brazos relajados.')],
   [L('Quadril','Hips','Cadera'),L('Na parte mais larga do glúteo, com os pés juntos e a fita paralela ao chão.','Around the widest part of the glutes, feet together and tape parallel to the floor.','En la parte más ancha del glúteo, pies juntos y cinta paralela al suelo.')],
   [L('Braço','Arm','Brazo'),L('No meio do braço, entre o ombro e o cotovelo, com o braço relaxado ao lado do corpo (sem contrair).','Halfway between shoulder and elbow, arm relaxed at your side (not flexed).','A mitad del brazo, entre hombro y codo, relajado junto al cuerpo (sin contraer).')],
+  [L('Pescoço','Neck','Cuello'),L('Logo abaixo do pomo de Adão, com a fita levemente inclinada para baixo na frente, sem apertar.','Just below the Adam\'s apple, tape sloping slightly down at the front, without squeezing.','Justo debajo de la nuez, con la cinta levemente inclinada hacia abajo por delante, sin apretar.')],
+  [L('Ombros','Shoulders','Hombros'),L('Em pé, braços relaxados, passando a fita pela parte mais larga dos ombros (deltoides) e pelo peito.','Standing, arms relaxed, tape around the widest part of the shoulders (delts) and chest.','De pie, brazos relajados, la cinta por la parte más ancha de los hombros (deltoides) y el pecho.')],
+  [L('Antebraço','Forearm','Antebrazo'),L('Na parte mais grossa, logo abaixo do cotovelo, com o braço estendido e a mão relaxada.','At the thickest part, just below the elbow, arm extended and hand relaxed.','En la parte más gruesa, justo bajo el codo, con el brazo extendido y la mano relajada.')],
+  [L('Lado esquerdo e direito','Left and right side','Lado izquierdo y derecho'),L('Meça os dois lados no mesmo ponto. Uma diferença de até 1 cm entre os lados é normal; mais que isso pode indicar desequilíbrio.','Measure both sides at the same point. Up to 1 cm of difference is normal; more may indicate an imbalance.','Mide ambos lados en el mismo punto. Hasta 1 cm de diferencia es normal; más puede indicar un desequilibrio.')],
   [L('Coxa','Thigh','Muslo'),L('No ponto mais largo da coxa, logo abaixo do glúteo, em pé com o peso distribuído nas duas pernas.','At the widest point of the thigh, just below the glutes, standing with weight on both legs.','En el punto más ancho del muslo, justo bajo el glúteo, de pie con el peso en ambas piernas.')],
   [L('Panturrilha','Calf','Pantorrilla'),L('No ponto mais largo da panturrilha, em pé, com o peso nas duas pernas.','At the widest point of the calf, standing with weight on both legs.','En el punto más ancho de la pantorrilla, de pie con el peso en ambas piernas.')],
   [L('% de gordura','Body fat %','% de grasa'),L('Use sempre o mesmo método e horário (balança de bioimpedância, adipômetro ou avaliação profissional). O valor absoluto varia entre métodos; o que importa é a tendência.','Always use the same method and time (bioimpedance scale, calipers or professional assessment). Absolute values vary between methods; the trend is what matters.','Usa siempre el mismo método y horario (báscula de bioimpedancia, plicómetro o evaluación profesional). El valor absoluto varía entre métodos; lo que importa es la tendencia.')]];
   return `<details class="mhow"><summary>${svgSz(IC.tape,16)} ${L('Como tirar as medidas','How to take measurements','Cómo tomar las medidas')}</summary><div class="mhowb">${it.map(x=>`<p><b>${esc(x[0])}</b>${esc(x[1])}</p>`).join('')}</div></details>`;}
 function measureForm(){const t=today();const last=[...S.measures].sort((a,b)=>a.date.localeCompare(b.date)).pop()||{};
-  return `<div class="field"><label>${L('Data','Date')}</label><input id="ms-date" value="${t}"></div><div class="g2">${MFIELDS.map(f=>`<div class="field"><label>${L(f[1],f[2])} (${f[3]==='cm'?UL():f[3]})</label><input id="ms-${f[0]}" inputmode="decimal" placeholder="${last[f[0]]!=null?fmtN(last[f[0]]):''}"></div>`).join('')}</div>
+  return `<div class="field"><label>${L('Data','Date')}</label><input id="ms-date" value="${t}"></div><div class="g2">${MFORM.map(f=>`<div class="field"><label>${L(f[1],f[2])} (${f[3]==='cm'?UL():f[3]})</label><input id="ms-${f[0]}" inputmode="decimal" placeholder="${last[f[0]]!=null?fmtN(last[f[0]]):/[LR]$/.test(f[0])&&last[f[0].slice(0,-1)]!=null?fmtN(last[f[0].slice(0,-1)]):''}"></div>`).join('')}</div>
    <div class="sub">${L('Preencha só o que medir.','Fill only what you measure.','Rellena solo lo que midas.')}</div>${measureHow()}`;}
 function openMeasureForm(){modal(L('Registrar medidas','Log measurements'),measureForm(),[{l:L('Cancelar','Cancel'),fn:closeModal},{l:L('Salvar','Save'),c:'primary',fn:()=>{
   const d=$('#ms-date').value.trim();if(!isDate(d)){toast(L('Use AAAA-MM-DD','Use YYYY-MM-DD'));return;}const rec={date:d};let n=0;
-  MFIELDS.forEach(f=>{const v=num($('#ms-'+f[0]).value);if(v!=null&&v>0){rec[f[0]]=v;n++;}});if(!n){toast(L('Preencha ao menos uma medida','Fill at least one measurement'));return;}
+  MFORM.forEach(f=>{const v=num($('#ms-'+f[0]).value);if(v!=null&&v>0){rec[f[0]]=v;n++;}});if(!n){toast(L('Preencha ao menos uma medida','Fill at least one measurement'));return;}
   const old=S.measures.find(m=>m.date===d);S.measures=S.measures.filter(m=>m.date!==d);S.measures.push(Object.assign({},old||{},rec,{t:Date.now()}));S.measures.sort((a,b)=>a.date.localeCompare(b.date));persist('measures');closeModal();ui.tab='prog';render();toast(L('Medidas salvas','Measurements saved'));}}]);}
 function renderMeasures(){const ms=[...S.measures].sort((a,b)=>a.date.localeCompare(b.date));const fr=FREQ.find(x=>x[0]===(S.prefs.measureFreq||'weekly'));
   let h=`<div class="card"><div class="row"><div class="grow"><div class="hd" style="font-size:20px">${L('Medidas corporais','Body measurements')}</div><div class="sub">${fr&&fr[3]?L(fr[1],fr[2])+' · '+dowName(mDay()):L('Lembrete desligado','Reminder off')}</div></div><button class="btn sm outline" data-act="msadd">+ ${L('Medidas','Measure')}</button></div>`+measureHow();
@@ -3717,7 +3726,7 @@ function muscleMap(mp,ms,opts){opts=opts||{};mp=mp||[];ms=(ms||[]).filter(k=>!mp
    <g class="avhi s" filter="url(#mmblur)">${pg(ms)}</g><g class="avhi" filter="url(#mmblur)">${pg(mp)}</g></svg></div>
    ${mp.length||ms.length?`<div class="mleg">${mp.map(k=>`<span class="ml p">${esc(musName(k))}</span>`).join('')}${ms.map(k=>`<span class="ml s">${esc(musName(k))}</span>`).join('')}</div>`:''}`;}
 /* sugere ajustes do avatar a partir das medidas registradas */
-function avAdjFromMeasures(){const pf=S.profile,F=pf.sex==='F';const ms=[...(S.measures||[])].sort((a,b)=>a.date.localeCompare(b.date));const last=k=>{for(let i=ms.length-1;i>=0;i--)if(ms[i][k]!=null)return +ms[i][k];return null;};
+function avAdjFromMeasures(){const pf=S.profile,F=pf.sex==='F';const ms=[...(S.measures||[])].sort((a,b)=>a.date.localeCompare(b.date));const last0=k=>{for(let i=ms.length-1;i>=0;i--)if(ms[i][k]!=null)return {v:+ms[i][k],d:ms[i].date};return null;};const last=k=>{const a=last0(k),l=last0(k+'L'),r=last0(k+'R');const sd=[l,r].filter(Boolean);if(sd.length&&(!a||sd[0].d>=a.d))return sd.reduce((x,y)=>x+y.v,0)/sd.length;return a?a.v:null;};
   const h=+pf.altura||170;const adj={};const cl=v=>Math.max(-3,Math.min(3,Math.round(v*2)/2));
   const wa=last('waist'),hi=last('hip'),ar=last('arm'),th=last('thigh'),ch=last('chest'),ca=last('calf');
   if(wa)adj.wa=cl((wa/h-(F?0.42:0.46))/0.025);if(hi)adj.hi=cl((hi/h-(F?0.58:0.55))/0.025);if(ar)adj.ar=cl((ar-(F?28:33))/2);
@@ -5376,7 +5385,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261128.1359";
+const BUILD_AT="261129.1231";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
@@ -5793,7 +5802,7 @@ function proPickPlan(l){const ps=allPrograms().filter(p=>!p.coach);
     <div class="pillset" style="flex-direction:column;align-items:stretch">${ps.slice(0,40).map(p=>`<button class="pill" data-act="alsend" data-id="${esc(p.id)}" style="text-align:left">${esc(P(p,'name'))}</button>`).join('')}</div>`,[{l:L('Fechar','Close','Cerrar'),fn:closeModal}]);}
 function proRecForm(l,kind){const imp=(PRO.share[l.id]||{}).units==='imp';
   const f=kind==='body'?`<div class="field"><label>${L('Peso','Weight','Peso')} (${imp?'lb':'kg'})</label><input id="cr-kg" inputmode="decimal"></div>`
-    :MFIELDS.map(k=>`<div class="field"><label>${esc(L(k[1],k[2]))} (${k[3]==='cm'?(imp?'in':'cm'):k[3]})</label><input data-cr="${k[0]}" inputmode="decimal"></div>`).join('');
+    :MFORM.map(k=>`<div class="field"><label>${esc(L(k[1],k[2]))} (${k[3]==='cm'?(imp?'in':'cm'):k[3]})</label><input data-cr="${k[0]}" inputmode="decimal"></div>`).join('');
   modal(kind==='body'?L('Registrar peso','Log weight','Registrar peso'):L('Registrar medidas','Log measurements','Registrar medidas'),`<div class="field"><label>${L('Data (AAAA-MM-DD)','Date (YYYY-MM-DD)','Fecha (AAAA-MM-DD)')}</label><input id="cr-d" value="${today()}"></div><div class="g2">${f}</div>`,
    [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Salvar','Save','Guardar'),c:'primary',fn:()=>{const d=$('#cr-d').value.trim();if(!isDate(d)){toast(L('Data inválida','Invalid date','Fecha no válida'));return;}
      if(kind==='body'){const kg=num($('#cr-kg').value);if(!kg){toast(L('Informe o peso','Enter the weight','Indica el peso'));return;}closeModal();coachAddRec(l,'body',{date:d,kg});}
