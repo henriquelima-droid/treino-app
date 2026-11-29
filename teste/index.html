@@ -2280,8 +2280,10 @@ function cardPlanImport(){const p=S.profile,pl=S.plan;const f=(id,l,v,im)=>`<div
   let h='';h+=`<div class="card"><div class="hd" style="font-size:19px">${L('Plano de treino','Training plan')}</div>
    <div class="note-box" style="margin-top:6px"><b style="color:var(--tx)">${esc(P(pl,'name'))}</b> · v${esc(pl.version)} · ${L('início','start')} ${fmtDY(pl.startDate)}<br>${Object.keys(pl.workouts).length} ${L('treinos','workouts')} · ${pl.phases.length} ${L('fases','phases')} · ${esc(pl.author||'')}</div>
    <div class="field" style="margin-top:10px"><label>${L('Data de início (AAAA-MM-DD)','Start date (YYYY-MM-DD)')}</label><div class="row"><input id="pl-start" value="${esc(pl.startDate)}"><button class="btn sm" data-act="plstart">${L('Salvar','Save')}</button></div></div>
-   <div class="lbl2">${L('Importar novo plano','Import new plan')}</div><div class="sub" style="margin-bottom:8px">${L('Cole o JSON que seu personal enviar, ou escolha o arquivo. O cronograma se ajusta sozinho e o histórico é mantido.','Paste the JSON your coach sends, or choose the file. The schedule adjusts automatically and your history is kept.')}</div>
-   <input type="file" accept=".json,application/json" data-file="plan" style="margin-bottom:8px"><textarea id="pl-in" class="mono" placeholder='{"format":"treino-app/plan@1", ...}'></textarea>
+   <div class="lbl2">${L('Baixar plano','Download plan','Descargar plan')}</div><div class="sub" style="margin-bottom:8px">${L('Digite o código do plano ou cole o link que seu personal mandar.','Type the plan code or paste the link your coach sent.','Escribe el código del plan o pega el enlace que te envió tu entrenador.')}</div>
+   <div class="row"><input id="pl-code" placeholder="${L('ex.: henrique-5x','e.g. henrique-5x','ej.: henrique-5x')}" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go"><button class="btn sm play" data-act="pldl">${L('Baixar','Download','Descargar')}</button></div>
+   <div class="lbl2">${L('Ou importe o arquivo','Or import the file','O importa el archivo')}</div><div class="sub" style="margin-bottom:8px">${L('Escolha o arquivo do plano ou cole o JSON. O cronograma se ajusta sozinho e o histórico é mantido.','Choose the plan file or paste the JSON. The schedule adjusts automatically and your history is kept.','Elige el archivo del plan o pega el JSON. El calendario se ajusta solo y tu historial se mantiene.')}</div>
+   <input type="file" accept="*/*" data-file="plan" style="margin-bottom:8px"><textarea id="pl-in" class="mono" placeholder='{"format":"treino-app/plan@1", ...}'></textarea>
    <div class="row" style="margin-top:8px"><button class="btn sm play grow" data-act="plimp">${L('Validar e importar','Validate and import')}</button><button class="btn sm grow" data-act="plcopy">${L('Copiar plano atual','Copy current plan')}</button></div>
    ${S.updated.plan?`<button class="btn sm ghost block" data-act="plreset" style="margin-top:6px;color:var(--mut)">${L('Restaurar plano original','Restore original plan')}</button>`:''}</div>`;
   return h;}
@@ -2307,7 +2309,7 @@ function cardBackup(){const p=S.profile,pl=S.plan;const f=(id,l,v,im)=>`<div cla
   let h='';h+=`<div class="card"><div class="hd" style="font-size:19px">Backup</div><div class="sub" style="margin:4px 0 10px">${IN_APP?L('Seus dados ficam salvos neste aparelho. Exporte um backup de vez em quando para não perder nada se trocar de celular.','Your data is saved on this device. Export a backup now and then so nothing is lost if you change phones.'):L('Seus dados ficam na nuvem da sua conta e neste aparelho. Exporte um backup de vez em quando (fotos não entram no arquivo).','Your data lives in your account\'s cloud and on this device. Export a backup now and then (photos are not included).')}</div>
    <div class="row"><button class="btn sm grow" data-act="bkdl">${L('Baixar backup','Download backup')}</button><button class="btn sm grow" data-act="bkcopy">${L('Copiar backup','Copy backup')}</button></div>
    <button class="btn sm play block" data-act="bkfull" style="margin-top:8px">${L('Backup completo (com fotos)','Full backup (with photos)')}</button>
-   <div class="lbl2">${L('Restaurar backup','Restore backup')}</div><input type="file" accept=".json,application/json" data-file="backup"></div>`;
+   <div class="lbl2">${L('Restaurar backup','Restore backup')}</div><input type="file" accept="*/*" data-file="backup"></div>`;
   return h;}
 function renderSet(){
   let h=subHead(L('Ajustes','Settings','Ajustes'),'profile');
@@ -2324,6 +2326,14 @@ function validatePlan(o){const er=[];if(!o||typeof o!=='object')return[L('O cont
     else p.schedule.forEach(c=>{if(c!=='rest'&&c!=='cardio'&&!(o.workouts&&o.workouts[c]))er.push(`${L('Fase','Phase')} ${i+1}: "${c}" ${L('não existe','does not exist')}.`);});});
   if(!Array.isArray(o.warmup))o.warmup=[];if(!o.cardio)o.cardio={training:{min:10,max:12,text:''},off:{min:40,max:60,text:''}};if(!o.weeklyTargets)o.weeklyTargets={};
   return er;}
+/* baixar plano por código (planos publicados no site) ou link */
+function planURL(c){c=String(c||'').trim();if(/^https?:\/\//i.test(c))return c;const k=c.toLowerCase().replace(/\.json$/,'').replace(/[^a-z0-9-]/g,'');return k?WEB_URL+'planos/'+k+'.json':'';}
+async function planDownload(c){const u=planURL(c);if(!u){toast(L('Digite o código do plano','Type the plan code','Escribe el código del plan'));return;}
+  toast(L('Baixando plano…','Downloading plan…','Descargando plan…'));
+  try{const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});
+    if(!r.ok){toast(r.status===404?L('Plano não encontrado. Confira o código.','Plan not found. Check the code.','Plan no encontrado. Revisa el código.'):L('Não foi possível baixar o plano','Could not download the plan','No se pudo descargar el plan'));return;}
+    importPlanText(await r.text());}
+  catch(e){toast(L('Sem conexão para baixar o plano','No connection to download the plan','Sin conexión para descargar el plan'));}}
 function importPlanText(txt){let o;try{o=JSON.parse(txt);}catch(e){toast(L('JSON inválido','Invalid JSON'));return;}
   const er=validatePlan(o);if(er.length){modal(L('Plano com problemas','Plan has problems'),`<ul style="padding-left:18px">${er.slice(0,8).map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`,[{l:L('Fechar','Close'),fn:closeModal}]);return;}
   modal(L('Importar plano?','Import plan?'),`<p><b>${esc(P(o,'name'))}</b> (v${esc(o.version||1)})</p><p class="sub" style="margin-top:4px">${L('Início','Start')} ${fmtDY(o.startDate)} · ${Object.keys(o.workouts).join(', ')} · ${o.phases.length} ${L('fases','phases')}</p><p style="margin-top:8px">${L('O cronograma passa a seguir este plano. Seu histórico continua salvo.','The schedule will follow this plan. Your history is kept.')}</p>`,
@@ -3370,6 +3380,7 @@ const A={
    finally{b.disabled=false;b.textContent=t0;}},
  repmd:()=>ui.report&&download(`${L('relatorio-treino','training-report')}-${ui.report.end}.md`,ui.report.md),
  repjson:()=>ui.report&&download(`${L('relatorio-treino','training-report')}-${ui.report.end}.json`,JSON.stringify(ui.report.json,null,2)),
+ pldl:()=>planDownload(($('#pl-code')||{}).value),
  plimp:()=>{const t=$('#pl-in').value.trim();if(!t){toast(L('Cole o JSON do plano ou escolha o arquivo','Paste the plan JSON or choose the file'));return;}importPlanText(t);},
  plcopy:()=>copyText(JSON.stringify(S.plan,null,2)),
  plstart:()=>{const v=$('#pl-start').value.trim();if(!isDate(v)){toast(L('Use AAAA-MM-DD','Use YYYY-MM-DD'));return;}S.plan.startDate=v;persist('plan');render();toast(L('Início atualizado','Start date updated'));},
@@ -4063,7 +4074,7 @@ function renderOnboarding(){if(!ui.ob)obStart();const st=ui.ob.step,p=S.profile;
   if(st===0){h+=`<div class="obhero" style="padding-top:18px"><div class="brand" style="font-size:34px">GROW<b>UP</b></div><p>${L('Escolha o idioma, as unidades e o tema do app.','Choose the app language, units and theme.','Elige el idioma, las unidades y el tema de la app.')}</p></div>
     <div class="card"><div class="hd" style="font-size:18px">${L('Idioma','Language')}</div><div class="pillset" style="margin-top:10px">${LANGS.map(x=>`<button class="pill ${LANG===x[0]?'on':''}" data-act="lang" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><div class="lbl2">${L('Unidades de medida','Units','Unidades de medida')}</div>${unitPills()}<div class="lbl2">${L('Tema','Theme','Tema')}</div>${themePills()}<div class="sub" style="font-size:12px;margin-top:6px">${L('Automático segue o modo claro/escuro do celular. Dá para trocar depois em Ajustes.','Automatic follows your phone\'s light/dark mode. You can change it later in Settings.','Automático sigue el modo claro/oscuro del móvil. Puedes cambiarlo luego en Ajustes.')}</div></div>
     <button class="btn primary block" data-act="obnext">${L('Continuar','Continue','Continuar')}</button>
-    <div class="card" style="margin-top:14px"><div class="hd" style="font-size:16px">${L('Já usa o Grow Up?','Already use Grow Up?')}</div><div class="sub" style="margin:4px 0 8px">${L('Restaure um backup exportado para trazer treinos, fotos e medidas.','Restore an exported backup to bring your workouts, photos and measurements.','Restaura una copia exportada para traer entrenos, fotos y medidas.')}</div><input type="file" accept=".json,application/json" data-file="backup"></div>`;}
+    <div class="card" style="margin-top:14px"><div class="hd" style="font-size:16px">${L('Já usa o Grow Up?','Already use Grow Up?')}</div><div class="sub" style="margin:4px 0 8px">${L('Restaure um backup exportado para trazer treinos, fotos e medidas.','Restore an exported backup to bring your workouts, photos and measurements.','Restaura una copia exportada para traer entrenos, fotos y medidas.')}</div><input type="file" accept="*/*" data-file="backup"></div>`;}
   else if(st===1){h+=obH(L('Sobre você','About you'),L('Usamos estes dados para montar seu programa e acompanhar sua evolução.','We use this to build your program and track your progress.'),0)+`
     <div class="card"><div class="field"><label>${L('Nome','Name')}</label><input data-ob="name" value="${esc(p.name||'')}"></div>
      <div class="lbl2" style="margin-top:4px">${L('Sexo','Sex')}</div><div class="pillset">${['M','F'].map(s=>`<button class="pill ${p.sex===s?'on':''}" data-act="pfsex" data-v="${s}">${sexName(s)}</button>`).join('')}</div>
@@ -4094,7 +4105,7 @@ function renderOnboarding(){if(!ui.ob)obStart();const st=ui.ob.step,p=S.profile;
   else if(st===5){const m=ui.ob.mode||'';h+=obH(L('Seu treino','Your training','Tu entreno'),L('Você já tem um treino ou quer o programa recomendado pelo app?','Do you already have a program, or do you want the app\'s recommendation?','¿Ya tienes un entreno o quieres el programa recomendado por la app?'),4)+`
     <div class="optl"><button class="opt ${m==='own'?'on':''}" data-act="obmode" data-v="own"><b>${L('Já tenho meu treino','I have my own program','Ya tengo mi entreno')}</b><span>${L('Importe o arquivo do seu personal ou monte o treino no editor.','Import your coach\'s file or build it in the editor.','Importa el archivo de tu entrenador o móntalo en el editor.')}</span></button>
      <button class="opt ${m==='rec'?'on':''}" data-act="obmode" data-v="rec"><b>${L('Quero o recomendado','Recommend one for me','Quiero el recomendado')}</b><span>${L('O app monta e ordena as opções para o seu perfil.','The app builds and ranks options for your profile.','La app crea y ordena las opciones para tu perfil.')}</span></button></div>
-    ${m==='own'?`<div class="card"><div class="hd" style="font-size:17px">${L('Importar arquivo do personal','Import your coach\'s file','Importar archivo del entrenador')}</div><input type="file" accept=".json,application/json" data-file="plan" style="margin-top:8px"><div class="sub" style="margin-top:8px">${L('Ou monte do zero:','Or build from scratch:','O créalo desde cero:')}</div><button class="btn block outline" data-act="obcreate" style="margin-top:8px">${L('Montar no editor','Build in the editor','Montar en el editor')}</button></div>`:''}
+    ${m==='own'?`<div class="card"><div class="hd" style="font-size:17px">${L('Importar arquivo do personal','Import your coach\'s file','Importar archivo del entrenador')}</div><input type="file" accept="*/*" data-file="plan" style="margin-top:8px"><div class="sub" style="margin-top:8px">${L('Ou monte do zero:','Or build from scratch:','O créalo desde cero:')}</div><button class="btn block outline" data-act="obcreate" style="margin-top:8px">${L('Montar no editor','Build in the editor','Montar en el editor')}</button></div>`:''}
     ${m==='rec'?`<div class="card"><div class="hd" style="font-size:17px">${L('Duração do programa','Program length','Duración del programa')}</div><div class="weekpick">${Array.from({length:24},(_,i)=>i+1).map(w=>`<button class="${(+p.progWeeks||12)===w?'on':''}" data-act="obweeks" data-v="${w}">${w}</button>`).join('')}</div><div class="sub" style="margin-top:6px">${(+p.progWeeks||12)} ${L('semanas','weeks','semanas')}${(+p.progWeeks||12)>=4?' · '+L('a última é de deload','the last one is a deload','la última es de descarga'):''}</div></div>
      <div class="card"><div class="hd" style="font-size:17px">${svgSz(IC.target,18)} ${L('Grupo muscular prioritário','Priority muscle group','Grupo muscular prioritario')}</div>${prioMap()}</div>`:''}
     <div class="row" style="gap:8px;margin-top:6px"><button class="btn grow" data-act="obback">← ${L('Voltar','Back')}</button>${m==='rec'?`<button class="btn primary grow" data-act="obnext">${L('Ver programas','See programs','Ver programas')}</button>`:''}</div>`;}
@@ -5387,7 +5398,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261129.1231";
+const BUILD_AT="261129.1334";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
@@ -6007,6 +6018,7 @@ ensureTick();/* o cronômetro não pode depender do restante da abertura dar cer
 const BOOTERR=[];const bstep=(n,f)=>{try{f();}catch(e){BOOTERR.push([n,e]);try{console.error('boot',n,e);}catch(_){}}};
 bstep('acct',()=>{if(typeof acctBoot==='function')acctBoot();});bstep('load',lsLoad);bstep('theme',applyTheme);bstep('splash',()=>{if(IN_APP)splash();});bstep('native',nativeInit);bstep('cloud',()=>{if(typeof cloudBoot==='function')cloudBoot();});bstep('eq',eqMigrate);
 if(S.active)ui.tab='workout';bstep('comeback',()=>{if(typeof comebackCheck==='function')comebackCheck();});bstep('render',render);
+bstep('plano',()=>{const q=new URLSearchParams(location.search).get('plano');if(!q)return;try{history.replaceState(null,'',location.pathname+location.hash);}catch(e){}let n=0;const go=()=>{n++;const ok=S.prefs.onboarded&&!(typeof needLogin==='function'&&needLogin())&&(!IN_APP||termsOk());if(ok)planDownload(q);else if(n<60)setTimeout(go,2000);};setTimeout(go,1500);});
 setTimeout(()=>{BOOTERR.forEach(([n,e])=>{if(typeof logErr==='function')logErr('boot-'+n,e);});},9000);if(typeof countOpen==='function'&&IN_APP){countOpen();setTimeout(()=>{devPing();annLoad();},3500);}connectP=connect();connectP.then(()=>{connectP=null;hydrate();if(!(ui.tab==='workout'&&S.active))photoReminder();});
 })();
 

@@ -1,0 +1,1546 @@
+{
+ "format": "treino-app/plan@1",
+ "id": "henrique-5x-v1",
+ "name": "Pernas · Push · Pull · Pernas · Superiores — 5x",
+ "version": 1,
+ "author": "Personal trainer (Claude)",
+ "createdAt": "2026-11-29",
+ "startDate": "2026-11-30",
+ "repeatFromWeek": 9,
+ "notes": "Programa de 17 semanas, 5 treinos por semana (dom, seg, ter, qui e sex), cardio na quarta e descanso no sábado. Começa na segunda, 30/11. Semana 1: calibração em RIR 2–3. Bloco 1 até 23/01; Bloco 2 (24/01 a 20/03) troca só os acessórios e mantém os básicos. Deload na semana de 21/03. Sem exercícios unilaterais ou alternados (exceto a remada com peito apoiado) e tríceps só na polia.",
+ "progression": "Dupla progressão: quando todas as séries chegarem ao topo da faixa com o RIR prescrito, suba a carga (+2,5–5 kg nos compostos de perna; +1–2,5 kg ou o próximo halter no tronco; próximo degrau nas máquinas) e volte à base da faixa. Séries extras opcionais aparecem a partir de 20/12 (peito e ombro) e 10/01 (braços): faça só se as cargas estiverem subindo ou estáveis, a dor muscular sumir em até 72 h e o sono estiver normal. Deload antecipado de 1 semana se surgirem 2 sinais: carga ou repetições caindo por 2 sessões em vários exercícios, cansaço persistente, sono pior ou dor articular.",
+ "warmup": [
+  "Rotação externa com elástico, dois braços juntos — 1×15 (dias de superiores)",
+  "Pull-apart com elástico — 1×15 (dias de superiores)",
+  "Aqueça no 1º exercício: faça as séries de aproximação indicadas antes das séries válidas"
+ ],
+ "cardio": {
+  "training": {
+   "min": 10,
+   "max": 15,
+   "text": "Opcional depois dos pesos: escada ou esteira inclinada (8–12%, 5–6 km/h), leve a moderado.",
+   "en": {
+    "text": "Optional after lifting: stair climber or incline treadmill (8–12%, 5–6 km/h), easy to moderate."
+   }
+  },
+  "off": {
+   "min": 40,
+   "max": 60,
+   "text": "Quarta: zona 2 (~115–135 bpm, dá para conversar com frases curtas). Esteira inclinada ou escada. Sem tiros: quinta é dia de pernas.",
+   "en": {
+    "text": "Wednesday: zone 2 (~115–135 bpm, you can talk in short sentences). Incline treadmill or stair climber. No hard intervals: Thursday is leg day."
+   }
+  }
+ },
+ "weeklyTargets": {
+  "peito": 16,
+  "costas": 13,
+  "quadriceps": 12,
+  "posteriores": 9,
+  "ombros": 10,
+  "biceps": 5,
+  "triceps": 5,
+  "panturrilha": 5,
+  "abdomen": 4,
+  "adutores": 3
+ },
+ "phases": [
+  {
+   "id": "cal",
+   "name": "Calibração",
+   "from": 1,
+   "to": 1,
+   "schedule": [
+    "A",
+    "B",
+    "C",
+    "cardio",
+    "D",
+    "E",
+    "rest"
+   ],
+   "rirOverride": "2–3",
+   "note": "Semana de calibração: tudo em RIR 2–3, sem falha, para achar as cargas dos exercícios novos e não sofrer com o treino de domingo (29/11).",
+   "en": {
+    "name": "Calibration",
+    "note": "Calibration week: everything at RIR 2–3, no failure, to find the loads for the new exercises."
+   }
+  },
+  {
+   "id": "b1",
+   "name": "Bloco 1",
+   "from": 2,
+   "to": 8,
+   "schedule": [
+    "A",
+    "B",
+    "C",
+    "cardio",
+    "D",
+    "E",
+    "rest"
+   ],
+   "note": "Intensidade cheia: RIR prescrito em cada exercício; a última série dos isoladores e máquinas pode ir à falha. Séries extras opcionais a partir de 20/12 (peito e ombro) e 10/01 (braços), se estiver recuperando bem.",
+   "en": {
+    "name": "Block 1",
+    "note": "Full intensity: prescribed RIR on every exercise; the last set of isolation and machine work may go to failure. Optional extra sets from Dec 20 (chest and shoulders) and Jan 10 (arms) if recovering well."
+   }
+  },
+  {
+   "id": "b2",
+   "name": "Bloco 2",
+   "from": 9,
+   "to": 16,
+   "schedule": [
+    "A2",
+    "B2",
+    "C2",
+    "cardio",
+    "D2",
+    "E2",
+    "rest"
+   ],
+   "note": "Novas variações nos acessórios a partir de 24/01; os básicos continuam. Comece cada exercício novo um pouco abaixo do limite nas 2 primeiras sessões.",
+   "en": {
+    "name": "Block 2",
+    "note": "New accessory variations from Jan 24; the main lifts stay. Start each new exercise a little below your limit for the first 2 sessions."
+   }
+  },
+  {
+   "id": "dl",
+   "name": "Deload",
+   "from": 17,
+   "to": 17,
+   "schedule": [
+    "A2",
+    "B2",
+    "C2",
+    "cardio",
+    "D2",
+    "E2",
+    "rest"
+   ],
+   "setsFactor": 0.5,
+   "rirOverride": "4",
+   "note": "Fim do programa: mantenha as cargas, metade das séries e RIR 4. Depois montamos o próximo ciclo.",
+   "en": {
+    "name": "Deload",
+    "note": "End of the program: keep the loads, half the sets, RIR 4. Then we build the next cycle."
+   }
+  }
+ ],
+ "workouts": {
+  "A": {
+   "name": "Treino A",
+   "focus": "Pernas · quadríceps",
+   "label": "A",
+   "en": {
+    "name": "Workout A",
+    "focus": "Legs · quads"
+   },
+   "exercises": [
+    {
+     "id": "agachamento",
+     "name": "Agachamento livre",
+     "sets": 3,
+     "reps": "5–8",
+     "repMin": 5,
+     "repMax": 8,
+     "rir": "2–3",
+     "rest": 180,
+     "group": "quadriceps",
+     "compound": true,
+     "note": "Nunca até a falha. Profundidade que você controla. Comece pelas séries de aproximação: elas são o seu aquecimento.",
+     "sub": "Agachamento no Smith",
+     "scheme": "topBackoff",
+     "en": {
+      "name": "Barbell back squat",
+      "note": "Never to failure. Use a depth you can control. Start with the feeder sets: they are your warm-up.",
+      "sub": "Smith machine squat"
+     },
+     "feeders": [
+      {
+       "pct": 40,
+       "reps": 10
+      },
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 70,
+       "reps": 4
+      },
+      {
+       "pct": 85,
+       "reps": 2
+      }
+     ]
+    },
+    {
+     "id": "leg-press",
+     "name": "Leg press 45°",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 120,
+     "group": "quadriceps",
+     "compound": true,
+     "note": "Desça até o limite sem tirar a lombar do encosto.",
+     "sub": "Hack machine",
+     "scheme": "straight",
+     "en": {
+      "name": "45° leg press",
+      "note": "Go as deep as you can without lifting your lower back.",
+      "sub": "Hack squat machine"
+     }
+    },
+    {
+     "id": "cadeira-extensora",
+     "name": "Cadeira extensora",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 75,
+     "group": "quadriceps",
+     "compound": false,
+     "note": "Segure 1 s em cima. A última série pode ir até a falha.",
+     "sub": "Sissy squat no aparelho",
+     "scheme": "straight",
+     "en": {
+      "name": "Leg extension",
+      "note": "Hold 1 s at the top. The last set may go to failure.",
+      "sub": "Sissy squat machine"
+     }
+    },
+    {
+     "id": "mesa-flexora",
+     "name": "Mesa flexora",
+     "sets": 3,
+     "reps": "10–12",
+     "repMin": 10,
+     "repMax": 12,
+     "rir": "1",
+     "rest": 75,
+     "group": "posteriores",
+     "compound": false,
+     "note": "Quadril colado no banco, 2 s na descida.",
+     "sub": "Cadeira flexora",
+     "scheme": "straight",
+     "en": {
+      "name": "Lying leg curl",
+      "note": "Hips glued to the bench, 2 s on the way down.",
+      "sub": "Seated leg curl"
+     }
+    },
+    {
+     "id": "panturrilha-leg",
+     "name": "Panturrilha no leg press",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "panturrilha",
+     "compound": false,
+     "note": "Pausa de 1 s embaixo, amplitude completa.",
+     "sub": "Panturrilha em pé (máquina)",
+     "scheme": "straight",
+     "en": {
+      "name": "Leg press calf raise",
+      "note": "1 s pause at the bottom, full range.",
+      "sub": "Standing calf raise machine"
+     }
+    },
+    {
+     "id": "abdominal-polia",
+     "name": "Abdominal na polia (crunch)",
+     "sets": 2,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "1",
+     "rest": 60,
+     "group": "abdomen",
+     "compound": false,
+     "note": "Flexione a coluna, não o quadril.",
+     "sub": "Abdominal na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Cable crunch",
+      "note": "Flex the spine, not the hips.",
+      "sub": "Machine crunch"
+     }
+    }
+   ]
+  },
+  "B": {
+   "name": "Treino B",
+   "focus": "Peito, ombros e tríceps",
+   "label": "B",
+   "en": {
+    "name": "Workout B",
+    "focus": "Chest, shoulders & triceps"
+   },
+   "exercises": [
+    {
+     "id": "supino-inclinado-halteres",
+     "name": "Supino inclinado c/ halteres (30°)",
+     "sets": 4,
+     "reps": "6–10",
+     "repMin": 6,
+     "repMax": 10,
+     "rir": "2",
+     "rest": 150,
+     "group": "peito",
+     "compound": true,
+     "note": "Seu principal exercício de peito. Escápulas retraídas, cotovelos a ~45–60°.",
+     "sub": "Supino inclinado no Smith (30°)",
+     "scheme": "topBackoff",
+     "en": {
+      "name": "Incline dumbbell press (30°)",
+      "note": "Your main chest lift. Shoulder blades retracted, elbows at ~45–60°.",
+      "sub": "Smith incline press (30°)"
+     },
+     "feeders": [
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 70,
+       "reps": 4
+      }
+     ]
+    },
+    {
+     "id": "chest-press",
+     "name": "Chest press (máquina)",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1",
+     "rest": 105,
+     "group": "peito",
+     "compound": true,
+     "note": "Máquina estável: dá para chegar perto da falha com segurança. A última série pode ir até a falha.",
+     "sub": "Supino reto com halteres",
+     "scheme": "straight",
+     "en": {
+      "name": "Machine chest press",
+      "note": "A stable machine lets you train close to failure safely. The last set may go to failure.",
+      "sub": "Flat dumbbell press"
+     }
+    },
+    {
+     "id": "peck-deck",
+     "name": "Crucifixo no peck deck",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 75,
+     "group": "peito",
+     "compound": false,
+     "note": "Aperte 1 s no centro e pare antes do alongamento extremo.",
+     "sub": "Crossover polia média",
+     "scheme": "straight",
+     "en": {
+      "name": "Pec deck fly",
+      "note": "Squeeze 1 s in the middle and stop before the extreme stretch.",
+      "sub": "Cable fly"
+     },
+     "bonusFromWeek": 4
+    },
+    {
+     "id": "elevacao-lateral",
+     "name": "Elevação lateral c/ halteres",
+     "sets": 4,
+     "reps": "12–20",
+     "repMin": 12,
+     "repMax": 20,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "ombros",
+     "compound": false,
+     "note": "Os dois braços juntos. Suba até a linha do ombro e controle a descida.",
+     "sub": "Elevação lateral na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Dumbbell lateral raise",
+      "note": "Both arms together. Raise to shoulder height and control the way down.",
+      "sub": "Machine lateral raise"
+     }
+    },
+    {
+     "id": "triceps-corda",
+     "name": "Tríceps na corda",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "triceps",
+     "compound": false,
+     "note": "Cotovelos fixos ao lado do corpo, abra a corda no final. Confortável para o ombro.",
+     "sub": "Tríceps na barra V",
+     "scheme": "straight",
+     "en": {
+      "name": "Rope triceps pushdown",
+      "note": "Elbows pinned to your sides, spread the rope at the bottom. Shoulder-friendly.",
+      "sub": "V-bar pushdown"
+     },
+     "bonusFromWeek": 7
+    }
+   ]
+  },
+  "C": {
+   "name": "Treino C",
+   "focus": "Costas, bíceps e deltoide posterior",
+   "label": "C",
+   "en": {
+    "name": "Workout C",
+    "focus": "Back, biceps & rear delts"
+   },
+   "exercises": [
+    {
+     "id": "puxada-neutra",
+     "name": "Puxada frente, pegada neutra",
+     "sets": 4,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 120,
+     "group": "costas",
+     "compound": true,
+     "note": "Peito alto, puxe os cotovelos em direção ao quadril.",
+     "sub": "Puxada frente aberta",
+     "scheme": "straight",
+     "en": {
+      "name": "Neutral-grip lat pulldown",
+      "note": "Chest up, drive the elbows toward the hips.",
+      "sub": "Wide-grip lat pulldown"
+     },
+     "feeders": [
+      {
+       "pct": 50,
+       "reps": 8
+      }
+     ]
+    },
+    {
+     "id": "remada-curvada",
+     "name": "Remada curvada c/ barra",
+     "sets": 3,
+     "reps": "6–10",
+     "repMin": 6,
+     "repMax": 10,
+     "rir": "2",
+     "rest": 120,
+     "group": "costas",
+     "compound": true,
+     "note": "Tronco a ~45°, sem roubar com o quadril. Nunca até a falha.",
+     "sub": "Remada cavalinho (barra T)",
+     "scheme": "straight",
+     "en": {
+      "name": "Barbell bent-over row",
+      "note": "Torso at ~45°, no hip swing. Never to failure.",
+      "sub": "T-bar row"
+     }
+    },
+    {
+     "id": "remada-apoiada",
+     "name": "Remada com peito apoiado na máquina",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1",
+     "rest": 105,
+     "group": "costas",
+     "compound": true,
+     "note": "Peito no apoio, sem impulso. Pode fazer com os dois braços juntos ou alternando: é a única exceção do programa.",
+     "sub": "Remada baixa sentada (cabo)",
+     "scheme": "straight",
+     "en": {
+      "name": "Chest-supported machine row",
+      "note": "Chest on the pad, no momentum. Both arms together or alternating: the only exception in the program.",
+      "sub": "Seated cable row"
+     }
+    },
+    {
+     "id": "crucifixo-inverso",
+     "name": "Crucifixo inverso na máquina",
+     "sets": 3,
+     "reps": "12–20",
+     "repMin": 12,
+     "repMax": 20,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "ombros",
+     "compound": false,
+     "note": "Deltoide posterior: braços quase estendidos, abra até a linha do corpo sem encolher os ombros.",
+     "sub": "Face pull na polia",
+     "scheme": "straight",
+     "en": {
+      "name": "Reverse pec deck",
+      "note": "Rear delts: arms almost straight, open to body line without shrugging.",
+      "sub": "Cable face pull"
+     }
+    },
+    {
+     "id": "rosca-direta",
+     "name": "Rosca direta",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "0–1",
+     "rest": 75,
+     "group": "biceps",
+     "compound": false,
+     "note": "Sem balanço. Barra reta ou W, a que for mais confortável para o punho.",
+     "sub": "Rosca na polia (barra)",
+     "scheme": "straight",
+     "en": {
+      "name": "Barbell curl",
+      "note": "No swinging. Straight or EZ bar, whichever is easier on the wrists.",
+      "sub": "Cable curl (bar)"
+     },
+     "bonusFromWeek": 7
+    }
+   ]
+  },
+  "D": {
+   "name": "Treino D",
+   "focus": "Pernas · posteriores e glúteos",
+   "label": "D",
+   "en": {
+    "name": "Workout D",
+    "focus": "Legs · hamstrings & glutes"
+   },
+   "exercises": [
+    {
+     "id": "stiff",
+     "name": "Stiff c/ barra",
+     "sets": 3,
+     "reps": "6–10",
+     "repMin": 6,
+     "repMax": 10,
+     "rir": "2–3",
+     "rest": 150,
+     "group": "posteriores",
+     "compound": true,
+     "note": "Nunca até a falha. Barra colada na perna, quadril para trás. Comece pelas séries de aproximação.",
+     "sub": "Stiff com halteres",
+     "scheme": "topBackoff",
+     "en": {
+      "name": "Barbell stiff-leg deadlift",
+      "note": "Never to failure. Bar close to the legs, hips back. Start with the feeder sets.",
+      "sub": "Dumbbell stiff-leg deadlift"
+     },
+     "feeders": [
+      {
+       "pct": 40,
+       "reps": 10
+      },
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 70,
+       "reps": 4
+      },
+      {
+       "pct": 85,
+       "reps": 2
+      }
+     ]
+    },
+    {
+     "id": "hack",
+     "name": "Hack machine",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 120,
+     "group": "quadriceps",
+     "compound": true,
+     "note": "Pés mais baixos para focar o quadríceps. Nunca até a falha.",
+     "sub": "Leg press 45°",
+     "scheme": "straight",
+     "en": {
+      "name": "Hack squat machine",
+      "note": "Feet lower on the platform to bias the quads. Never to failure.",
+      "sub": "45° leg press"
+     },
+     "feeders": [
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 75,
+       "reps": 4
+      }
+     ]
+    },
+    {
+     "id": "agachamento-sumo",
+     "name": "Agachamento sumô com halter",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 105,
+     "group": "adutores",
+     "compound": true,
+     "note": "No lugar da elevação pélvica. Pés afastados e apontados para fora, halter entre as pernas, tronco alto.",
+     "sub": "Cadeira adutora",
+     "scheme": "straight",
+     "en": {
+      "name": "Dumbbell sumo squat",
+      "note": "Instead of hip thrusts. Wide stance, toes out, dumbbell between the legs, torso tall.",
+      "sub": "Hip adduction machine"
+     }
+    },
+    {
+     "id": "cadeira-flexora",
+     "name": "Cadeira flexora",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 75,
+     "group": "posteriores",
+     "compound": false,
+     "note": "2 s na descida. A última série pode ir até a falha.",
+     "sub": "Mesa flexora",
+     "scheme": "straight",
+     "en": {
+      "name": "Seated leg curl",
+      "note": "2 s on the way down. The last set may go to failure.",
+      "sub": "Lying leg curl"
+     }
+    },
+    {
+     "id": "panturrilha-sentada",
+     "name": "Panturrilha sentada",
+     "sets": 2,
+     "reps": "12–15",
+     "repMin": 12,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "panturrilha",
+     "compound": false,
+     "note": "Pausa embaixo.",
+     "sub": "Panturrilha no leg press",
+     "scheme": "straight",
+     "en": {
+      "name": "Seated calf raise",
+      "note": "Pause at the bottom.",
+      "sub": "Leg press calf raise"
+     }
+    },
+    {
+     "id": "abdominal-infra",
+     "name": "Abdominal infra (elevação de pernas)",
+     "sets": 2,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "1",
+     "rest": 60,
+     "group": "abdomen",
+     "compound": false,
+     "note": "Enrole a pelve ao subir os joelhos, sem balançar.",
+     "sub": "Abdominal na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Hanging knee raise",
+      "note": "Curl the pelvis as you raise the knees, no swinging.",
+      "sub": "Machine crunch"
+     }
+    }
+   ]
+  },
+  "E": {
+   "name": "Treino E",
+   "focus": "Superiores · peito, costas e braços",
+   "label": "E",
+   "en": {
+    "name": "Workout E",
+    "focus": "Upper · chest, back & arms"
+   },
+   "exercises": [
+    {
+     "id": "supino-halteres",
+     "name": "Supino reto com halteres",
+     "sets": 3,
+     "reps": "6–10",
+     "repMin": 6,
+     "repMax": 10,
+     "rir": "2",
+     "rest": 120,
+     "group": "peito",
+     "compound": true,
+     "note": "Escápulas retraídas, desça até o halter alinhar ao peito.",
+     "sub": "Chest press (máquina)",
+     "scheme": "topBackoff",
+     "en": {
+      "name": "Dumbbell bench press",
+      "note": "Shoulder blades retracted, lower until the dumbbells line up with your chest.",
+      "sub": "Machine chest press"
+     },
+     "feeders": [
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 70,
+       "reps": 4
+      }
+     ]
+    },
+    {
+     "id": "puxada-aberta",
+     "name": "Puxada frente aberta",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 105,
+     "group": "costas",
+     "compound": true,
+     "note": "Peito para cima, leve a barra até o alto do peito.",
+     "sub": "Puxada alta na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Wide-grip lat pulldown",
+      "note": "Chest up, bring the bar to your upper chest.",
+      "sub": "Machine pulldown"
+     }
+    },
+    {
+     "id": "crossover-baixo-alto",
+     "name": "Crossover de baixo para cima",
+     "sets": 3,
+     "reps": "12–15",
+     "repMin": 12,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "peito",
+     "compound": false,
+     "note": "Foco na parte de cima do peito, cotovelos levemente flexionados.",
+     "sub": "Crucifixo no peck deck",
+     "scheme": "straight",
+     "en": {
+      "name": "Low-to-high cable fly",
+      "note": "Upper-chest focus, slightly bent elbows.",
+      "sub": "Pec deck fly"
+     },
+     "bonusFromWeek": 4
+    },
+    {
+     "id": "elevacao-lateral",
+     "name": "Elevação lateral c/ halteres",
+     "sets": 3,
+     "reps": "12–20",
+     "repMin": 12,
+     "repMax": 20,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "ombros",
+     "compound": false,
+     "note": "Os dois braços juntos. Suba até a linha do ombro e controle a descida.",
+     "sub": "Elevação lateral na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Dumbbell lateral raise",
+      "note": "Both arms together. Raise to shoulder height and control the way down.",
+      "sub": "Machine lateral raise"
+     },
+     "bonusFromWeek": 4
+    },
+    {
+     "id": "triceps-pulley-barra",
+     "name": "Tríceps pulley (barra reta)",
+     "sets": 2,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "triceps",
+     "compound": false,
+     "note": "Cotovelos colados ao corpo. Bi-set com a rosca: alterne sem descanso.",
+     "sub": "Tríceps na corda",
+     "scheme": "straight",
+     "en": {
+      "name": "Straight-bar pushdown",
+      "note": "Elbows pinned to your body. Superset with the curl: alternate without rest.",
+      "sub": "Rope pushdown"
+     },
+     "superset": "E1"
+    },
+    {
+     "id": "rosca-scott-maquina",
+     "name": "Rosca Scott na máquina",
+     "sets": 2,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "biceps",
+     "compound": false,
+     "note": "Braço todo apoiado, desça até quase estender.",
+     "sub": "Rosca Scott (barra W)",
+     "scheme": "straight",
+     "en": {
+      "name": "Machine preacher curl",
+      "note": "Whole upper arm on the pad, lower until almost straight.",
+      "sub": "EZ-bar preacher curl"
+     },
+     "superset": "E1"
+    }
+   ]
+  },
+  "A2": {
+   "name": "Treino A",
+   "focus": "Pernas · quadríceps (variação)",
+   "label": "A",
+   "en": {
+    "name": "Workout A",
+    "focus": "Legs · quads (variation)"
+   },
+   "exercises": [
+    {
+     "id": "agachamento",
+     "name": "Agachamento livre",
+     "sets": 3,
+     "reps": "5–8",
+     "repMin": 5,
+     "repMax": 8,
+     "rir": "2–3",
+     "rest": 180,
+     "group": "quadriceps",
+     "compound": true,
+     "note": "Nunca até a falha. Profundidade que você controla. Comece pelas séries de aproximação: elas são o seu aquecimento.",
+     "sub": "Agachamento no Smith",
+     "scheme": "topBackoff",
+     "en": {
+      "name": "Barbell back squat",
+      "note": "Never to failure. Use a depth you can control. Start with the feeder sets: they are your warm-up.",
+      "sub": "Smith machine squat"
+     },
+     "feeders": [
+      {
+       "pct": 40,
+       "reps": 10
+      },
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 70,
+       "reps": 4
+      },
+      {
+       "pct": 85,
+       "reps": 2
+      }
+     ]
+    },
+    {
+     "id": "hack",
+     "name": "Hack machine",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 120,
+     "group": "quadriceps",
+     "compound": true,
+     "note": "Pés mais baixos para focar o quadríceps. Nunca até a falha.",
+     "sub": "Leg press 45°",
+     "scheme": "straight",
+     "en": {
+      "name": "Hack squat machine",
+      "note": "Feet lower on the platform to bias the quads. Never to failure.",
+      "sub": "45° leg press"
+     }
+    },
+    {
+     "id": "cadeira-extensora",
+     "name": "Cadeira extensora",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 75,
+     "group": "quadriceps",
+     "compound": false,
+     "note": "Segure 1 s em cima. A última série pode ir até a falha.",
+     "sub": "Sissy squat no aparelho",
+     "scheme": "straight",
+     "en": {
+      "name": "Leg extension",
+      "note": "Hold 1 s at the top. The last set may go to failure.",
+      "sub": "Sissy squat machine"
+     }
+    },
+    {
+     "id": "cadeira-flexora",
+     "name": "Cadeira flexora",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 75,
+     "group": "posteriores",
+     "compound": false,
+     "note": "2 s na descida. A última série pode ir até a falha.",
+     "sub": "Mesa flexora",
+     "scheme": "straight",
+     "en": {
+      "name": "Seated leg curl",
+      "note": "2 s on the way down. The last set may go to failure.",
+      "sub": "Lying leg curl"
+     }
+    },
+    {
+     "id": "panturrilha-leg",
+     "name": "Panturrilha no leg press",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "panturrilha",
+     "compound": false,
+     "note": "Pausa de 1 s embaixo, amplitude completa.",
+     "sub": "Panturrilha em pé (máquina)",
+     "scheme": "straight",
+     "en": {
+      "name": "Leg press calf raise",
+      "note": "1 s pause at the bottom, full range.",
+      "sub": "Standing calf raise machine"
+     }
+    },
+    {
+     "id": "abdominal-maquina",
+     "name": "Abdominal na máquina",
+     "sets": 2,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "1",
+     "rest": 60,
+     "group": "abdomen",
+     "compound": false,
+     "note": "Flexione a coluna, não o quadril.",
+     "sub": "Abdominal na polia (crunch)",
+     "scheme": "straight",
+     "en": {
+      "name": "Ab crunch machine",
+      "note": "Flex your spine, not your hips.",
+      "sub": "Cable crunch"
+     }
+    }
+   ]
+  },
+  "B2": {
+   "name": "Treino B",
+   "focus": "Peito, ombros e tríceps (variação)",
+   "label": "B",
+   "en": {
+    "name": "Workout B",
+    "focus": "Chest, shoulders & triceps (variation)"
+   },
+   "exercises": [
+    {
+     "id": "supino-inclinado-halteres",
+     "name": "Supino inclinado c/ halteres (30°)",
+     "sets": 4,
+     "reps": "6–10",
+     "repMin": 6,
+     "repMax": 10,
+     "rir": "2",
+     "rest": 150,
+     "group": "peito",
+     "compound": true,
+     "note": "Seu principal exercício de peito. Escápulas retraídas, cotovelos a ~45–60°.",
+     "sub": "Supino inclinado no Smith (30°)",
+     "scheme": "topBackoff",
+     "en": {
+      "name": "Incline dumbbell press (30°)",
+      "note": "Your main chest lift. Shoulder blades retracted, elbows at ~45–60°.",
+      "sub": "Smith incline press (30°)"
+     },
+     "feeders": [
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 70,
+       "reps": 4
+      }
+     ]
+    },
+    {
+     "id": "chest-press",
+     "name": "Chest press (máquina)",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1",
+     "rest": 105,
+     "group": "peito",
+     "compound": true,
+     "note": "Máquina estável: dá para chegar perto da falha com segurança. A última série pode ir até a falha.",
+     "sub": "Supino reto com halteres",
+     "scheme": "straight",
+     "en": {
+      "name": "Machine chest press",
+      "note": "A stable machine lets you train close to failure safely. The last set may go to failure.",
+      "sub": "Flat dumbbell press"
+     }
+    },
+    {
+     "id": "crossover",
+     "name": "Crossover polia média",
+     "sets": 3,
+     "reps": "12–15",
+     "repMin": 12,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "peito",
+     "compound": false,
+     "note": "Cotovelos levemente flexionados, aperte no centro.",
+     "sub": "Crucifixo no peck deck",
+     "scheme": "straight",
+     "en": {
+      "name": "Cable fly",
+      "note": "Slightly bent elbows, squeeze in the middle.",
+      "sub": "Pec deck fly"
+     },
+     "bonusFromWeek": 4
+    },
+    {
+     "id": "elevacao-lateral",
+     "name": "Elevação lateral c/ halteres",
+     "sets": 4,
+     "reps": "12–20",
+     "repMin": 12,
+     "repMax": 20,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "ombros",
+     "compound": false,
+     "note": "Os dois braços juntos. Suba até a linha do ombro e controle a descida.",
+     "sub": "Elevação lateral na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Dumbbell lateral raise",
+      "note": "Both arms together. Raise to shoulder height and control the way down.",
+      "sub": "Machine lateral raise"
+     }
+    },
+    {
+     "id": "triceps-barra-v",
+     "name": "Tríceps na barra V",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "triceps",
+     "compound": false,
+     "note": "Cotovelos fixos ao lado do corpo.",
+     "sub": "Tríceps na corda",
+     "scheme": "straight",
+     "en": {
+      "name": "V-bar pushdown",
+      "note": "Elbows pinned to your sides.",
+      "sub": "Rope pushdown"
+     },
+     "bonusFromWeek": 7
+    }
+   ]
+  },
+  "C2": {
+   "name": "Treino C",
+   "focus": "Costas, bíceps e deltoide posterior (variação)",
+   "label": "C",
+   "en": {
+    "name": "Workout C",
+    "focus": "Back, biceps & rear delts (variation)"
+   },
+   "exercises": [
+    {
+     "id": "puxada-neutra",
+     "name": "Puxada frente, pegada neutra",
+     "sets": 4,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 120,
+     "group": "costas",
+     "compound": true,
+     "note": "Peito alto, puxe os cotovelos em direção ao quadril.",
+     "sub": "Puxada frente aberta",
+     "scheme": "straight",
+     "en": {
+      "name": "Neutral-grip lat pulldown",
+      "note": "Chest up, drive the elbows toward the hips.",
+      "sub": "Wide-grip lat pulldown"
+     },
+     "feeders": [
+      {
+       "pct": 50,
+       "reps": 8
+      }
+     ]
+    },
+    {
+     "id": "remada-curvada",
+     "name": "Remada curvada c/ barra",
+     "sets": 3,
+     "reps": "6–10",
+     "repMin": 6,
+     "repMax": 10,
+     "rir": "2",
+     "rest": 120,
+     "group": "costas",
+     "compound": true,
+     "note": "Tronco a ~45°, sem roubar com o quadril. Nunca até a falha.",
+     "sub": "Remada cavalinho (barra T)",
+     "scheme": "straight",
+     "en": {
+      "name": "Barbell bent-over row",
+      "note": "Torso at ~45°, no hip swing. Never to failure.",
+      "sub": "T-bar row"
+     }
+    },
+    {
+     "id": "remada-apoiada",
+     "name": "Remada com peito apoiado na máquina",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1",
+     "rest": 105,
+     "group": "costas",
+     "compound": true,
+     "note": "Peito no apoio, sem impulso. Pode fazer com os dois braços juntos ou alternando: é a única exceção do programa.",
+     "sub": "Remada baixa sentada (cabo)",
+     "scheme": "straight",
+     "en": {
+      "name": "Chest-supported machine row",
+      "note": "Chest on the pad, no momentum. Both arms together or alternating: the only exception in the program.",
+      "sub": "Seated cable row"
+     }
+    },
+    {
+     "id": "face-pull",
+     "name": "Face pull na polia",
+     "sets": 3,
+     "reps": "12–20",
+     "repMin": 12,
+     "repMax": 20,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "ombros",
+     "compound": false,
+     "note": "Corda na altura do rosto, puxe abrindo as mãos e girando os ombros para trás.",
+     "sub": "Crucifixo inverso na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Cable face pull",
+      "note": "Rope at face height, pull apart and rotate the shoulders back.",
+      "sub": "Reverse pec deck"
+     }
+    },
+    {
+     "id": "rosca-martelo",
+     "name": "Rosca martelo (simultânea)",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "0–1",
+     "rest": 75,
+     "group": "biceps",
+     "compound": false,
+     "note": "Os dois braços juntos, cotovelos fixos.",
+     "sub": "Rosca martelo na corda",
+     "scheme": "straight",
+     "en": {
+      "name": "Hammer curl (both arms)",
+      "note": "Both arms together, elbows pinned.",
+      "sub": "Rope hammer curl"
+     },
+     "bonusFromWeek": 7
+    }
+   ]
+  },
+  "D2": {
+   "name": "Treino D",
+   "focus": "Pernas · posteriores e glúteos (variação)",
+   "label": "D",
+   "en": {
+    "name": "Workout D",
+    "focus": "Legs · hamstrings & glutes (variation)"
+   },
+   "exercises": [
+    {
+     "id": "stiff",
+     "name": "Stiff c/ barra",
+     "sets": 3,
+     "reps": "6–10",
+     "repMin": 6,
+     "repMax": 10,
+     "rir": "2–3",
+     "rest": 150,
+     "group": "posteriores",
+     "compound": true,
+     "note": "Nunca até a falha. Barra colada na perna, quadril para trás. Comece pelas séries de aproximação.",
+     "sub": "Stiff com halteres",
+     "scheme": "topBackoff",
+     "en": {
+      "name": "Barbell stiff-leg deadlift",
+      "note": "Never to failure. Bar close to the legs, hips back. Start with the feeder sets.",
+      "sub": "Dumbbell stiff-leg deadlift"
+     },
+     "feeders": [
+      {
+       "pct": 40,
+       "reps": 10
+      },
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 70,
+       "reps": 4
+      },
+      {
+       "pct": 85,
+       "reps": 2
+      }
+     ]
+    },
+    {
+     "id": "leg-press",
+     "name": "Leg press 45°",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 120,
+     "group": "quadriceps",
+     "compound": true,
+     "note": "Desça até o limite sem tirar a lombar do encosto.",
+     "sub": "Hack machine",
+     "scheme": "straight",
+     "en": {
+      "name": "45° leg press",
+      "note": "Go as deep as you can without lifting your lower back.",
+      "sub": "Hack squat machine"
+     },
+     "feeders": [
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 75,
+       "reps": 4
+      }
+     ]
+    },
+    {
+     "id": "agachamento-sumo",
+     "name": "Agachamento sumô com halter",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 105,
+     "group": "adutores",
+     "compound": true,
+     "note": "No lugar da elevação pélvica. Pés afastados e apontados para fora, halter entre as pernas, tronco alto.",
+     "sub": "Cadeira adutora",
+     "scheme": "straight",
+     "en": {
+      "name": "Dumbbell sumo squat",
+      "note": "Instead of hip thrusts. Wide stance, toes out, dumbbell between the legs, torso tall.",
+      "sub": "Hip adduction machine"
+     }
+    },
+    {
+     "id": "mesa-flexora",
+     "name": "Mesa flexora",
+     "sets": 3,
+     "reps": "10–12",
+     "repMin": 10,
+     "repMax": 12,
+     "rir": "1",
+     "rest": 75,
+     "group": "posteriores",
+     "compound": false,
+     "note": "Quadril colado no banco, 2 s na descida.",
+     "sub": "Cadeira flexora",
+     "scheme": "straight",
+     "en": {
+      "name": "Lying leg curl",
+      "note": "Hips glued to the bench, 2 s on the way down.",
+      "sub": "Seated leg curl"
+     }
+    },
+    {
+     "id": "panturrilha-sentada",
+     "name": "Panturrilha sentada",
+     "sets": 2,
+     "reps": "12–15",
+     "repMin": 12,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "panturrilha",
+     "compound": false,
+     "note": "Pausa embaixo.",
+     "sub": "Panturrilha no leg press",
+     "scheme": "straight",
+     "en": {
+      "name": "Seated calf raise",
+      "note": "Pause at the bottom.",
+      "sub": "Leg press calf raise"
+     }
+    },
+    {
+     "id": "abdominal-polia",
+     "name": "Abdominal na polia (crunch)",
+     "sets": 2,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "1",
+     "rest": 60,
+     "group": "abdomen",
+     "compound": false,
+     "note": "Flexione a coluna, não o quadril.",
+     "sub": "Abdominal na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Cable crunch",
+      "note": "Flex the spine, not the hips.",
+      "sub": "Machine crunch"
+     }
+    }
+   ]
+  },
+  "E2": {
+   "name": "Treino E",
+   "focus": "Superiores · peito, costas e braços (variação)",
+   "label": "E",
+   "en": {
+    "name": "Workout E",
+    "focus": "Upper · chest, back & arms (variation)"
+   },
+   "exercises": [
+    {
+     "id": "supino-halteres",
+     "name": "Supino reto com halteres",
+     "sets": 3,
+     "reps": "6–10",
+     "repMin": 6,
+     "repMax": 10,
+     "rir": "2",
+     "rest": 120,
+     "group": "peito",
+     "compound": true,
+     "note": "Escápulas retraídas, desça até o halter alinhar ao peito.",
+     "sub": "Chest press (máquina)",
+     "scheme": "topBackoff",
+     "en": {
+      "name": "Dumbbell bench press",
+      "note": "Shoulder blades retracted, lower until the dumbbells line up with your chest.",
+      "sub": "Machine chest press"
+     },
+     "feeders": [
+      {
+       "pct": 50,
+       "reps": 8
+      },
+      {
+       "pct": 70,
+       "reps": 4
+      }
+     ]
+    },
+    {
+     "id": "puxada-aberta",
+     "name": "Puxada frente aberta",
+     "sets": 3,
+     "reps": "8–12",
+     "repMin": 8,
+     "repMax": 12,
+     "rir": "1–2",
+     "rest": 105,
+     "group": "costas",
+     "compound": true,
+     "note": "Peito para cima, leve a barra até o alto do peito.",
+     "sub": "Puxada alta na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Wide-grip lat pulldown",
+      "note": "Chest up, bring the bar to your upper chest.",
+      "sub": "Machine pulldown"
+     }
+    },
+    {
+     "id": "peck-deck",
+     "name": "Crucifixo no peck deck",
+     "sets": 3,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 75,
+     "group": "peito",
+     "compound": false,
+     "note": "Aperte 1 s no centro e pare antes do alongamento extremo.",
+     "sub": "Crossover polia média",
+     "scheme": "straight",
+     "en": {
+      "name": "Pec deck fly",
+      "note": "Squeeze 1 s in the middle and stop before the extreme stretch.",
+      "sub": "Cable fly"
+     },
+     "bonusFromWeek": 4
+    },
+    {
+     "id": "elevacao-lateral",
+     "name": "Elevação lateral c/ halteres",
+     "sets": 3,
+     "reps": "12–20",
+     "repMin": 12,
+     "repMax": 20,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "ombros",
+     "compound": false,
+     "note": "Os dois braços juntos. Suba até a linha do ombro e controle a descida.",
+     "sub": "Elevação lateral na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "Dumbbell lateral raise",
+      "note": "Both arms together. Raise to shoulder height and control the way down.",
+      "sub": "Machine lateral raise"
+     },
+     "bonusFromWeek": 4
+    },
+    {
+     "id": "triceps-corda",
+     "name": "Tríceps na corda",
+     "sets": 2,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "triceps",
+     "compound": false,
+     "note": "Cotovelos fixos ao lado do corpo, abra a corda no final. Confortável para o ombro. Bi-set com a rosca: alterne sem descanso.",
+     "sub": "Tríceps na barra V",
+     "scheme": "straight",
+     "en": {
+      "name": "Rope triceps pushdown",
+      "note": "Elbows pinned to your sides, spread the rope at the bottom. Shoulder-friendly. Superset with the curl: alternate without rest.",
+      "sub": "V-bar pushdown"
+     },
+     "superset": "E1"
+    },
+    {
+     "id": "rosca-scott",
+     "name": "Rosca Scott (barra W)",
+     "sets": 2,
+     "reps": "10–15",
+     "repMin": 10,
+     "repMax": 15,
+     "rir": "0–1",
+     "rest": 60,
+     "group": "biceps",
+     "compound": false,
+     "note": "Braço todo apoiado, desça até quase estender.",
+     "sub": "Rosca Scott na máquina",
+     "scheme": "straight",
+     "en": {
+      "name": "EZ-bar preacher curl",
+      "note": "Whole upper arm on the pad, lower until almost straight.",
+      "sub": "Machine preacher curl"
+     },
+     "superset": "E1"
+    }
+   ]
+  }
+ },
+ "en": {
+  "name": "Legs · Push · Pull · Legs · Upper — 5x",
+  "notes": "17-week program, 5 sessions a week (Sun, Mon, Tue, Thu, Fri), cardio on Wednesday and rest on Saturday. Starts Monday, Nov 30. Week 1: calibration at RIR 2–3. Block 1 until Jan 23; Block 2 (Jan 24 – Mar 20) swaps only the accessories and keeps the main lifts. Deload the week of Mar 21. No unilateral or alternating exercises (except the chest-supported row) and triceps only on cables.",
+  "progression": "Double progression: when every set reaches the top of the rep range at the prescribed RIR, add load (+2.5–5 kg on leg compounds; +1–2.5 kg or the next dumbbell on upper body; next step on machines) and drop back to the bottom of the range. Optional extra sets appear from Dec 20 (chest and shoulders) and Jan 10 (arms): do them only if loads are rising or stable, soreness fades within 72 h and sleep is normal. Take an early 1-week deload if 2 signs appear: load or reps dropping for 2 sessions on several exercises, persistent fatigue, worse sleep or joint pain.",
+  "warmup": [
+   "Band external rotation, both arms together — 1×15 (upper days)",
+   "Band pull-apart — 1×15 (upper days)",
+   "Warm up on the first exercise: do the listed feeder sets before your working sets"
+  ]
+ },
+ "meta": {
+  "split": "Pernas · Push · Pull · Pernas · Superiores",
+  "days": 5,
+  "minutes": "~45–55",
+  "weeks": 17,
+  "level": [
+   "Intermediário",
+   "Intermediate"
+  ],
+  "desc": [
+   "Seu plano atual: 17 semanas, 5 treinos por semana (dom pernas, seg peito/ombros/tríceps, ter costas/bíceps, qui pernas, sex superiores), cardio na quarta e descanso no sábado. Começa em 30/11 com uma semana de calibração. Peito 2x com o maior volume da semana.",
+   "Your current plan: 17 weeks, 5 sessions a week (Sun legs, Mon chest/shoulders/triceps, Tue back/biceps, Thu legs, Fri upper), cardio on Wednesday and rest on Saturday. Starts Nov 30 with a calibration week. Chest twice a week with the most volume."
+  ]
+ }
+}
