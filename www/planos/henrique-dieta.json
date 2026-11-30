@@ -1,0 +1,427 @@
+{
+ "format": "treino-app/diet@1",
+ "id": "henrique-dieta-v1",
+ "version": 2,
+ "name": "Recomposição corporal — Henrique",
+ "author": "Claude · Personal Trainer",
+ "startDate": "2026-12-01",
+ "reviews": [
+  "2026-12-15",
+  "2026-12-29"
+ ],
+ "summary": "Déficit moderado (~500 kcal/dia), proteína alta e cardápio fixo de segunda a sexta, que combina com as marmitas. As calorias são estimativas: quem calibra o plano é a média semanal do peso.",
+ "targets": {
+  "kcal": 2340,
+  "p": 210,
+  "c": 230,
+  "f": 60,
+  "fiber": 38,
+  "water": 3500,
+  "steps": "5.000 → 8.000/dia",
+  "pace": "0,5–0,7 kg/semana"
+ },
+ "weekendNote": "Fim de semana: mesmas refeições, com horários livres. Refeição livre no sábado à noite e 1 doce no fim de semana — registre em “Fora do plano”. Domingo: churrasco no almoço, ~150 g de carne pronta sem a capa de gordura, com 100 g de arroz.",
+ "meals": [
+  {
+   "id": "pre",
+   "time": "06:45",
+   "name": "Pré-treino",
+   "items": [
+    "Café preto",
+    "Água"
+   ],
+   "kcal": 0,
+   "p": 0,
+   "c": 0,
+   "f": 0,
+   "note": "Se o treino de pernas render menos em jejum: 1 banana com o café antes de sair."
+  },
+  {
+   "id": "cafe",
+   "time": "08:30",
+   "name": "Café pós-treino",
+   "items": [
+    "3 ovos + 2 claras mexidos em frigideira antiaderente",
+    "2 fatias de pão de forma integral",
+    "15 g de requeijão light",
+    "1 banana (ou outra fruta da tabela)",
+    "Café com 50 ml de leite desnatado",
+    "Creatina 5 g"
+   ],
+   "kcal": 500,
+   "p": 36,
+   "c": 53,
+   "f": 18
+  },
+  {
+   "id": "almoco",
+   "time": "12:00",
+   "name": "Almoço (marmita)",
+   "short": "180 g arroz · 100 g feijão",
+   "items": [
+    "180 g de arroz",
+    "100 g de feijão",
+    "150 g de frango grelhado (≈ 200 g cru)",
+    "150 g de legumes (cabotiá, cenoura, beterraba)",
+    "Salada e tomate à vontade",
+    "1 colher de chá de azeite"
+   ],
+   "kcal": 690,
+   "p": 59,
+   "c": 80,
+   "f": 13,
+   "alts": [
+    {
+     "id": "150",
+     "name": "Arroz e feijão 150 g + 150 g",
+     "short": "150 g + 150 g",
+     "items": [
+      "150 g de arroz",
+      "150 g de feijão",
+      "150 g de frango grelhado (≈ 200 g cru)",
+      "150 g de legumes",
+      "Salada e tomate à vontade",
+      "1 colher de chá de azeite"
+     ],
+     "kcal": 690,
+     "p": 61,
+     "c": 78,
+     "f": 13
+    },
+    {
+     "id": "frango",
+     "name": "Com mais frango (sem ceia)",
+     "short": "+50 g de frango",
+     "items": [
+      "180 g de arroz",
+      "100 g de feijão",
+      "200 g de frango grelhado (≈ 270 g cru)",
+      "150 g de legumes",
+      "Salada e tomate à vontade",
+      "1 colher de chá de azeite"
+     ],
+     "kcal": 770,
+     "p": 75,
+     "c": 80,
+     "f": 14,
+     "note": "Nesse dia, pule a ceia."
+    }
+   ]
+  },
+  {
+   "id": "lanche",
+   "time": "16:00",
+   "name": "Lanche",
+   "short": "Iogurte + whey + aveia",
+   "items": [
+    "170 g de iogurte natural",
+    "30 g de whey (misturado no iogurte)",
+    "30 g de aveia"
+   ],
+   "kcal": 335,
+   "p": 33,
+   "c": 26,
+   "f": 10,
+   "alts": [
+    {
+     "id": "sand",
+     "name": "Sanduíche de frango",
+     "short": "Sanduíche",
+     "items": [
+      "2 fatias de pão de forma integral",
+      "80 g de frango desfiado",
+      "15 g de requeijão light"
+     ],
+     "kcal": 280,
+     "p": 32,
+     "c": 26,
+     "f": 6
+    },
+    {
+     "id": "shake",
+     "name": "Shake",
+     "short": "Shake",
+     "items": [
+      "30 g de whey",
+      "1 banana",
+      "200 ml de leite desnatado"
+     ],
+     "kcal": 275,
+     "p": 29,
+     "c": 35,
+     "f": 3
+    }
+   ]
+  },
+  {
+   "id": "jantar",
+   "time": "19:00",
+   "name": "Jantar",
+   "short": "Padrão",
+   "items": [
+    "100 g de arroz",
+    "150 g de feijão",
+    "130 g de patinho moído pronto (≈ 175 g cru)",
+    "Legumes e salada à vontade",
+    "1 colher de chá de azeite"
+   ],
+   "kcal": 670,
+   "p": 59,
+   "c": 58,
+   "f": 18,
+   "note": "Até 3 vezes por semana, troque por um jantar alternativo.",
+   "alts": [
+    {
+     "id": "burger",
+     "name": "Hambúrguer caseiro",
+     "short": "Hambúrguer",
+     "items": [
+      "Pão de hambúrguer",
+      "150 g de patinho moído (peso cru) + 1 ovo",
+      "1 fatia de muçarela",
+      "Alface, tomate e cebola",
+      "150 g de batata na airfryer"
+     ],
+     "kcal": 600,
+     "p": 50,
+     "c": 60,
+     "f": 18
+    },
+    {
+     "id": "bolo",
+     "name": "Macarrão à bolonhesa",
+     "short": "Bolonhesa",
+     "items": [
+      "150 g de macarrão cozido",
+      "130 g de patinho moído",
+      "Molho de tomate caseiro",
+      "Salada"
+     ],
+     "kcal": 600,
+     "p": 56,
+     "c": 58,
+     "f": 15
+    },
+    {
+     "id": "tila",
+     "name": "Tilápia com batata",
+     "short": "Tilápia",
+     "items": [
+      "180 g de tilápia grelhada",
+      "300 g de batata cozida",
+      "Feijão",
+      "Legumes",
+      "1 colher de chá de azeite"
+     ],
+     "kcal": 610,
+     "p": 59,
+     "c": 64,
+     "f": 10
+    }
+   ]
+  },
+  {
+   "id": "ceia",
+   "time": "21:30",
+   "name": "Ceia",
+   "short": "Whey + leite desnatado",
+   "items": [
+    "20 g de whey (cerca de 2/3 do medidor)",
+    "200 ml de leite desnatado gelado"
+   ],
+   "kcal": 150,
+   "p": 21,
+   "c": 11,
+   "f": 2,
+   "note": "Fome depois do jantar: antecipe a ceia. Folhas, tomate, pepino, café e chá sem açúcar são livres.",
+   "alts": [
+    {
+     "id": "agua",
+     "name": "Whey com água",
+     "short": "Com água",
+     "items": [
+      "1 dose de whey (30 g)",
+      "Água gelada"
+     ],
+     "kcal": 120,
+     "p": 22,
+     "c": 3,
+     "f": 2
+    },
+    {
+     "id": "integral",
+     "name": "Whey com leite integral",
+     "short": "Leite integral",
+     "items": [
+      "20 g de whey",
+      "200 ml de leite integral"
+     ],
+     "kcal": 200,
+     "p": 21,
+     "c": 11,
+     "f": 8,
+     "note": "Só de vez em quando: 50 kcal e 6 g de gordura a mais que com o desnatado."
+    }
+   ]
+  }
+ ],
+ "sections": [
+  {
+   "title": "Substituições",
+   "table": {
+    "head": [
+     "Se quiser trocar…",
+     "…use (equivalente)"
+    ],
+    "rows": [
+     [
+      "Arroz (cada 100 g)",
+      "Macarrão cozido 80 g · batata inglesa 250 g · batata-doce 170 g · mandioca 100 g"
+     ],
+     [
+      "Feijão 150 g",
+      "Lentilha 120 g · grão-de-bico 70 g"
+     ],
+     [
+      "Feijão por arroz (almoço)",
+      "Cada 50 g de feijão a menos = 30 g de arroz a mais. Limite: 50 g de feijão + 210 g de arroz. O feijão do jantar fica em 150 g."
+     ],
+     [
+      "Frango 150 g",
+      "Sassami 150 g · patinho 130 g · tilápia 180 g"
+     ],
+     [
+      "Pão de forma (2 fatias)",
+      "1 pão francês"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Frutas",
+   "text": "Cada porção equivale a 1 banana ou 1 maçã média: ~90 kcal e ~22 g de carboidrato. Em dezembro, manga, abacaxi, melancia e uva estão na safra e costumam sair mais em conta.",
+   "table": {
+    "head": [
+     "Fruta",
+     "Porção"
+    ],
+    "rows": [
+     [
+      "Banana",
+      "1 média"
+     ],
+     [
+      "Maçã",
+      "1 média (150 g)"
+     ],
+     [
+      "Pera",
+      "1 média (160 g)"
+     ],
+     [
+      "Mamão",
+      "200 g (1 fatia grande)"
+     ],
+     [
+      "Manga",
+      "150 g (meia manga média)"
+     ],
+     [
+      "Abacaxi",
+      "180 g (2 a 3 fatias)"
+     ],
+     [
+      "Melancia",
+      "270 g (1 fatia média)"
+     ],
+     [
+      "Melão",
+      "300 g (2 a 3 fatias)"
+     ],
+     [
+      "Uva",
+      "160 g (1 cacho pequeno)"
+     ],
+     [
+      "Laranja",
+      "2 médias"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Fim de semana e festas",
+   "items": [
+    "Sábado: mesmas refeições, com horários livres. A refeição livre fica no sábado à noite, porque o carboidrato a mais abastece o treino de pernas de domingo. Ex.: 3–4 fatias de pizza ou um hambúrguer artesanal, com refrigerante zero. É uma refeição, não o dia inteiro.",
+    "Doce: 1 porção no fim de semana — 300 ml de açaí zero (sem leite condensado; pode levar whey ou banana) ou 25–30 g de chocolate 70%.",
+    "Domingo: churrasco liberado no almoço. Picanha, fraldinha ou contra-filé, cerca de 150 g pronta, sem a capa de gordura, com 100 g de arroz. Farofa ou pão de alho: escolha um, não os dois.",
+    "Natal e Ano-Novo: cada ceia conta como a refeição livre daquela semana.",
+    "Depois da refeição livre, a balança pode subir de 0,5 a 1 kg no dia seguinte (sal e carboidrato). É água. Siga o plano normalmente, sem compensar pulando refeições.",
+    "Pizza, açaí comum, sorvete, chocolate ao leite e refrigerante normal só nesses momentos. Refrigerante zero e café estão liberados todo dia."
+   ]
+  },
+  {
+   "title": "Na cozinha",
+   "items": [
+    "Balança de cozinha nas 2 primeiras semanas. Depois, use sempre o mesmo pote e a mesma concha, e confira de vez em quando.",
+    "Marmitas 2 vezes por semana (domingo e quarta), para 7 almoços e 7 jantares: ~1,4 kg de frango cru (~1,9 kg se usar a versão com mais frango), ~1,2 kg de patinho moído cru, arroz, feijão e uma assadeira de legumes.",
+    "Óleo medido: 1 colher de sopa para a panela inteira de arroz e 1 para a de feijão. Frango na airfryer ou na grelha."
+   ]
+  },
+  {
+   "title": "Suplementos",
+   "items": [
+    "Creatina: 5 g por dia, todos os dias. Não pare por causa da balança: a água que ela segura fica dentro do músculo e não é gordura.",
+    "Whey: praticidade para fechar a proteína — 1 dose (30 g) no lanche e 20 g na ceia.",
+    "Café: passe 1 das xícaras para antes do treino. No dia, fique abaixo de ~400 mg de cafeína (cerca de 4 xícaras).",
+    "Nada além disso tem evidência sólida para o objetivo. BCAA, glutamina e termogênicos não valem o gasto."
+   ]
+  },
+  {
+   "title": "Acompanhamento",
+   "items": [
+    "Peso: todo dia, em jejum, depois do banheiro. O que vale é a média da semana (aba Semana).",
+    "Medidas às quintas, em jejum: cintura no ponto mais estreito, abdômen na linha do umbigo, quadril na parte mais larga do glúteo. Fita paralela ao chão, sem apertar; meça 2 vezes e anote a média.",
+    "% de gordura (opcional): meça o pescoço logo abaixo do pomo de Adão para a estimativa pelo método da Marinha americana. A bioimpedância não é confiável enquanto usa creatina.",
+    "Primeira semana: espere cair de 1 a 2 kg de água. Essa queda não conta para nenhuma decisão.",
+    "Revisões em 15/12 e 29/12, com o relatório do app. A primeira mudança de calorias, se precisar, só em 29/12."
+   ]
+  },
+  {
+   "title": "Regras de ajuste",
+   "table": {
+    "head": [
+     "Se a média semanal…",
+     "Então"
+    ],
+    "rows": [
+     [
+      "Cair 0,4–0,8 kg, com a cintura caindo e as cargas estáveis ou subindo",
+      "Mantém tudo"
+     ],
+     [
+      "Cair menos de 0,3 kg por 2 semanas seguidas",
+      "−150 kcal (−60 g de arroz no almoço e −60 g no jantar) ou +2.000 passos"
+     ],
+     [
+      "Cair mais de 1 kg por semana, ou as cargas caírem, ou a fome ficar difícil de controlar",
+      "+150 kcal (+60 g de arroz no almoço e +60 g no jantar)"
+     ],
+     [
+      "Ficar estável, com a cintura caindo e as cargas subindo",
+      "Recomposição acontecendo: mantém por mais 2 semanas"
+     ]
+    ]
+   }
+  },
+  {
+   "title": "Ponto de partida (30/11)",
+   "items": [
+    "Peso, médias semanais: 97,1 → 98,5 → 99,2 kg (parte é água da creatina e glicogênio da volta aos treinos).",
+    "Cintura: 100 → 97 cm. Passos: ~1.850 por dia.",
+    "Gasto estimado: ~2.800 kcal/dia (Mifflin-St Jeor, com treinos e passos). Projeção: ~89–91 kg em 27/03 e 85–88 kg entre abril e maio.",
+    "Restrições: sem carne de porco e sem camarão."
+   ]
+  }
+ ]
+}
