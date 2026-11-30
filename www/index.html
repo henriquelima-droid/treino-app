@@ -1170,6 +1170,10 @@ html[data-theme=light] input::placeholder,html[data-theme=light] textarea::place
 .dt-dv{font-size:13px;font-weight:700;text-align:right;display:flex;flex-direction:column}.dt-dv small{font-size:11px;color:var(--mut);font-weight:500}
 .dt-empty{display:grid;place-items:center;color:var(--redTx);margin:6px 0 8px}
 .dt-soon b{color:var(--tx)}
+.aldiet{font-style:normal;font-weight:700;font-size:11px;border-radius:7px;padding:1px 6px;margin-right:6px;background:var(--s2);color:var(--mut)}
+.aldiet.ok{color:var(--redTx)}.aldiet.warn{color:var(--orange)}.aldiet.bad{color:var(--embTx,var(--orange))}
+.dt-day{grid-template-columns:76px minmax(56px,1fr) minmax(0,50%)}
+.dt-dv small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 .eh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 </style>
@@ -5448,7 +5452,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261130.1725";
+const BUILD_AT="261130.1745";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
@@ -5653,11 +5657,13 @@ document.addEventListener('change',ev=>{const el=ev.target;if(!el.dataset||el.da
    Fotos não são compartilhadas (ficam só no celular). */
 const PRO={me:null,req:null,links:[],sel:null,share:{},busy:false,at:0,err:'',myLinks:[],un:[],tab:'plan',open:{},last:{},adm:null};
 const proOn=()=>!!(PRO.me&&PRO.me.status==='approved');
+const nutriOn=()=>proOn()&&(PRO.me.kind==='nutri'||(PRO.me.roles||[]).includes('nutri'));
+const proNutriOf=p=>!!(p&&(p.kind==='nutri'||(p.roles||[]).includes('nutri')));
 const D_=(...p)=>FB.doc(fbDb,...p),C_=n=>FB.collection(fbDb,n);
 const lnkId=(pro,st)=>pro+'_'+st;
 const daysAgo=d=>d?Math.round((pd(today())-pd(d))/864e5):null;
 function agoDay(d){const n=daysAgo(d);if(n==null)return '—';if(n<=0)return L('hoje','today','hoy');if(n===1)return L('ontem','yesterday','ayer');return L('há ','','hace ')+n+L(' dias',' days ago',' días');}
-const kindName=k=>k==='nutri'?L('Nutricionista','Nutritionist','Nutricionista'):L('Personal trainer','Personal trainer','Entrenador personal');
+const kindName=(k,roles)=>(roles||[]).includes('nutri')&&(roles||[]).includes('trainer')?L('Personal e nutricionista','Trainer and nutritionist','Entrenador y nutricionista'):k==='nutri'?L('Nutricionista','Nutritionist','Nutricionista'):L('Personal trainer','Personal trainer','Entrenador personal');
 
 /* ---------- carga inicial (depois do login) ---------- */
 async function proBoot(){if(!logged())return;const me=CL.user.uid;
@@ -5692,22 +5698,29 @@ async function officialAuto(){if(!logged())return;const me=CL.user.uid;
   if(!CL.adminLock){try{await FB.setDoc(D_('config','adminLock'),{at:Date.now(),by:me});CL.adminLock=true;}catch(e){}}
   if(!(CL.offUids||[]).includes(me)){try{await FB.setDoc(D_('config','official'),{uids:[me],at:Date.now()});CL.offUids=[me];}catch(e){}}
   try{const s=await FB.getDoc(D_('pros',me));if(s.exists())PRO.me=s.data();}catch(e){}
+  /* conta oficial atende como personal e como nutricionista */
+  if(PRO.me&&!(PRO.me.roles||[]).includes('nutri')){try{await FB.updateDoc(D_('pros',me),{roles:['trainer','nutri']});PRO.me.roles=['trainer','nutri'];}catch(e){}}
   /* cria (ou atualiza para a versão com todas as medidas) os alunos de demonstração uma vez */
-  if(proOn()&&!localStorage.getItem('gu:demo10v2:'+me)){localStorage.setItem('gu:demo10v2:'+me,'1');setTimeout(demoCreate,1500);}}
+  if(proOn()&&!localStorage.getItem('gu:demo10v3:'+me)){localStorage.setItem('gu:demo10v3:'+me,'1');setTimeout(demoCreate,1500);}}
 
 /* ---------- lado do ALUNO ---------- */
 async function myLinksLoad(){if(!logged())return;const me=CL.user.uid;
   try{const sn=await FB.getDocs(FB.query(C_('links'),FB.where('student','==',me)));PRO.myLinks=sn.docs.map(d=>Object.assign({id:d.id},d.data())).filter(l=>l.status==='active');}catch(e){PRO.myLinks=[];}
+  for(const l of PRO.myLinks){try{const p=await FB.getDoc(D_('pros',l.pro));const v=p.exists()&&proNutriOf(p.data());if(!!l.proNutri!==v){l.proNutri=v;await FB.updateDoc(D_('links',l.id),{proNutri:v}).catch(()=>{});}}catch(e){}}
   coachWatch();if(PRO.myLinks.length)publishShareSoon(1500);}
 function coachWatch(){PRO.un.forEach(u=>{try{u();}catch(e){}});PRO.un=[];if(!logged())return;
   PRO.myLinks.forEach(l=>{
-    PRO.un.push(FB.onSnapshot(D_('coach',l.id),sn=>{if(sn.exists())applyCoachPlan(l,sn.data());},()=>{}));
+    PRO.un.push(FB.onSnapshot(D_('coach',l.id),sn=>{if(sn.exists()){applyCoachPlan(l,sn.data());applyCoachDiet(l,sn.data());}},()=>{}));
     if(l.perms&&l.perms.body==='edit')PRO.un.push(FB.onSnapshot(D_('coachData',l.id),sn=>{if(sn.exists())applyCoachData(l,sn.data());},()=>{}));});}
 function applyCoachPlan(l,d){if(!d||!d.plan||!d.planAt)return;const seen=(S.prefs.coachSeen||{})[l.id]||0;if(d.planAt<=seen)return;
   const p=clone(d.plan);p.coach={pro:l.pro,name:l.proName||d.byName||'',at:d.planAt};
   if(!p.startDate||p.startDate>addD(today(),60))p.startDate=today();
   S.plan=p;S.prefs.coachSeen=Object.assign({},S.prefs.coachSeen||{},{[l.id]:d.planAt});persist('plan');lsSave();
   toast(L('Seu personal atualizou sua ficha','Your trainer updated your plan','Tu entrenador actualizó tu rutina'));softRender();}
+function applyCoachDiet(l,d){if(!d||!d.diet||!d.dietAt||((l.perms&&l.perms.diet)||'none')!=='edit')return;const k='d:'+l.id,seen=(S.prefs.coachSeen||{})[k]||0;if(d.dietAt<=seen)return;
+  const p=clone(d.diet);p.coach={pro:l.pro,name:l.proName||d.byName||'',at:d.dietAt};if(!p.startDate)p.startDate=today();
+  S.diet=p;S.prefs.coachSeen=Object.assign({},S.prefs.coachSeen||{},{[k]:d.dietAt});persist('diet');persist('prefs');
+  toast(L('Seu nutricionista atualizou seu plano alimentar','Your nutritionist updated your meal plan','Tu nutricionista actualizó tu plan alimentario'));softRender();}
 function applyCoachData(l,d){if(!d)return;let ch=false;
   ['body','measures'].forEach(k=>{if(!Array.isArray(d[k]))return;const bef=JSON.stringify(S[k]||[]);const m=mergeArr(S[k],d[k],false);if(JSON.stringify(m)!==bef){S[k]=m;persist(k);ch=true;}});
   if(ch){toast(L('Seu personal registrou novas medidas','Your trainer logged new measurements','Tu entrenador registró nuevas medidas'));softRender();}}
@@ -5716,14 +5729,16 @@ function shareData(l){const lim=addD(today(),-183),p=S.profile;
     profile:{sex:p.sex,idade:p.idade,altura:p.altura,goal:p.goal,level:p.level,days:p.days,gym:p.gym,pesoInicial:p.pesoInicial,metaMax:p.metaMax},
     plan:S.plan,sessions:S.sessions.filter(s=>s.date>=lim)};
   if(l.perms&&(l.perms.body==='view'||l.perms.body==='edit')){o.body=S.body;o.measures=S.measures;}
+  if(l.perms&&(l.perms.diet==='view'||l.perms.diet==='edit')){o.diet=S.diet||null;o.dietLog=(S.dietLog||[]).filter(x=>x.date>=addD(today(),-90));}
   return o;}
 function shareSum(o){const ws=o.sessions.filter(s=>s.type==='workout');const last=ws.reduce((a,s)=>s.date>a?s.date:a,'');let c={streak:0,weeks:[]};try{c=consistency();}catch(e){}const cw=c.weeks[c.weeks.length-1]||{};
-  return{last:last||null,week:cw.done||0,weekPlan:cw.full||0,streak:c.streak||0,plan:(o.plan&&o.plan.name)||'',n30:ws.filter(s=>s.date>addD(today(),-30)).length,kg:o.body&&o.body.length?o.body[o.body.length-1].kg:null};}
+  return{last:last||null,week:cw.done||0,weekPlan:cw.full||0,streak:c.streak||0,plan:(o.plan&&o.plan.name)||'',n30:ws.filter(s=>s.date>addD(today(),-30)).length,kg:o.body&&o.body.length?o.body[o.body.length-1].kg:null,diet:o.diet?dietAdh(o.diet,o.dietLog):null};}
+function dietAdh(pl,lg){try{const st=dietStats(pl,lg,today(),7);return st.adh==null?null:Math.round(st.adh*100);}catch(e){return null;}}
 async function publishShare(){if(!logged()||!PRO.myLinks.length)return;const me=CL.user.uid;
   for(const l of PRO.myLinks){try{const o=shareData(l);const txt=JSON.stringify(Object.assign({},o,{at:0}));if(PRO.last[l.id]===txt)continue;
     const full=JSON.stringify(o),parts=[];for(let i=0;i<full.length;i+=CHUNK)parts.push(full.slice(i,i+CHUNK));
     const ref=D_('share',l.id);const prev=await FB.getDoc(ref).catch(()=>null);const prevN=prev&&prev.exists()?(prev.data().n||0):0;
-    const meta={pro:l.pro,student:me,at:o.at,n:parts.length,sum:shareSum(o),name:o.name,photo:S.profile.photoSoc||S.profile.photoURL||null,body:!!o.body,units:o.units};
+    const meta={pro:l.pro,student:me,at:o.at,n:parts.length,sum:shareSum(o),name:o.name,photo:S.profile.photoSoc||S.profile.photoURL||null,body:!!o.body,diet:'diet' in o,units:o.units};
     if(!prev||!prev.exists())await FB.setDoc(ref,Object.assign({},meta,{n:0}));
     for(let i=0;i<parts.length;i++)await FB.setDoc(D_('share',l.id,'c','c'+i),{d:parts[i]});
     for(let i=parts.length;i<prevN;i++)await FB.deleteDoc(D_('share',l.id,'c','c'+i)).catch(()=>{});
@@ -5743,7 +5758,7 @@ async function linkByCode(code){code=String(code||'').trim().toUpperCase().repla
       <p class="sub" style="margin-top:8px">${L('Peso, medidas e % de gordura só são compartilhados se você autorizar depois. Fotos nunca são compartilhadas. Você pode encerrar o vínculo a qualquer momento.','Weight, measurements and body fat are only shared if you allow it later. Photos are never shared. You can end the link at any time.','Peso, medidas y % de grasa solo se comparten si lo autorizas después. Las fotos nunca se comparten. Puedes terminar el vínculo cuando quieras.')}</p>`,
       [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Concordo e vincular','Agree and link','Acepto y vincular'),c:'primary',fn:async()=>{closeModal();
         try{for(const l of PRO.myLinks.filter(x=>(x.kind||'trainer')==='trainer'&&x.pro!==pro))await unlink(l,true);
-          const id=lnkId(pro,me),link={pro,student:me,status:'active',kind:'trainer',perms:{plans:'edit',logs:'view',body:'none'},proName:pname,proReg:P0.reg||'',proOfficial:!!P0.official,studentName:S.profile.name||CL.user.name||'',studentPhoto:S.profile.photoSoc||S.profile.photoURL||null,at:Date.now(),consent:{at:Date.now(),items:['plans','logs']}};
+          const id=lnkId(pro,me),link={pro,student:me,status:'active',kind:'trainer',perms:{plans:'edit',logs:'view',body:'none',diet:'none'},proNutri:proNutriOf(P0),proName:pname,proReg:P0.reg||'',proOfficial:!!P0.official,studentName:S.profile.name||CL.user.name||'',studentPhoto:S.profile.photoSoc||S.profile.photoURL||null,at:Date.now(),consent:{at:Date.now(),items:['plans','logs']}};
           await FB.setDoc(D_('links',id),link);PRO.myLinks=PRO.myLinks.filter(x=>x.id!==id).concat([Object.assign({id},link)]);PRO.last={};coachWatch();await publishShare();
           toast(L('Vinculado a ','Linked to ','Vinculado a ')+pname);render();}
         catch(e){toast(cErr(e));}}}]);}
@@ -5762,6 +5777,13 @@ async function setBodyPerm(v){const l=PRO.myLinks[0];if(!l)return;
   modal(L('Compartilhar peso e medidas?','Share weight and measurements?','¿Compartir peso y medidas?'),`<p>${v==='edit'?L('<b>'+esc(l.proName||'Seu personal')+'</b> poderá <b>ver e registrar</b> seu peso, suas medidas e seu % de gordura. O que ele registrar aparece no seu app.','<b>'+esc(l.proName||'Your trainer')+'</b> will be able to <b>see and log</b> your weight, measurements and body fat. What they log shows up in your app.','<b>'+esc(l.proName||'Tu entrenador')+'</b> podrá <b>ver y registrar</b> tu peso, medidas y % de grasa. Lo que registre aparecerá en tu app.'):L('<b>'+esc(l.proName||'Seu personal')+'</b> poderá <b>ver</b> seu peso, suas medidas e seu % de gordura.','<b>'+esc(l.proName||'Your trainer')+'</b> will be able to <b>see</b> your weight, measurements and body fat.','<b>'+esc(l.proName||'Tu entrenador')+'</b> podrá <b>ver</b> tu peso, medidas y % de grasa.')}</p>
     <p class="sub" style="margin-top:8px">${L('São dados de saúde. Eles servem só para o acompanhamento do seu treino e você pode retirar a permissão a qualquer momento. Fotos não são compartilhadas.','This is health data. It is used only to follow up your training and you can withdraw permission at any time. Photos are not shared.','Son datos de salud. Solo sirven para el seguimiento de tu entreno y puedes retirar el permiso cuando quieras. Las fotos no se comparten.')}</p>`,
     [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Autorizar','Allow','Autorizar'),c:'primary',fn:()=>{closeModal();go();}}]);}
+async function setDietPerm(v){const l=PRO.myLinks[0];if(!l)return;
+  const go=async()=>{try{await FB.updateDoc(D_('links',l.id),{'perms.diet':v,'consent.diet':v==='none'?null:Date.now()});l.perms=Object.assign({},l.perms,{diet:v});PRO.last={};coachWatch();await publishShare();render();
+      toast(v==='none'?L('A dieta deixou de ser compartilhada','Your diet is no longer shared','La dieta ya no se comparte'):L('Permissão atualizada','Permission updated','Permiso actualizado'));}catch(e){toast(cErr(e));}};
+  if(v==='none'){go();return;}
+  modal(L('Compartilhar sua dieta?','Share your diet?','¿Compartir tu dieta?'),`<p><b>${esc(l.proName||'')}</b> ${v==='edit'?L('poderá <b>ver</b> seu plano alimentar e o que você registra na aba Dieta (refeições, água e alimentos fora do plano) e <b>montar ou ajustar</b> seu plano — ele chega direto no seu app.','will be able to <b>see</b> your meal plan and what you log in the Diet tab (meals, water and off-plan foods) and <b>build or adjust</b> your plan — it arrives straight in your app.','podrá <b>ver</b> tu plan alimentario y lo que registras en la pestaña Dieta y <b>armar o ajustar</b> tu plan.'):L('poderá <b>ver</b> seu plano alimentar e o que você registra na aba Dieta (refeições, água e alimentos fora do plano).','will be able to <b>see</b> your meal plan and what you log in the Diet tab (meals, water and off-plan foods).','podrá <b>ver</b> tu plan alimentario y lo que registras en la pestaña Dieta.')}</p>
+    <p class="sub" style="margin-top:8px">${L('São dados de saúde, usados só no seu acompanhamento. Você pode retirar a permissão a qualquer momento.','This is health data, used only for your follow-up. You can withdraw permission at any time.','Son datos de salud, usados solo en tu seguimiento. Puedes retirar el permiso cuando quieras.')}</p>`,
+    [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Autorizar','Allow','Autorizar'),c:'primary',fn:()=>{closeModal();go();}}]);}
 function coachBanner(){const c=S.plan&&S.plan.coach;if(!c)return '';
   return `<div class="coachban">${svgSz(IC.coach,20)}<div class="grow"><b>${L('Ficha do seu personal','Plan from your trainer','Rutina de tu entrenador')}</b><span>${esc(c.name||'')}${c.at?' · '+L('atualizada ','updated ','actualizada ')+agoDay(localYmd(c.at)):''}</span></div></div>`;}
 
@@ -5778,12 +5800,14 @@ function renderProPage(){let h=subHead(L('Personal trainer','Personal trainer','
      <div class="permrow"><span class="grow">${L('Ver seus treinos e perfil básico','See your workouts and basic profile','Ver tus entrenos y perfil básico')}</span><span class="chip red">${L('Sim','Yes','Sí')}</span></div>
      <div class="lbl2">${L('Peso, medidas e % de gordura','Weight, measurements and body fat','Peso, medidas y % de grasa')}</div>
      <div class="pillset">${[['none',L('Não compartilhar','Don\'t share','No compartir')],['view',L('Ver','View','Ver')],['edit',L('Ver e editar','View and edit','Ver y editar')]].map(x=>`<button class="pill ${b===x[0]?'on':''}" data-act="probody" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>
+     ${l.proNutri?`<div class="lbl2">${L('Plano alimentar e registro da dieta','Meal plan and diet log','Plan alimentario y registro de la dieta')}</div>
+     <div class="pillset">${[['none',L('Não compartilhar','Don\'t share','No compartir')],['view',L('Ver','View','Ver')],['edit',L('Ver e montar o plano','View and build the plan','Ver y armar el plan')]].map(x=>`<button class="pill ${((l.perms&&l.perms.diet)||'none')===x[0]?'on':''}" data-act="prodiet" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`:''}
      <div class="permrow" style="margin-top:10px"><span class="grow">${L('Fotos de evolução','Progress photos','Fotos de progreso')}</span><span class="chip">${L('Não compartilhadas','Not shared','No compartidas')}</span></div>
      <button class="btn block ghost" data-act="prounlink" style="margin-top:12px;color:var(--emb)">${L('Encerrar vínculo','End link','Terminar vínculo')}</button>`;}
   h+=`</div>`;
   /* pedir acesso profissional */
   h+=`<div class="card"><div class="hd" style="font-size:19px">${L('Você é personal trainer?','Are you a personal trainer?','¿Eres entrenador personal?')}</div>`;
-  if(proOn())h+=`<div class="sub" style="margin:6px 0 10px">${L('Seu acesso de personal está ativo. Seus alunos ficam na aba Alunos.','Your trainer access is active. Your students are in the Students tab.','Tu acceso de entrenador está activo. Tus alumnos están en la pestaña Alumnos.')}</div><button class="btn primary block" data-act="tab" data-v="alunos">${L('Abrir meus alunos','Open my students','Abrir mis alumnos')}</button>`;
+  if(proOn())h+=`<div class="sub" style="margin:6px 0 10px">${nutriOn()?L('Seu acesso de personal e nutricionista está ativo. Seus alunos ficam na aba Alunos.','Your trainer and nutritionist access is active. Your students are in the Students tab.','Tu acceso de entrenador y nutricionista está activo. Tus alumnos están en la pestaña Alumnos.'):L('Seu acesso de personal está ativo. Seus alunos ficam na aba Alunos.','Your trainer access is active. Your students are in the Students tab.','Tu acceso de entrenador está activo. Tus alumnos están en la pestaña Alumnos.')}</div><button class="btn primary block" data-act="tab" data-v="alunos">${L('Abrir meus alunos','Open my students','Abrir mis alumnos')}</button>`;
   else if(PRO.req&&PRO.req.status==='pending')h+=`<div class="note-box" style="margin-top:8px">${L('Pedido enviado em ','Request sent on ','Solicitud enviada el ')}${fmtD(localYmd(PRO.req.at||Date.now()))}. ${L('Você será avisado quando for aprovado.','You will be notified once approved.','Te avisaremos cuando sea aprobada.')}</div>`;
   else h+=`${PRO.req&&PRO.req.status==='rejected'?`<div class="note-box" style="margin-top:8px">${L('Seu último pedido não foi aprovado. Você pode enviar outro com mais informações.','Your last request was not approved. You can send another with more details.','Tu última solicitud no fue aprobada. Puedes enviar otra con más información.')}</div>`:''}<div class="sub" style="margin:6px 0 10px">${L('Gerencie sua carteira de alunos e as fichas de cada um, acompanhe os treinos e, se o aluno autorizar, peso e medidas.','Manage your students and their plans, follow their workouts and, if the student allows, weight and measurements.','Gestiona tus alumnos y sus rutinas, sigue sus entrenos y, si el alumno lo autoriza, peso y medidas.')}</div><button class="btn primary block" data-act="proreq">${L('Solicitar acesso de personal','Request trainer access','Solicitar acceso de entrenador')}</button>`;
   return h+`</div>`;}
@@ -5808,11 +5832,15 @@ async function proLinksLoad(force){if(!logged()||!proOn()||(PRO.busy&&!force))re
 async function proShareLoad(l){try{const m=await FB.getDoc(D_('share',l.id));if(!m.exists())return null;const n=m.data().n||0;let txt='';
   for(let i=0;i<n;i++){const c=await FB.getDoc(D_('share',l.id,'c','c'+i));if(!c.exists())return null;txt+=c.data().d;}
   const o=JSON.parse(txt);try{const cd=await FB.getDoc(D_('coachData',l.id));if(cd.exists()){const d=cd.data();o.body=mergeArr(o.body||[],d.body||[],false);o.measures=mergeArr(o.measures||[],d.measures||[],false);}}catch(e){}
-  try{const cp=await FB.getDoc(D_('coach',l.id));if(cp.exists()&&cp.data().planAt>(o.at||0))o.plan=cp.data().plan,o.pending=true;}catch(e){}
+  try{const cp=await FB.getDoc(D_('coach',l.id));if(cp.exists()){const x=cp.data();if(x.plan&&x.planAt>(o.at||0))o.plan=x.plan,o.pending=true;if(x.diet&&x.dietAt>(o.at||0))o.diet=x.diet,o.dietPending=true;}}catch(e){}
   return o;}catch(e){return null;}}
 async function coachSavePlan(l,p){if(!l)return;const me=CL.user.uid;p=clone(p);delete p.coach;p.author=(PRO.me&&PRO.me.name)||S.profile.name||'';if(!p.startDate)p.startDate=today();
-  try{await FB.setDoc(D_('coach',l.id),{pro:me,student:l.student,by:me,byName:(PRO.me&&PRO.me.name)||'',plan:p,planAt:Date.now()});
+  try{await FB.setDoc(D_('coach',l.id),{pro:me,student:l.student,by:me,byName:(PRO.me&&PRO.me.name)||'',plan:p,planAt:Date.now()},{merge:true});
     const sh=PRO.share[l.id];if(sh){sh.plan=p;sh.pending=true;}toast(L('Ficha enviada para ','Plan sent to ','Rutina enviada a ')+(l.studentName||L('o aluno','the student','el alumno')));}
+  catch(e){toast(cErr(e));}render();}
+async function coachSaveDiet(l,p){if(!l)return;const me=CL.user.uid;p=clone(p);delete p.coach;p.author=(PRO.me&&PRO.me.name)||S.profile.name||'';if(!p.startDate||p.startDate<today())p.startDate=today();
+  try{await FB.setDoc(D_('coach',l.id),{pro:me,student:l.student,by:me,byName:(PRO.me&&PRO.me.name)||'',diet:p,dietAt:Date.now()},{merge:true});
+    const sh=PRO.share[l.id];if(sh){sh.diet=p;sh.dietPending=true;}toast(L('Plano alimentar enviado para ','Meal plan sent to ','Plan alimentario enviado a ')+(l.studentName||L('o aluno','the student','el alumno')));}
   catch(e){toast(cErr(e));}render();}
 async function coachAddRec(l,kind,rec){const ref=D_('coachData',l.id);let d={};try{const cur=await FB.getDoc(ref);d=cur.exists()?cur.data():{};}catch(e){}
   const arr=(d[kind]||[]).filter(x=>x.date!==rec.date);arr.push(Object.assign({},rec,{t:Date.now(),src:'coach'}));arr.sort((a,b)=>a.date.localeCompare(b.date));
@@ -5834,7 +5862,7 @@ function renderAlunos(){if(!proOn())return pageTitle(L('Alunos','Students','Alum
   h+=`<div class="row" style="justify-content:space-between;margin:4px 2px 8px"><span class="lbl3" style="margin:0">${ls.length} ${ls.length===1?L('aluno','student','alumno'):L('alunos','students','alumnos')}${late?` · <span style="color:var(--embTx)">${late} ${L('sem treinar há 7+ dias','without training for 7+ days','sin entrenar hace 7+ días')}</span>`:''}</span><button class="btn sm ghost" data-act="proreload">${PRO.busy?L('Carregando…','Loading…','Cargando…'):L('Atualizar','Refresh','Actualizar')}</button></div>`;
   if(!ls.length&&!PRO.busy)h+=`<div class="empty">${L('Nenhum aluno ainda. Envie seu código para seus alunos se vincularem.','No students yet. Send your code so your students can link.','Aún no hay alumnos. Envía tu código para que se vinculen.')}</div>`;
   h+=`<div class="alist">${ls.map(l=>{const m=l.meta||{},s=m.sum||{};const d=daysAgo(s.last);const st=d==null?'nd':d<=3?'ok':d<=7?'warn':'bad';
-    return `<button class="alrow" data-act="alsel" data-id="${esc(l.id)}">${uPhoto(l.studentPhoto||m.photo||null,l.studentName||m.name||'?',46)}<div class="grow"><b>${esc(l.studentName||m.name||L('Aluno','Student','Alumno'))}${l.demo?' <span class="chip sm">DEMO</span>':''}</b><span>${s.plan?esc(s.plan)+' · ':''}${s.last?L('último treino ','last workout ','último entreno ')+agoDay(s.last):m.at?L('ainda sem treinos','no workouts yet','aún sin entrenos'):L('aguardando o app do aluno sincronizar','waiting for the student\'s app to sync','esperando que la app del alumno sincronice')}</span></div>
+    return `<button class="alrow" data-act="alsel" data-id="${esc(l.id)}">${uPhoto(l.studentPhoto||m.photo||null,l.studentName||m.name||'?',46)}<div class="grow"><b>${esc(l.studentName||m.name||L('Aluno','Student','Alumno'))}${l.demo?' <span class="chip sm">DEMO</span>':''}</b><span>${nutriOn()&&s.diet!=null?`<em class="aldiet ${s.diet>=80?'ok':s.diet>=60?'warn':'bad'}">${L('dieta','diet','dieta')} ${s.diet}%</em>`:''}${s.plan?esc(s.plan)+' · ':''}${s.last?L('último treino ','last workout ','último entreno ')+agoDay(s.last):m.at?L('ainda sem treinos','no workouts yet','aún sin entrenos'):L('aguardando o app do aluno sincronizar','waiting for the student\'s app to sync','esperando que la app del alumno sincronice')}</span></div>
       <div class="alst ${st}"><b>${s.week||0}/${s.weekPlan||0}</b><small>${L('semana','week','semana')}</small></div></button>`;}).join('')}</div>`;
   return h;}
 function wName2(w,c){const n=P(w,'name')||'';return /^(treino|workout|entreno)\b/i.test(n)?n:L('Treino','Workout','Entreno')+' '+(w.label||c)+(n?' · '+n:'');}
@@ -5848,7 +5876,7 @@ function renderAluno(){const l=PRO.links.find(x=>x.id===PRO.sel);if(!l){PRO.sel=
   const p=sh.profile||{},imp=sh.units==='imp';
   h+=`<div class="card"><div class="row" style="gap:12px">${uPhoto(l.studentPhoto||m.photo||null,l.studentName||'?',56)}<div class="grow"><div class="chips">${p.sex?`<span class="chip">${esc(sexName(p.sex))}</span>`:''}${p.idade?`<span class="chip">${esc(p.idade)} ${L('anos','years','años')}</span>`:''}${p.altura?`<span class="chip">${imp?esc(p.altura)+' in':fmtN(p.altura/100,2)+' m'}</span>`:''}${p.goal?`<span class="chip red">${esc(goalName(p.goal))}</span>`:''}${p.level?`<span class="chip">${esc(lvName(p.level))}</span>`:''}</div></div></div>
     <div class="pfstats" style="margin-top:12px"><div><b>${s.last?esc(agoDay(s.last)):'—'}</b><span>${L('último treino','last workout','último entreno')}</span></div><div><b>${s.week||0}/${s.weekPlan||0}</b><span>${L('nesta semana','this week','esta semana')}</span></div><div><b>${s.n30||0}</b><span>${L('treinos em 30 dias','workouts in 30 days','entrenos en 30 días')}</span></div></div></div>`;
-  const tabs=[['plan',L('Ficha','Plan','Rutina')],['logs',L('Treinos','Workouts','Entrenos')]].concat(sh.body?[['body',L('Peso e medidas','Weight & measures','Peso y medidas')]]:[]);
+  const tabs=[['plan',L('Ficha','Plan','Rutina')],['logs',L('Treinos','Workouts','Entrenos')]].concat(nutriOn()?[['diet',L('Dieta','Diet','Dieta')]]:[]).concat(sh.body?[['body',L('Peso','Weight','Peso')]]:[]);
   if(!tabs.some(t=>t[0]===PRO.tab))PRO.tab='plan';
   h+=`<div class="seg">${tabs.map(t=>`<button data-act="altab" data-v="${t[0]}" class="${PRO.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
   if(PRO.tab==='plan'){const pl=sh.plan;
@@ -5858,6 +5886,7 @@ function renderAluno(){const l=PRO.links.find(x=>x.id===PRO.sel);if(!l){PRO.sel=
       h+=`<div class="card"><div class="hd" style="font-size:17px">${esc(wName2(w,c))}</div>${P(w,'focus')?`<div class="sub">${esc(P(w,'focus'))}</div>`:''}
         <div class="exl" style="margin-top:8px">${(w.exercises||[]).map((e,i)=>`<div class="exi"><span class="acc-th">${exThumb(vidOf(e),40)}</span><div class="grow"><div class="n">${e.superset?'<span class="bistag sm">BI</span> ':''}${esc(P(e,'name'))}</div><div class="m">${esc(e.sets)} × ${esc(e.reps||((e.repMin||'')+'–'+(e.repMax||'')))} · RIR ${esc(e.rir||'—')} · ${mmss(e.rest||60)}</div></div></div>`).join('')}</div></div>`;});}
   else if(PRO.tab==='logs')h+=proLogsHtml(sh,imp);
+  else if(PRO.tab==='diet')h+=proDietHtml(l,sh);
   else h+=proBodyHtml(l,sh,imp);
   return h;}
 function proPickPlan(l){const ps=allPrograms().filter(p=>!p.coach);
@@ -5884,17 +5913,17 @@ function admPros(){if(!PRO.adm){setTimeout(admProLoad,0);return `<div class="emp
   if(CL.dev)h+=`<div class="card"><div class="hd" style="font-size:18px">${L('Conta oficial','Official account','Cuenta oficial')}</div>${CL.adminLock
      ?`<div class="sub" style="margin-top:6px">✓ ${L('O acesso de desenvolvedor está concentrado nas contas oficiais. A conta pessoal ','Developer access is limited to official accounts. The personal account ','El acceso de desarrollador está en las cuentas oficiales. La cuenta personal ')}${esc(ADMIN_EMAIL)}${L(' não tem mais essa função.',' no longer has this role.',' ya no tiene esta función.')}</div>`
      :`<div class="sub" style="margin:6px 0 10px">${L('Esta conta já é desenvolvedora. Para concentrar tudo aqui, remova a função de desenvolvedor (e de aprovar pedidos) da conta pessoal ','This account is already a developer. To keep everything here, remove the developer role (and request approval) from the personal account ','Esta cuenta ya es desarrolladora. Para concentrar todo aquí, quita la función de desarrollador (y de aprobar solicitudes) de la cuenta personal ')}${esc(ADMIN_EMAIL)}.</div><button class="btn primary block" data-act="admlock">${L('Remover função de desenvolvedor da conta pessoal','Remove developer role from the personal account','Quitar función de desarrollador de la cuenta personal')}</button>`}</div>`;
-  if(proOn())h+=`<div class="card"><div class="hd" style="font-size:18px">${L('Alunos de demonstração','Demo students','Alumnos de demostración')}</div><div class="sub" style="margin:6px 0 10px">${L('Cria 10 alunos fictícios vinculados a esta conta de personal, com fichas, treinos das últimas 8 semanas, peso e medidas. Eles não aparecem no Social nem nas métricas e podem ser removidos a qualquer momento.','Creates 10 fictional students linked to this trainer account, with plans, 8 weeks of workouts, weight and measurements. They do not appear in Social or in metrics and can be removed at any time.','Crea 10 alumnos ficticios vinculados a esta cuenta de entrenador, con rutinas, 8 semanas de entrenos, peso y medidas. No aparecen en Social ni en las métricas y se pueden quitar cuando quieras.')}</div>
+  if(proOn())h+=`<div class="card"><div class="hd" style="font-size:18px">${L('Alunos de demonstração','Demo students','Alumnos de demostración')}</div><div class="sub" style="margin:6px 0 10px">${L('Cria 10 alunos fictícios vinculados a esta conta de personal, com fichas, treinos das últimas 8 semanas, peso, medidas e dieta (plano e 4 semanas de registros). Eles não aparecem no Social nem nas métricas e podem ser removidos a qualquer momento.','Creates 10 fictional students linked to this trainer account, with plans, 8 weeks of workouts, weight and measurements. They do not appear in Social or in metrics and can be removed at any time.','Crea 10 alumnos ficticios vinculados a esta cuenta de entrenador, con rutinas, 8 semanas de entrenos, peso y medidas. No aparecen en Social ni en las métricas y se pueden quitar cuando quieras.')}</div>
      ${PRO.demoMsg?`<div class="note-box">${esc(PRO.demoMsg)}</div>`:''}<div class="row" style="gap:8px"><button class="btn primary grow" data-act="demomk" ${PRO.demoBusy?'disabled':''}>${L('Criar 10 alunos fictícios','Create 10 demo students','Crear 10 alumnos ficticios')}</button><button class="btn grow" data-act="demorm" ${PRO.demoBusy?'disabled':''}>${L('Remover','Remove','Quitar')}</button></div></div>`;
   const pend=a.reqs.filter(r=>r.status==='pending').sort((x,y)=>(x.at||0)-(y.at||0));
   h+=`<div class="lbl2">${L('Pedidos pendentes','Pending requests','Solicitudes pendientes')} (${pend.length})</div>`;
-  h+=pend.length?pend.map(r=>`<div class="card"><div class="row"><div class="grow"><b>${esc(r.name||'')}</b><div class="sub">${esc(kindName(r.kind))} · ${esc(r.email||'')}</div></div><span class="sub">${esc(fmtD(localYmd(r.at||Date.now())))}</span></div>
+  h+=pend.length?pend.map(r=>`<div class="card"><div class="row"><div class="grow"><b>${esc(r.name||'')}</b><div class="sub">${esc(kindName(r.kind,r.roles))} · ${esc(r.email||'')}</div></div><span class="sub">${esc(fmtD(localYmd(r.at||Date.now())))}</span></div>
      <div class="chips" style="margin-top:8px">${r.country?`<span class="chip">${esc(r.country)}</span>`:''}${r.city?`<span class="chip">${esc(r.city)}</span>`:''}<span class="chip ${r.reg?'red':''}">${r.reg?esc(r.reg):L('sem registro profissional','no professional registration','sin registro profesional')}</span></div>
      ${r.note?`<div class="note-box" style="margin-top:8px">${esc(r.note)}</div>`:''}
      <div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-act="admprono" data-id="${esc(r.id)}">${L('Recusar','Decline','Rechazar')}</button><button class="btn primary grow" data-act="admproyes" data-id="${esc(r.id)}">${L('Aprovar','Approve','Aprobar')}</button></div>
      <button class="btn block ghost sm" data-act="admdev" data-id="${esc(r.id)}" style="margin-top:6px">${L('Aprovar e tornar conta oficial (desenvolvedor)','Approve and make official account (developer)','Aprobar y hacer cuenta oficial (desarrollador)')}</button></div>`).join(''):`<div class="empty">${L('Nenhum pedido pendente.','No pending requests.','No hay solicitudes pendientes.')}</div>`;
   const ok=a.pros.filter(p=>p.status==='approved');
-  h+=`<div class="lbl2">${L('Profissionais aprovados','Approved professionals','Profesionales aprobados')} (${ok.length})</div>`+ok.map(p=>`<div class="card"><div class="row"><div class="grow"><b>${esc(p.name||'')}</b>${isDev(p.id)?' <span class="chip red sm">'+L('Desenvolvedor','Developer','Desarrollador')+'</span>':''}<div class="sub">${esc(kindName(p.kind))}${p.reg?' · '+esc(p.reg):''}${p.country?' · '+esc(p.country):''}${p.email?' · '+esc(p.email):''}</div></div><button class="btn sm ghost" data-act="admprorev" data-id="${esc(p.id)}" style="color:var(--emb)">${L('Revogar','Revoke','Revocar')}</button></div>
+  h+=`<div class="lbl2">${L('Profissionais aprovados','Approved professionals','Profesionales aprobados')} (${ok.length})</div>`+ok.map(p=>`<div class="card"><div class="row"><div class="grow"><b>${esc(p.name||'')}</b>${isDev(p.id)?' <span class="chip red sm">'+L('Desenvolvedor','Developer','Desarrollador')+'</span>':''}<div class="sub">${esc(kindName(p.kind,p.roles))}${p.reg?' · '+esc(p.reg):''}${p.country?' · '+esc(p.country):''}${p.email?' · '+esc(p.email):''}</div></div><button class="btn sm ghost" data-act="admprorev" data-id="${esc(p.id)}" style="color:var(--emb)">${L('Revogar','Revoke','Revocar')}</button></div>
      ${isDev(p.id)?'':`<button class="btn block ghost sm" data-act="admdev" data-id="${esc(p.id)}" style="margin-top:6px">${L('Tornar conta oficial (desenvolvedor)','Make official account (developer)','Hacer cuenta oficial (desarrollador)')}</button>`}</div>`).join('');
   return h;}
 
@@ -5931,12 +5960,14 @@ function demoData(i){const [name,sex,age,h,goal,level]=DEMO_PPL[i],r=rnd(i+7),t=
   const body=[],measures=[];for(let k=56;k>=0;k-=7){const wk=(56-k)/7;body.push({date:addD(t,-k-(i%3)),kg:Math.round((w0+trend*wk+(r()-.5)*.6)*10)/10,t:Date.now()});
     if(k%14===0||k===0){const bf=(sex==='F'?27:19)+(r()-.5)*6+trend*wk*.6;const wa=(sex==='F'?72:88)+(w0-70)*.4+trend*wk*1.2;measures.push({date:addD(t,-k-(i%3)),bf:Math.round(bf*10)/10,waist:Math.round(wa*10)/10,abdomen:Math.round((wa+4+trend*wk*.4)*10)/10,chest:Math.round(((sex==='F'?90:102)+(w0-70)*.35-trend*wk*.2)*10)/10,hip:Math.round(((sex==='F'?100:98)+(w0-70)*.3+trend*wk*.5)*10)/10,arm:Math.round(((sex==='F'?28:35)+(w0-70)*.08-trend*wk*.15)*10)/10,thigh:Math.round(((sex==='F'?58:57)+(w0-70)*.12+trend*wk*.3)*10)/10,calf:Math.round(((sex==='F'?36:38)+(w0-70)*.05)*10)/10,t:Date.now()});}}
   const perm=['edit','view','none'][i%3];
+  const dd=demoDiet(i,sex,age,h,goal,body[body.length-1].kg,adh,r),dperm=i%5===4?'none':i%4===3?'view':'edit';
   const o={v:1,at:Date.now(),name,units:'met',profile:{sex,idade:age,altura:h,goal,level,days,gym:'rede',pesoInicial:body[0].kg,metaMax:Math.round(body[0].kg+(trend<0?-6:trend>0?4:0))},plan:pl,sessions};
   if(perm!=='none'){o.body=body;o.measures=measures;}
+  if(dperm!=='none'){o.diet=dd.diet;o.dietLog=dd.log;}
   const ws=sessions.filter(x=>x.type==='workout');const wsS=weekStart(t);const last=ws.reduce((a,x)=>x.date>a?x.date:a,'');
   let streak=0;for(let k=0;k<9;k++){const a=addD(wsS,-7*k),b=addD(a,6);if(ws.some(x=>x.date>=a&&x.date<=b))streak++;else if(k>0)break;}
-  const sum={last:last||null,week:ws.filter(x=>x.date>=wsS).length,weekPlan:sch.filter(c=>c&&pl.workouts[c]).length,streak,plan:pl.name||'',n30:ws.filter(x=>x.date>addD(t,-30)).length,kg:body[body.length-1].kg};
-  return{name,perm,o,sum};}
+  const sum={last:last||null,week:ws.filter(x=>x.date>=wsS).length,weekPlan:sch.filter(c=>c&&pl.workouts[c]).length,streak,plan:pl.name||'',n30:ws.filter(x=>x.date>addD(t,-30)).length,kg:body[body.length-1].kg,diet:dd.diet&&dperm!=='none'?dietAdh(dd.diet,dd.log):null};
+  return{name,perm,dperm,o,sum};}
 let DEMO=null;
 function demoApp(){if(DEMO)return DEMO;const app=FB.initializeApp(FBCFG,'growup-demo');DEMO={auth:FB.initializeAuth(app,{persistence:[FB.browserLocalPersistence]}),db:FB.initializeFirestore(app,{})};return DEMO;}
 async function demoUser(i,create){const D=demoApp();try{return (await FB.signInWithEmailAndPassword(D.auth,demoMail(i),DEMO_PW)).user;}
@@ -5945,9 +5976,9 @@ async function demoCreate(){if(!proOn()||PRO.demoBusy)return;PRO.demoBusy=true;c
   try{const D=demoApp();
     for(let i=0;i<DEMO_PPL.length;i++){PRO.demoMsg=L('Criando aluno ','Creating student ','Creando alumno ')+(i+1)+'/'+DEMO_PPL.length+'…';render();
       try{const u=await demoUser(i,true);const dd=demoData(i),id=lnkId(pro,u.uid),dc=(...p)=>FB.doc(D.db,...p);
-        await FB.setDoc(dc('links',id),{pro,student:u.uid,status:'active',kind:'trainer',perms:{plans:'edit',logs:'view',body:dd.perm},proName:pname,proReg:(PRO.me&&PRO.me.reg)||'',studentName:dd.name,studentPhoto:null,at:Date.now()-((i*3)%40)*864e5,demo:true,consent:{at:Date.now(),items:['plans','logs'].concat(dd.perm==='none'?[]:['body'])}});
+        await FB.setDoc(dc('links',id),{pro,student:u.uid,status:'active',kind:'trainer',perms:{plans:'edit',logs:'view',body:dd.perm,diet:dd.dperm},proNutri:true,proName:pname,proReg:(PRO.me&&PRO.me.reg)||'',studentName:dd.name,studentPhoto:null,at:Date.now()-((i*3)%40)*864e5,demo:true,consent:{at:Date.now(),items:['plans','logs'].concat(dd.perm==='none'?[]:['body']).concat(dd.dperm==='none'?[]:['diet'])}});
         const full=JSON.stringify(dd.o),parts=[];for(let k=0;k<full.length;k+=CHUNK)parts.push(full.slice(k,k+CHUNK));
-        const meta={pro,student:u.uid,at:dd.o.at,n:0,sum:dd.sum,name:dd.name,photo:null,body:dd.perm!=='none',units:'met',demo:true};
+        const meta={pro,student:u.uid,at:dd.o.at,n:0,sum:dd.sum,name:dd.name,photo:null,body:dd.perm!=='none',diet:dd.dperm!=='none',units:'met',demo:true};
         await FB.setDoc(dc('share',id),meta);for(let k=0;k<parts.length;k++)await FB.setDoc(dc('share',id,'c','c'+k),{d:parts[k]});
         await FB.setDoc(dc('share',id),Object.assign({},meta,{n:parts.length}));ok++;}
       catch(e){err=cErr(e);}
@@ -5999,6 +6030,88 @@ Object.assign(A,{
  admprorev:b=>modal(L('Revogar acesso?','Revoke access?','¿Revocar acceso?'),`<p>${L('O profissional perde o acesso à aba Alunos. Os alunos continuam com suas fichas.','The professional loses access to the Students tab. Students keep their plans.','El profesional pierde el acceso a la pestaña Alumnos. Los alumnos conservan sus rutinas.')}</p>`,[{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Revogar','Revoke','Revocar'),c:'primary',fn:async()=>{closeModal();try{await FB.updateDoc(D_('pros',b.dataset.id),{status:'revoked',revokedAt:Date.now()});}catch(e){toast(cErr(e));}admProLoad();}}])});
 
 function verBadge(sz){sz=sz||18;return `<span class="verb" title="${L('Conta verificada','Verified account','Cuenta verificada')}" aria-label="${L('Conta verificada','Verified account','Cuenta verificada')}"><svg viewBox="0 0 24 24" width="${sz}" height="${sz}" aria-hidden="true"><path fill="var(--red)" d="M12 1.8l2.5 1.8 3.1-.2.9 3 2.6 1.7-1 2.9 1 2.9-2.6 1.7-.9 3-3.1-.2L12 22.2l-2.5-1.8-3.1.2-.9-3-2.6-1.7 1-2.9-1-2.9 2.6-1.7.9-3 3.1.2z"/><path d="M8 12.3l2.6 2.6L16.2 9.3" fill="none" stroke="var(--onAcc)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></span>`;}
+
+
+/* ---------- dieta do aluno (visão do nutricionista) ---------- */
+function proDietHtml(l,sh){const perm=(l.perms&&l.perms.diet)||'none',D=sh.diet,lg=sh.dietLog||[];
+  if(perm==='none'&&!D)return `<div class="note-box">${L('Este aluno não compartilha a dieta com você. Ele libera em Perfil › Personal trainer (“Ver” ou “Ver e montar o plano”).','This student does not share their diet with you. They can allow it in Profile › Personal trainer.','Este alumno no comparte su dieta contigo. Lo autoriza en Perfil › Entrenador personal.')}</div>`;
+  const T=(D&&D.targets)||{};const kv=(a,b,s)=>`<div class="dt-kv"><span>${a}</span><b>${b}</b>${s?`<small>${s}</small>`:''}</div>`;
+  let h=`<div class="card"><div class="lbl3">${sh.dietPending?L('Plano enviado · aguardando o aluno abrir o app','Plan sent · waiting for the student to open the app','Plan enviado · esperando que el alumno abra la app'):L('Plano alimentar atual','Current meal plan','Plan alimentario actual')}</div>
+    <div class="hd" style="font-size:20px">${D?esc(D.name||''):L('Sem plano alimentar','No meal plan','Sin plan alimentario')}</div>${D&&D.author?`<div class="sub">${esc(D.author)}${D.startDate?' · '+L('início ','start ','inicio ')+fmtDY(D.startDate):''}</div>`:''}
+    ${D?`<div class="dt-kvs">${kv(L('Calorias','Calories','Calorías'),dR(T.kcal).toLocaleString(LOC())+' kcal')}${kv(L('Proteína','Protein','Proteína'),dR(T.p)+' g')}${kv(L('Carboidrato','Carbs','Carbohidratos'),dR(T.c)+' g')}${kv(L('Gordura','Fat','Grasa'),dR(T.f)+' g')}</div>`:''}
+    ${perm==='edit'?`<div class="row" style="gap:8px;margin-top:12px"><button class="btn primary grow" data-act="aldsend">${D?L('Novo plano','New plan','Nuevo plan'):L('Montar plano','Build plan','Armar plan')}</button>${D?`<button class="btn grow" data-act="aldtgt">${L('Ajustar metas','Adjust targets','Ajustar metas')}</button>`:''}</div>`
+      :`<div class="note-box">${L('O aluno liberou só a visualização. Para enviar planos, ele precisa escolher “Ver e montar o plano”.','The student allowed viewing only. To send plans, they need to choose “View and build the plan”.','El alumno solo permitió ver. Para enviar planes debe elegir “Ver y armar el plan”.')}</div>`}</div>`;
+  if(!D)return h;
+  const s7=dietStats(D,lg,today(),7),s28=dietStats(D,lg,today(),28),pc=x=>x==null?'—':Math.round(x*100)+'%';
+  h+=`<div class="card"><div class="hd" style="font-size:18px">${L('Adesão','Adherence','Adherencia')}</div><div class="dt-kvs">
+    ${kv(L('Refeições do plano · 7 dias','Plan meals · 7 days','Comidas del plan · 7 días'),pc(s7.adh),L('28 dias: ','28 days: ','28 días: ')+pc(s28.adh))}
+    ${kv(L('Dias registrados','Days logged','Días registrados'),s7.days+'/7',s28.days+'/28')}
+    ${kv(L('Média de calorias','Avg calories','Media de calorías'),s7.kcal==null?'—':dR(s7.kcal).toLocaleString(LOC()),L('meta ','target ','meta ')+dR(T.kcal).toLocaleString(LOC()))}
+    ${kv(L('Média de proteína','Avg protein','Media de proteína'),s7.p==null?'—':dR(s7.p)+' g',L('meta ','target ','meta ')+dR(T.p)+' g')}
+    ${kv(L('Água média','Avg water','Agua media'),s7.w==null?'—':fmtN(s7.w/1000,1)+' L',T.water?L('meta ','target ','meta ')+fmtN(T.water/1000,1)+' L':'')}</div></div>`;
+  h+=proDietInsight(l,sh,D,s7,perm);
+  const days=[];for(let i=13;i>=0;i--)days.push(addD(today(),-i));
+  h+=`<div class="card dt-days"><div class="lbl3" style="margin:8px 0 2px">${L('Últimos 14 dias','Last 14 days','Últimos 14 días')}</div>${days.reverse().map(d=>{const t=dayTotOf(D,lg,d),on=loggedOf(lg,d),pcx=T.kcal?Math.min(110,t.kcal/T.kcal*100):0,e=logOf(lg,d);
+    const xs=e&&(e.x||[]).length?' · '+e.x.map(x=>x.n).slice(0,2).join(', '):'';
+    return `<div class="dt-day ${d===today()?'td':''}"><span class="dt-dn">${esc(dShort(d))}</span><span class="dt-dbar"><i class="${t.kcal>T.kcal*1.05?'over':''}" style="width:${(pcx/1.1).toFixed(1)}%"></i></span><span class="dt-dv">${on?dR(t.kcal).toLocaleString(LOC())+' kcal<small>P '+dR(t.p)+' · '+t.done+'/'+t.n+esc(xs)+'</small>':`<small>${L('sem registro','not logged','sin registro')}</small>`}</span></div>`;}).join('')}</div>`;
+  h+=`<div class="card"><div class="hd" style="font-size:18px">${L('Cardápio','Menu','Menú')}</div>${(D.meals||[]).map(m=>`<div class="dt-pm"><div class="dt-mt">${m.time?`<span class="dt-time">${esc(m.time)}</span>`:''}${esc(m.name)} <small>${dR(m.kcal)} kcal · P ${dR(m.p)} g</small></div><div class="sub" style="margin-top:4px">${(m.items||[]).map(esc).join(' · ')}</div></div>`).join('')||`<div class="sub">${L('Plano só com metas, sem cardápio.','Targets only, no menu.','Solo metas, sin menú.')}</div>`}</div>`;
+  return h;}
+/* leitura rápida: ritmo do peso × adesão, seguindo as regras de ajuste */
+function proDietInsight(l,sh,D,s7,perm){const b=(sh.body||[]).filter(x=>x&&x.kg),t=today();
+  const av=(a,z)=>{const xs=b.filter(x=>x.date>=addD(t,-z)&&x.date<=addD(t,-a));return xs.length?xs.reduce((s,x)=>s+x.kg,0)/xs.length:null;};
+  const w1=av(0,6),w2=av(7,13),w3=av(14,20),g=goalDiet((sh.profile||{}).goal);let msg='',adj=0;
+  if(s7.days<4)msg=L('Poucos registros nesta semana. Peça para o aluno marcar as refeições antes de mexer nas calorias.','Few logs this week. Ask the student to check off meals before changing calories.','Pocos registros esta semana. Pide al alumno que marque las comidas antes de cambiar calorías.');
+  else if(s7.adh!=null&&s7.adh<.7)msg=L('Adesão abaixo de 70%. Antes de mudar calorias, facilite o cardápio: trocas, horários e refeições mais práticas.','Adherence below 70%. Before changing calories, make the menu easier: swaps, timing and simpler meals.','Adherencia por debajo del 70%. Antes de cambiar calorías, facilita el menú.');
+  else if(w1==null||w2==null)msg=L('Sem peso suficiente para medir o ritmo. Com peso compartilhado, o app compara as médias semanais.','Not enough weight data to measure the pace. With shared weight, the app compares weekly averages.','Sin peso suficiente para medir el ritmo.');
+  else{const r1=w1-w2,r2=w3!=null?w2-w3:r1,f=x=>(x>0?'+':'')+fmtN(x)+' kg';const pace=L('Ritmo: ','Pace: ','Ritmo: ')+f(r1)+L(' na última semana',' last week',' la última semana')+(w3!=null?' · '+f(r2)+L(' na anterior',' the week before',' la anterior'):'')+'. ';
+    if(g==='cut'){if(r1>-.3&&r2>-.3){adj=-150;msg=pace+L('Perda abaixo de 0,3 kg por semana com boa adesão: considere −150 kcal (ou +2.000 passos).','Loss below 0.3 kg/week with good adherence: consider −150 kcal (or +2,000 steps).','Pérdida menor a 0,3 kg/semana: considera −150 kcal.');}
+      else if(r1<-1){adj=150;msg=pace+L('Perda acima de 1 kg por semana: considere +150 kcal para proteger a massa magra.','Loss above 1 kg/week: consider +150 kcal to protect lean mass.','Pérdida mayor a 1 kg/semana: considera +150 kcal.');}
+      else msg=pace+L('Dentro do esperado para perda de gordura: mantenha.','On track for fat loss: keep it.','Dentro de lo esperado: mantén.');}
+    else if(g==='bulk'){if(r1<.05&&r2<.05){adj=150;msg=pace+L('Peso parado em fase de ganho: considere +150 kcal.','Weight flat in a gaining phase: consider +150 kcal.','Peso estancado: considera +150 kcal.');}
+      else if(r1>.5){adj=-150;msg=pace+L('Ganho rápido demais (acima de 0,5 kg por semana): considere −150 kcal.','Gaining too fast (over 0.5 kg/week): consider −150 kcal.','Ganancia muy rápida: considera −150 kcal.');}
+      else msg=pace+L('Ganho controlado: mantenha.','Controlled gain: keep it.','Ganancia controlada: mantén.');}
+    else msg=pace+(Math.abs(r1)<.3?L('Peso estável: bom para manutenção e recomposição. Acompanhe a cintura.','Stable weight: good for maintenance and recomp. Watch the waist.','Peso estable: bien para mantenimiento.'):L('Peso mudando mais que o esperado para manutenção: revise as calorias.','Weight changing more than expected for maintenance: review calories.','El peso cambia más de lo esperado: revisa calorías.'));}
+  return `<div class="card"><div class="hd" style="font-size:18px">${L('Leitura da semana','This week’s read','Lectura de la semana')}</div><div class="note-box">${esc(msg)}</div>${adj&&perm==='edit'?`<button class="btn block" data-act="aldadj" data-v="${adj}" style="margin-top:10px">${L('Aplicar ','Apply ','Aplicar ')}${adj>0?'+':'−'}${Math.abs(adj)} kcal ${L('e enviar','and send','y enviar')}</button>`:''}</div>`;}
+function proDietConfirm(l,p){const T=p.targets||{};modal(L('Enviar plano alimentar?','Send meal plan?','¿Enviar plan alimentario?'),`<p><b>${esc(p.name||'')}</b></p><p class="sub" style="margin-top:4px">${dR(T.kcal)} kcal · P ${dR(T.p)} g · C ${dR(T.c)} g · G ${dR(T.f)} g · ${(p.meals||[]).length} ${L('refeições','meals','comidas')}</p>
+   <p style="margin-top:8px">${L('O plano chega direto na aba Dieta de ','The plan goes straight to the Diet tab of ','El plan llega directo a la pestaña Dieta de ')}${esc(l.studentName||L('o aluno','the student','el alumno'))}.</p>`,
+   [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Enviar','Send','Enviar'),c:'primary',fn:()=>{closeModal();coachSaveDiet(l,p);}}]);}
+function proDietRetarget(D,T){const nd=clone(D);nd.targets=Object.assign({},nd.targets||{},T);nd.version=(nd.version||1)+1;delete nd.coach;if(nd.gen)nd.meals=dietBuild(nd.targets);return nd;}
+const alCur=()=>{const l=PRO.links.find(x=>x.id===PRO.sel);return l?{l,sh:PRO.share[l.id]||{}}:null;};
+Object.assign(A,{
+ aldsend:()=>{const c=alCur();if(!c)return;const nm=c.l.studentName||'';
+   modal(L('Plano alimentar para ','Meal plan for ','Plan alimentario para ')+nm.split(' ')[0],`<button class="btn block primary" data-act="aldcalc">${L('Calcular pelo perfil do aluno','Calculate from the student’s profile','Calcular con el perfil del alumno')}</button>
+     <div class="sub" style="margin:6px 0 12px">${L('Metas pela fórmula de Mifflin-St Jeor com o peso mais recente e um cardápio sugerido. Depois você ajusta as metas quando quiser.','Targets from Mifflin-St Jeor with the latest weight and a suggested menu. You can adjust targets anytime.','Metas por Mifflin-St Jeor con el peso más reciente y un menú sugerido.')}</div>
+     ${S.diet?`<button class="btn block" data-act="aldmine">${L('Usar o meu plano atual','Use my current plan','Usar mi plan actual')} · ${esc(S.diet.name||'')}</button>`:''}
+     <div class="lbl2">${L('Ou baixar por código','Or download by code','O descargar por código')}</div><div class="row"><input id="ald-code" placeholder="${L('ex.: henrique-dieta','e.g. henrique-dieta','ej.: henrique-dieta')}" autocapitalize="off" autocorrect="off" spellcheck="false"><button class="btn sm play" data-act="aldcode">${L('Baixar','Download','Descargar')}</button></div>`,[{l:L('Fechar','Close','Cerrar'),fn:closeModal}]);},
+ aldcalc:()=>{const c=alCur();if(!c)return;const p=c.sh.profile||{},b=(c.sh.body||[]).filter(x=>x.kg),nm=c.l.studentName||'';const nd=(p.days||[]).length;
+   closeModal();dietCalc({title:L('Metas de ','Targets for ','Metas de ')+nm.split(' ')[0],btn:L('Montar plano','Build plan','Armar plan'),name:L('Plano alimentar — ','Meal plan — ','Plan alimentario — ')+nm.split(' ')[0],author:(PRO.me&&PRO.me.name)||'',
+     pre:{sex:p.sex||'M',age:p.idade||'',h:p.altura||'',w:b.length?b[b.length-1].kg:(p.pesoInicial||''),goal:goalDiet(p.goal),act:nd>=6?1.725:nd>=4?1.55:1.375},save:x=>proDietConfirm(c.l,x)});},
+ aldmine:()=>{const c=alCur();if(!c||!S.diet)return;closeModal();const p=clone(S.diet);delete p.coach;delete p.own;proDietConfirm(c.l,p);},
+ aldcode:async()=>{const c=alCur();if(!c)return;const u=planURL(($('#ald-code')||{}).value);if(!u){toast(L('Digite o código do plano','Type the plan code','Escribe el código del plan'));return;}
+   try{const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok){toast(L('Plano não encontrado. Confira o código.','Plan not found. Check the code.','Plan no encontrado.'));return;}
+     const o=await r.json();const er=dietValid(o);if(er.length){toast(er[0]);return;}closeModal();proDietConfirm(c.l,o);}catch(e){toast(L('Sem conexão para baixar o plano','No connection to download the plan','Sin conexión para descargar el plan'));}},
+ aldtgt:()=>{const c=alCur();if(!c||!c.sh.diet)return;const D=c.sh.diet,T=D.targets||{};const f=(id,lb,v)=>`<div class="field"><label>${lb}</label><input id="${id}" inputmode="decimal" value="${esc(dR(v))}"></div>`;
+   modal(L('Ajustar metas','Adjust targets','Ajustar metas'),`<div class="g2">${f('at-k','kcal',T.kcal)}${f('at-p',L('Proteína (g)','Protein (g)','Proteína (g)'),T.p)}${f('at-c',L('Carboidrato (g)','Carbs (g)','Carbohidratos (g)'),T.c)}${f('at-f',L('Gordura (g)','Fat (g)','Grasa (g)'),T.f)}</div>
+     <div class="sub">${D.gen?L('O cardápio sugerido é recalculado para as novas metas.','The suggested menu is recalculated for the new targets.','El menú sugerido se recalcula.'):L('O cardápio continua o mesmo; só as metas mudam.','The menu stays the same; only the targets change.','El menú se mantiene; solo cambian las metas.')}</div>`,
+    [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Enviar','Send','Enviar'),c:'primary',fn:()=>{const k=num($('#at-k').value),p=num($('#at-p').value),cc=num($('#at-c').value),ff=num($('#at-f').value);
+      if(!(k>800&&p>0&&cc>=0&&ff>0)){toast(L('Confira os valores','Check the values','Revisa los valores'));return;}closeModal();coachSaveDiet(c.l,proDietRetarget(D,{kcal:k,p,c:cc,f:ff}));}}]);},
+ aldadj:b=>{const c=alCur();if(!c||!c.sh.diet)return;const v=+b.dataset.v,T=c.sh.diet.targets||{};const nd=proDietRetarget(c.sh.diet,{kcal:dR(T.kcal)+v,c:Math.max(0,dR(T.c)+Math.round(v/4))});proDietConfirm(c.l,nd);},
+ prodiet:b=>{const l=PRO.myLinks[0];if(!l||((l.perms&&l.perms.diet)||'none')===b.dataset.v)return;setDietPerm(b.dataset.v);}
+});
+/* dados de dieta dos alunos de demonstração */
+function demoDiet(i,sex,age,h,goal,wNow,adh,r){const t=today();if(i%5===4)return{diet:null,log:[]};
+  const g=goalDiet(goal),T=dietTargets({sex,age,h,w:wNow,act:[1.375,1.55,1.55,1.375][i%4],goal:g});
+  const nm=DEMO_PPL[i][0].split(' ')[0],diet=dietFromTargets({goal:g},T,L('Plano alimentar — ','Meal plan — ','Plan alimentario — ')+nm,'Grow Up');diet.startDate=addD(t,-28);
+  const fx=(n,gg)=>{const f=FOODS.find(x=>x[0]===n);const k=gg/100;return{n:f[0],g:gg,u:f[7]==='b'?'ml':'g',kcal:f[1]*k,p:f[2]*k,c:f[3]*k,f:f[4]*k};};
+  const wk=[['Pizza (fatia)',330],['Hambúrguer artesanal',250],['Açaí na tigela (com xarope)',300],['Cerveja',700],['Picanha grelhada',200]],sn=[['Salgado assado (croissant de frango)',100],['Refrigerante comum',350],['Chocolate ao leite',25],['Pão francês',50]];
+  const lad=Math.min(.95,adh+.08),log=[];
+  for(let k=27;k>=0;k--){const d=addD(t,-k),dow=pd(d).getDay();if(r()>Math.min(.98,lad+.1))continue;
+    const e={date:d,t:Date.now(),m:{},s:{},x:[],w:Math.round((1500+r()*(T.water-1000))/250)*250};
+    diet.meals.forEach(m=>{if(r()<lad)e.m[m.id]=1;});
+    if((dow===6||dow===0)&&r()<.65){const z=wk[Math.floor(r()*wk.length)];e.x.push(fx(z[0],z[1]));}
+    if(r()<(1-adh)*.7){const z=sn[Math.floor(r()*sn.length)];e.x.push(fx(z[0],z[1]));}
+    log.push(e);}
+  return{diet,log};}
 
 /* ---------- treinos do aluno (visão do personal) ---------- */
 function sesStats(x){let sets=0,vol=0;(x.exercises||[]).forEach(e=>(e.sets||[]).forEach(t=>{if(t.done){sets++;vol+=(num(t.kg)||0)*(e.unit==='s'?0:(num(t.reps)||0));}}));
@@ -6098,12 +6211,18 @@ function dlog(d,mk){normDiet();let e=S.dietLog.find(x=>x.date===d);if(!e&&mk){e=
   if(e){e.m=e.m||{};e.s=e.s||{};e.x=e.x||[];e.w=e.w||0;}return e;}
 function dSave(e){e.t=Date.now();persist('dietLog');render();}
 const dR=n=>Math.round(n||0);
-function dMeals(d){const ms=(S.diet&&S.diet.meals)||[];const w=pd(d).getDay();return ms.filter(m=>!Array.isArray(m.days)||m.days.includes(w));}
+function mealsOf(plan,d){const ms=(plan&&plan.meals)||[];const w=pd(d).getDay();return ms.filter(m=>!Array.isArray(m.days)||m.days.includes(w));}
 function dVer(m,e){const a=e&&e.s&&e.s[m.id];return a&&(m.alts||[]).find(x=>x.id===a)||m;}
-function dayTot(d){const e=dlog(d),t={kcal:0,p:0,c:0,f:0,n:0,done:0};const ms=dMeals(d);t.n=ms.length;if(!e)return t;
-  ms.forEach(m=>{if(e.m[m.id]){const v=dVer(m,e);t.kcal+=v.kcal||0;t.p+=v.p||0;t.c+=v.c||0;t.f+=v.f||0;t.done++;}});
-  e.x.forEach(x=>{t.kcal+=x.kcal||0;t.p+=x.p||0;t.c+=x.c||0;t.f+=x.f||0;});return t;}
-function dLogged(d){const e=dlog(d);return !!(e&&(Object.keys(e.m).some(k=>e.m[k])||e.x.length||e.w));}
+function logOf(arr,d){return (arr||[]).find(x=>x&&x.date===d)||null;}
+function dayTotOf(plan,arr,d){const e=logOf(arr,d),t={kcal:0,p:0,c:0,f:0,n:0,done:0,w:0};const ms=mealsOf(plan,d);t.n=ms.length;if(!e)return t;const em=e.m||{};t.w=e.w||0;
+  ms.forEach(m=>{if(em[m.id]){const v=dVer(m,e);t.kcal+=v.kcal||0;t.p+=v.p||0;t.c+=v.c||0;t.f+=v.f||0;t.done++;}});
+  (e.x||[]).forEach(x=>{t.kcal+=x.kcal||0;t.p+=x.p||0;t.c+=x.c||0;t.f+=x.f||0;});return t;}
+function loggedOf(arr,d){const e=logOf(arr,d);return !!(e&&(Object.keys(e.m||{}).some(k=>e.m[k])||(e.x||[]).length||e.w));}
+/* resumo de n dias até "end": médias só dos dias registrados */
+function dietStats(plan,arr,end,n){const T=(plan&&plan.targets)||{};let days=0,k=0,p=0,w=0,md=0,mt=0;
+  for(let i=0;i<n;i++){const d=addD(end,-i);if(!loggedOf(arr,d))continue;const t=dayTotOf(plan,arr,d);days++;k+=t.kcal;p+=t.p;w+=t.w;md+=t.done;mt+=t.n;}
+  return{days,n,kcal:days?k/days:null,p:days?p/days:null,w:days?w/days:null,adh:mt?md/mt:null,tk:T.kcal||0,tp:T.p||0};}
+const dMeals=d=>mealsOf(S.diet,d),dayTot=d=>dayTotOf(S.diet,S.dietLog,d),dLogged=d=>loggedOf(S.dietLog,d);
 function dLabel(d){const t=today();return d===t?L('Hoje','Today','Hoy'):d===addD(t,-1)?L('Ontem','Yesterday','Ayer'):d===addD(t,1)?L('Amanhã','Tomorrow','Mañana'):fmtLong(d);}
 const dShort=d=>{const x=pd(d);return DOW[LANG]?DOW[LANG][x.getDay()].slice(0,3)+' '+pad(x.getDate())+'/'+pad(x.getMonth()+1):d;};
 
@@ -6111,6 +6230,7 @@ function renderDiet(){normDiet();if(!ui.ddate)ui.ddate=today();ui.dv=ui.dv||'hoj
   let h=pageTitle(L('Dieta','Diet','Dieta'));
   if(!S.diet)return h+dietEmpty();
   h+=`<div class="seg">${[['hoje',L('Hoje','Today','Hoy')],['plano',L('Plano','Plan','Plan')],['semana',L('Semana','Week','Semana')]].map(x=>`<button data-act="dview" data-v="${x[0]}" class="${ui.dv===x[0]?'on':''}">${x[1]}</button>`).join('')}</div>`;
+  const co=S.diet.coach;if(co)h+=`<div class="coachban">${svgSz(IC.food,20)}<div class="grow"><b>${L('Plano do seu nutricionista','Plan from your nutritionist','Plan de tu nutricionista')}</b><span>${esc(co.name||'')}${co.at?' · '+L('atualizado ','updated ','actualizado ')+(typeof agoDay==='function'?agoDay(localYmd(co.at)):''):''}</span></div></div>`;
   return h+(ui.dv==='plano'?dietPlanView():ui.dv==='semana'?dietWeek():dietToday());}
 
 function dNav(label,small){return `<div class="navd"><button class="iconbtn" data-act="ddnav" data-v="-1" aria-label="${L('Anterior','Previous','Anterior')}">${IC.l}</button><div class="lbl">${label}${small?`<small>${small}</small>`:''}</div><button class="iconbtn" data-act="ddnav" data-v="1" aria-label="${L('Próximo','Next','Siguiente')}">${IC.r}</button></div>`;}
@@ -6167,9 +6287,8 @@ function dietGet(){return `<div class="lbl2">${L('Baixar plano','Download plan',
 
 function dietEmpty(){return `<div class="card"><div class="dt-empty">${svgSz(IC.food,40)}</div><div class="hd" style="font-size:20px;text-align:center">${L('Seu plano alimentar','Your meal plan','Tu plan alimentario')}</div>
    <div class="sub" style="text-align:center;margin-bottom:6px">${L('Baixe o plano do seu nutricionista ou calcule suas metas. Depois é só marcar as refeições do dia.','Download your nutritionist’s plan or calculate your targets. Then just check off the day’s meals.','Descarga el plan de tu nutricionista o calcula tus metas. Después solo marca las comidas del día.')}</div>${dietGet()}
-   <div class="lbl2">${L('Ou calcule suas metas','Or calculate your targets','O calcula tus metas')}</div><button class="btn block" data-act="dcalc">${L('Calcular calorias e macros','Calculate calories and macros','Calcular calorías y macros')}</button></div>
-   <div class="card dt-soon"><div class="row"><div class="grow"><b>${L('Montar meu cardápio','Build my menu','Armar mi menú')}</b><div class="sub">${L('Com ajuda do app, a partir das suas metas','With the app’s help, from your targets','Con ayuda de la app, a partir de tus metas')}</div></div><span class="chip">${L('em breve','soon','pronto')}</span></div>
-   <div class="row" style="margin-top:12px"><div class="grow"><b>${L('Conectar com nutricionista','Connect with a nutritionist','Conectar con nutricionista')}</b><div class="sub">${L('Ele monta e ajusta o plano direto no seu app','They build and adjust the plan right in your app','Arma y ajusta el plan directo en tu app')}</div></div><span class="chip">${L('em breve','soon','pronto')}</span></div></div>`;}
+   <div class="lbl2">${L('Ou calcule suas metas','Or calculate your targets','O calcula tus metas')}</div><button class="btn block" data-act="dcalc">${L('Calcular metas e montar cardápio','Calculate targets and build a menu','Calcular metas y armar menú')}</button></div>
+   <button class="card dt-soon" data-act="tab" data-v="pro" style="width:100%;text-align:left"><div class="row"><div class="grow"><b>${L('Tem nutricionista?','Have a nutritionist?','¿Tienes nutricionista?')}</b><div class="sub">${L('Se o seu profissional no Grow Up também atende como nutricionista, ele envia o plano direto para cá. Libere em Perfil › Personal trainer.','If your Grow Up professional also works as a nutritionist, they send the plan straight here. Allow it in Profile › Personal trainer.','Si tu profesional en Grow Up también es nutricionista, envía el plan directo aquí. Autorízalo en Perfil › Entrenador personal.')}</div></div>${IC.r}</div></button>`;}
 
 function dietWeek(){const end=ui.ddate,T=(S.diet.targets)||{};const days=[];for(let i=6;i>=0;i--)days.push(addD(end,-i));
   let h=dNav(dShort(days[0])+' – '+dShort(end),end!==today()?`<button class="linkbtn" data-act="ddnav" data-v="0">${L('voltar para hoje','back to today','volver a hoy')}</button>`:'');
@@ -6199,29 +6318,51 @@ function dietImportText(txt){let o;try{o=typeof txt==='string'?JSON.parse(txt):t
     ${S.diet?`<p style="margin-top:8px">${L('Substitui o plano atual. Seus registros continuam salvos.','Replaces the current plan. Your logs are kept.','Reemplaza el plan actual. Tus registros se mantienen.')}</p>`:''}`,
    [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Importar','Import','Importar'),c:'primary',fn:()=>{S.diet=o;persist('diet');closeModal();ui.tab='diet';ui.dv='hoje';ui.ddate=today();render();window.scrollTo(0,0);toast(L('Plano alimentar importado','Meal plan imported','Plan alimentario importado'));}}]);}
 
-/* metas calculadas no app (Mifflin-St Jeor) */
-function dietCalc(){const p=S.profile,wt=curWeight()||'',sx=(p.sex||'M');
-  const sel=(id,opts,v)=>`<select id="${id}">${opts.map(o=>`<option value="${o[0]}" ${String(o[0])===String(v)?'selected':''}>${esc(o[1])}</option>`).join('')}</select>`;
-  modal(L('Calcular metas','Calculate targets','Calcular metas'),`<div class="g2"><div class="field"><label>${L('Sexo','Sex','Sexo')}</label>${sel('dc-sex',[['M',L('Masculino','Male','Masculino')],['F',L('Feminino','Female','Femenino')]],sx)}</div>
-    <div class="field"><label>${L('Idade','Age','Edad')}</label><input id="dc-age" inputmode="numeric" value="${esc(p.idade||'')}"></div>
-    <div class="field"><label>${L('Altura (cm)','Height (cm)','Altura (cm)')}</label><input id="dc-h" inputmode="decimal" value="${esc(p.altura||'')}"></div>
-    <div class="field"><label>${L('Peso (kg)','Weight (kg)','Peso (kg)')}</label><input id="dc-w" inputmode="decimal" value="${esc(wt)}"></div></div>
-    <div class="field"><label>${L('Atividade no dia a dia, somando os treinos','Daily activity, including workouts','Actividad diaria, sumando entrenos')}</label>${sel('dc-act',[[1.375,L('Leve: treino 2–3x, pouco movimento','Light: 2–3 workouts, little movement','Ligera: 2–3 entrenos, poco movimiento')],[1.55,L('Moderada: treino 4–5x','Moderate: 4–5 workouts','Moderada: 4–5 entrenos')],[1.725,L('Alta: treino 5–6x e muitos passos','High: 5–6 workouts and lots of steps','Alta: 5–6 entrenos y muchos pasos')]],1.55)}</div>
-    <div class="field"><label>${L('Objetivo','Goal','Objetivo')}</label>${sel('dc-goal',[['cut',L('Perder gordura','Lose fat','Perder grasa')],['keep',L('Manter / recompor','Maintain / recomp','Mantener / recomponer')],['bulk',L('Ganhar massa','Build muscle','Ganar masa')]],'cut')}</div>
-    <div class="sub">${L('É uma estimativa: a evolução do peso nas próximas semanas é que calibra.','It’s an estimate: your weight trend over the next weeks calibrates it.','Es una estimación: la evolución del peso en las próximas semanas la calibra.')}</div>`,
-   [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Calcular','Calculate','Calcular'),c:'primary',fn:()=>{
-     const s=$('#dc-sex').value,a=num($('#dc-age').value),hh=num($('#dc-h').value),w=num($('#dc-w').value),act=num($('#dc-act').value),g=$('#dc-goal').value;
-     if(!(a>12&&a<100&&hh>120&&hh<230&&w>30&&w<300)){toast(L('Confira idade, altura e peso','Check age, height and weight','Revisa edad, altura y peso'));return;}
-     const bmr=10*w+6.25*hh-5*a+(s==='F'?-161:5),tdee=bmr*act;
-     const kcal=Math.round((g==='cut'?Math.max(tdee-500,bmr*1.1):g==='bulk'?tdee+250:tdee)/10)*10;
-     const pk=g==='cut'?2.0:1.8,P=Math.round(w*pk),F=Math.round(kcal*0.25/9),C=Math.max(0,Math.round((kcal-P*4-F*9)/4));
-     S.diet={format:DIET_FMT,id:'metas-app',version:1,name:L('Minhas metas','My targets','Mis metas'),author:L('Calculado no app','Calculated in the app','Calculado en la app'),startDate:today(),own:true,
-       targets:{kcal,p:P,c:C,f:F,fiber:Math.round(kcal/1000*14),water:Math.round(w*35/250)*250,pace:g==='cut'?L('0,5–1% do peso por semana','0.5–1% of body weight per week','0,5–1% del peso por semana'):g==='bulk'?L('+0,25–0,5% do peso por mês','+0.25–0.5% of weight per month','+0,25–0,5% del peso por mes'):''},meals:[],
-       sections:[{title:L('Como as metas foram calculadas','How the targets were calculated','Cómo se calcularon las metas'),items:[L('Gasto basal (Mifflin-St Jeor): ','Basal rate (Mifflin-St Jeor): ','Gasto basal (Mifflin-St Jeor): ')+Math.round(bmr)+' kcal',L('Gasto total estimado: ','Estimated total burn: ','Gasto total estimado: ')+Math.round(tdee)+' kcal',
-        g==='cut'?L('Déficit de ~500 kcal por dia','~500 kcal daily deficit','Déficit de ~500 kcal por día'):g==='bulk'?L('Superávit de ~250 kcal por dia','~250 kcal daily surplus','Superávit de ~250 kcal por día'):L('Calorias de manutenção','Maintenance calories','Calorías de mantenimiento'),
-        L('Proteína: ','Protein: ','Proteína: ')+pk.toLocaleString(LOC())+L(' g por kg',' g per kg',' g por kg')+L(' · gordura: 25% das calorias · carboidrato: o restante',' · fat: 25% of calories · carbs: the rest',' · grasa: 25% de las calorías · carbohidratos: el resto'),
-        L('Reavalie a cada 2–3 semanas pela média semanal do peso.','Reassess every 2–3 weeks using the weekly average weight.','Reevalúa cada 2–3 semanas con la media semanal del peso.')]}]};
-     persist('diet');closeModal();ui.dv='hoje';ui.ddate=today();render();toast(L('Metas salvas','Targets saved','Metas guardadas'));}}]);}
+/* metas pelo Mifflin-St Jeor + cardápio sugerido montado com a base de alimentos */
+function dietTargets(o){const bmr=10*o.w+6.25*o.h-5*o.age+(o.sex==='F'?-161:5),tdee=bmr*(o.act||1.55),g=o.goal;
+  const kcal=Math.round((g==='cut'?Math.max(tdee-500,bmr*1.1):g==='bulk'?tdee+250:tdee)/10)*10;
+  const pk=g==='cut'?2.0:1.8,p=Math.round(o.w*pk),f=Math.round(kcal*0.25/9),c=Math.max(0,Math.round((kcal-p*4-f*9)/4));
+  return{kcal,p,c,f,fiber:Math.round(kcal/1000*14),water:Math.round(o.w*35/250)*250,bmr:Math.round(bmr),tdee:Math.round(tdee),pk,
+    pace:g==='cut'?L('0,5–1% do peso por semana','0.5–1% of body weight per week','0,5–1% del peso por semana'):g==='bulk'?L('+0,25–0,5% do peso por mês','+0.25–0.5% of weight per month','+0,25–0,5% del peso por mes'):''};}
+const goalDiet=g=>g==='fatloss'?'cut':(g==='hypertrophy'||g==='glutes'||g==='strength')?'bulk':'keep';
+function dietBuild(T){const F=n=>FOODS.find(x=>x[0]===n);const r5=x=>Math.round(x/5)*5,r10=x=>Math.round(x/10)*10,cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+  const meal=(id,time,name,parts)=>{const m={id,time,name,items:[],kcal:0,p:0,c:0,f:0};parts.forEach(([fn,g,txt])=>{if(txt)m.items.push(txt);const fd=F(fn);if(!fd||!g)return;const k=g/100;m.kcal+=fd[1]*k;m.p+=fd[2]*k;m.c+=fd[3]*k;m.f+=fd[4]*k;});
+    ['kcal','p','c','f'].forEach(k=>m[k]=Math.round(m[k]));return m;};
+  const ceia=T.kcal>=1800,P=T.p,C=T.c;
+  const ov=cl(Math.round(P*.18*.55/6.65),1,4),pao=cl(Math.round((C*.22-23)/12.5),1,3),cl2=cl(Math.round((P*.18-ov*6.65-pao*2.35-2.5)/4.4),0,3);
+  const ms=[meal('cafe','08:00',L('Café da manhã','Breakfast','Desayuno'),[['Ovo inteiro',ov*50,ov+L(' ovos',' eggs',' huevos')+(cl2?' + '+cl2+(cl2>1?L(' claras',' whites',' claras'):L(' clara',' white',' clara')):'')+L(' mexidos',' scrambled',' revueltos')],['Clara de ovo',cl2*33],
+      ['Pão de forma integral',pao*25,pao+L(pao>1?' fatias de pão integral':' fatia de pão integral',pao>1?' slices of wholegrain bread':' slice of wholegrain bread',pao>1?' rebanadas de pan integral':' rebanada de pan integral')],['Banana',90,L('1 banana (ou fruta equivalente)','1 banana (or equivalent fruit)','1 plátano (o fruta equivalente)')],['Leite desnatado',50,L('Café com 50 ml de leite desnatado','Coffee with 50 ml skim milk','Café con 50 ml de leche desnatada')]])];
+  const plate=(id,time,name,ps,cs,meat,mg)=>{const ar=cl(r10((C*cs-13.6-12.8)/.281),50,320),mt=cl(r10((P*ps-4.8-ar*.025-1.7)/(meat==='Peito de frango grelhado'?.32:.359)),80,260);
+    return meal(id,time,name,[['Arroz branco cozido',ar,ar+L(' g de arroz',' g rice',' g de arroz')],['Feijão carioca cozido',100,L('100 g de feijão','100 g beans','100 g de frijoles')],[meat,mt,mt+' g '+mg],['Legumes cozidos (média)',150,L('150 g de legumes','150 g vegetables','150 g de verduras')],['Salada de folhas e tomate',100,L('Salada à vontade','Salad as you like','Ensalada a gusto')],['Azeite / óleo',5,L('1 colher de chá de azeite','1 tsp olive oil','1 cucharadita de aceite de oliva')]]);};
+  ms.push(plate('almoco','12:00',L('Almoço','Lunch','Almuerzo'),.30,.31,'Peito de frango grelhado',L('de frango grelhado','grilled chicken','de pollo a la plancha')));
+  const wh=cl(r5((P*.17-7)/.73),0,40),av=cl(r5((C*.12-3.2-wh*.1)/.666),0,50);
+  ms.push(meal('lanche','16:00',L('Lanche','Snack','Merienda'),[['Iogurte natural integral',170,L('170 g de iogurte natural','170 g plain yogurt','170 g de yogur natural')],['Whey protein concentrado',wh,wh?wh+L(' g de whey',' g whey',' g de whey'):''],['Aveia em flocos',av,av?av+L(' g de aveia',' g oats',' g de avena'):'']].filter(x=>x[1])));
+  ms.push(plate('jantar','19:30',L('Jantar','Dinner','Cena'),ceia?.27:.35,ceia?.24:.3,'Patinho grelhado / moído',L('de patinho (pronto)','lean beef (cooked)','de ternera magra (cocida)')));
+  if(ceia){const w2=cl(r5((P*.08-6.2)/.73),0,30);ms.push(meal('ceia','21:30',L('Ceia','Late snack','Recena'),[['Leite desnatado',200,L('200 ml de leite desnatado','200 ml skim milk','200 ml de leche desnatada')],['Whey protein concentrado',w2,w2?w2+L(' g de whey',' g whey',' g de whey'):'']].filter(x=>x[1])));}
+  return ms;}
+function dietFromTargets(o,T,name,author){return{format:DIET_FMT,id:'metas-'+Date.now().toString(36),version:1,gen:true,name,author,startDate:today(),targets:{kcal:T.kcal,p:T.p,c:T.c,f:T.f,fiber:T.fiber,water:T.water,pace:T.pace},meals:dietBuild(T),
+  sections:[{title:L('Como as metas foram calculadas','How the targets were calculated','Cómo se calcularon las metas'),items:[L('Gasto basal (Mifflin-St Jeor): ','Basal rate (Mifflin-St Jeor): ','Gasto basal (Mifflin-St Jeor): ')+T.bmr+' kcal',L('Gasto total estimado: ','Estimated total burn: ','Gasto total estimado: ')+T.tdee+' kcal',
+   o.goal==='cut'?L('Déficit de ~500 kcal por dia','~500 kcal daily deficit','Déficit de ~500 kcal por día'):o.goal==='bulk'?L('Superávit de ~250 kcal por dia','~250 kcal daily surplus','Superávit de ~250 kcal por día'):L('Calorias de manutenção','Maintenance calories','Calorías de mantenimiento'),
+   L('Proteína: ','Protein: ','Proteína: ')+T.pk.toLocaleString(LOC())+L(' g por kg · gordura: 25% das calorias · carboidrato: o restante',' g per kg · fat: 25% of calories · carbs: the rest',' g por kg · grasa: 25% de las calorías · carbohidratos: el resto'),
+   L('O cardápio é uma sugestão montada com a base de alimentos do app; as quantidades podem ser trocadas pelas equivalências.','The menu is a suggestion built from the app’s food base; amounts can be swapped for equivalents.','El menú es una sugerencia armada con la base de alimentos de la app.'),
+   L('Reavalie a cada 2–3 semanas pela média semanal do peso.','Reassess every 2–3 weeks using the weekly average weight.','Reevalúa cada 2–3 semanas con la media semanal del peso.')]}]};}
+/* formulário de metas: para mim (padrão) ou para um aluno (o.title, o.pre, o.save) */
+function dietCalc(o){o=o||{};const p=S.profile,pre=o.pre||{sex:p.sex||'M',age:p.idade||'',h:p.altura||'',w:curWeight()||'',goal:'cut'};
+  const sel=(id,opts,v)=>`<select id="${id}">${opts.map(x=>`<option value="${x[0]}" ${String(x[0])===String(v)?'selected':''}>${esc(x[1])}</option>`).join('')}</select>`;
+  modal(o.title||L('Calcular metas','Calculate targets','Calcular metas'),`<div class="g2"><div class="field"><label>${L('Sexo','Sex','Sexo')}</label>${sel('dc-sex',[['M',L('Masculino','Male','Masculino')],['F',L('Feminino','Female','Femenino')]],pre.sex)}</div>
+    <div class="field"><label>${L('Idade','Age','Edad')}</label><input id="dc-age" inputmode="numeric" value="${esc(pre.age)}"></div>
+    <div class="field"><label>${L('Altura (cm)','Height (cm)','Altura (cm)')}</label><input id="dc-h" inputmode="decimal" value="${esc(pre.h)}"></div>
+    <div class="field"><label>${L('Peso (kg)','Weight (kg)','Peso (kg)')}</label><input id="dc-w" inputmode="decimal" value="${esc(pre.w)}"></div></div>
+    <div class="field"><label>${L('Atividade no dia a dia, somando os treinos','Daily activity, including workouts','Actividad diaria, sumando entrenos')}</label>${sel('dc-act',[[1.375,L('Leve: treino 2–3x, pouco movimento','Light: 2–3 workouts, little movement','Ligera: 2–3 entrenos, poco movimiento')],[1.55,L('Moderada: treino 4–5x','Moderate: 4–5 workouts','Moderada: 4–5 entrenos')],[1.725,L('Alta: treino 5–6x e muitos passos','High: 5–6 workouts and lots of steps','Alta: 5–6 entrenos y muchos pasos')]],pre.act||1.55)}</div>
+    <div class="field"><label>${L('Objetivo','Goal','Objetivo')}</label>${sel('dc-goal',[['cut',L('Perder gordura','Lose fat','Perder grasa')],['keep',L('Manter / recompor','Maintain / recomp','Mantener / recomponer')],['bulk',L('Ganhar massa','Build muscle','Ganar masa')]],pre.goal)}</div>
+    <div class="sub">${L('O app monta um cardápio sugerido com essas metas. É uma estimativa: a evolução do peso nas próximas semanas é que calibra.','The app builds a suggested menu from these targets. It’s an estimate: the weight trend over the next weeks calibrates it.','La app arma un menú sugerido con estas metas. Es una estimación: la evolución del peso la calibra.')}</div>`,
+   [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:o.btn||L('Calcular','Calculate','Calcular'),c:'primary',fn:()=>{
+     const x={sex:$('#dc-sex').value,age:num($('#dc-age').value),h:num($('#dc-h').value),w:num($('#dc-w').value),act:num($('#dc-act').value),goal:$('#dc-goal').value};
+     if(!(x.age>12&&x.age<100&&x.h>120&&x.h<230&&x.w>30&&x.w<300)){toast(L('Confira idade, altura e peso','Check age, height and weight','Revisa edad, altura y peso'));return;}
+     const T=dietTargets(x);closeModal();
+     if(o.save){o.save(dietFromTargets(x,T,o.name||L('Plano alimentar','Meal plan','Plan alimentario'),o.author||''));return;}
+     S.diet=dietFromTargets(x,T,L('Minhas metas','My targets','Mis metas'),L('Calculado no app','Calculated in the app','Calculado en la app'));S.diet.own=true;
+     persist('diet');ui.dv='hoje';ui.ddate=today();render();toast(L('Metas e cardápio prontos','Targets and menu ready','Metas y menú listos'));}}]);}
 
 /* adicionar alimento fora do plano */
 function dietAddFood(){const opts=FOOD_G.map(g=>`<optgroup label="${esc(L(g[1],g[2]))}">${FOODS.map((f,i)=>f[7]===g[0]?`<option value="${i}">${esc(f[0])}</option>`:'').join('')}</optgroup>`).join('');
