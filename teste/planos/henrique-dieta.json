@@ -1,7 +1,7 @@
 {
  "format": "treino-app/diet@1",
  "id": "henrique-dieta-v1",
- "version": 2,
+ "version": 3,
  "name": "Recomposição corporal — Henrique",
  "author": "Claude · Personal Trainer",
  "startDate": "2026-12-01",
@@ -51,7 +51,33 @@
    "kcal": 500,
    "p": 36,
    "c": 53,
-   "f": 18
+   "f": 18,
+   "ing": [
+    [
+     "Ovo inteiro",
+     150
+    ],
+    [
+     "Clara de ovo",
+     66
+    ],
+    [
+     "Pão de forma integral",
+     50
+    ],
+    [
+     "Requeijão light",
+     15
+    ],
+    [
+     "Banana",
+     90
+    ],
+    [
+     "Leite desnatado",
+     50
+    ]
+   ]
   },
   {
    "id": "almoco",
@@ -106,6 +132,32 @@
      "f": 14,
      "note": "Nesse dia, pule a ceia."
     }
+   ],
+   "ing": [
+    [
+     "Arroz branco cozido",
+     180
+    ],
+    [
+     "Feijão carioca cozido",
+     100
+    ],
+    [
+     "Peito de frango grelhado",
+     150
+    ],
+    [
+     "Legumes cozidos (média)",
+     150
+    ],
+    [
+     "Salada de folhas e tomate",
+     100
+    ],
+    [
+     "Azeite / óleo",
+     5
+    ]
    ]
   },
   {
@@ -151,6 +203,20 @@
      "c": 35,
      "f": 3
     }
+   ],
+   "ing": [
+    [
+     "Iogurte natural integral",
+     170
+    ],
+    [
+     "Whey protein concentrado",
+     30
+    ],
+    [
+     "Aveia em flocos",
+     30
+    ]
    ]
   },
   {
@@ -218,6 +284,32 @@
      "c": 64,
      "f": 10
     }
+   ],
+   "ing": [
+    [
+     "Arroz branco cozido",
+     100
+    ],
+    [
+     "Feijão carioca cozido",
+     150
+    ],
+    [
+     "Patinho grelhado / moído",
+     130
+    ],
+    [
+     "Legumes cozidos (média)",
+     150
+    ],
+    [
+     "Salada de folhas e tomate",
+     100
+    ],
+    [
+     "Azeite / óleo",
+     5
+    ]
    ]
   },
   {
@@ -262,6 +354,16 @@
      "f": 8,
      "note": "Só de vez em quando: 50 kcal e 6 g de gordura a mais que com o desnatado."
     }
+   ],
+   "ing": [
+    [
+     "Whey protein concentrado",
+     20
+    ],
+    [
+     "Leite desnatado",
+     200
+    ]
    ]
   }
  ],
@@ -423,5 +525,6 @@
     "Restrições: sem carne de porco e sem camarão."
    ]
   }
- ]
+ ],
+ "goal": "cut"
 }
