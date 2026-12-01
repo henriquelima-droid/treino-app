@@ -1234,6 +1234,13 @@ html[data-theme=light] input::placeholder,html[data-theme=light] textarea::place
 .al-rate{margin-top:10px;font-size:13px;color:var(--mut)}.al-rate b{color:#F2C14E;letter-spacing:1px}
 .dt-frow[hidden],.dt-prow[hidden]{display:none}
 .dt-prow>svg,.dt-soon svg,.dt-frow>svg{width:18px;height:18px}
+/* busca na base de alimentos */
+.dt-grp{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin:0 -16px 10px;padding:2px 16px}.dt-grp::-webkit-scrollbar{display:none}
+.dt-grp button{flex:none;padding:7px 12px;border-radius:999px;background:var(--s1);border:1px solid var(--s2);color:var(--mut);font-weight:600;font-size:12.5px;white-space:nowrap}
+.dt-grp button.on{background:var(--tx);border-color:var(--tx);color:var(--bg)}
+.dt-lh{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);padding:12px 0 4px}
+.dt-src{font-size:11.5px;margin:10px 4px 4px;line-height:1.45}
+.dt-search::-webkit-search-cancel-button,.dt-search::-webkit-search-decoration{-webkit-appearance:none;appearance:none;display:none}
 
 .eh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 </style>
@@ -5520,7 +5527,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261130.1823";
+const BUILD_AT="261201.1045";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
@@ -5771,7 +5778,7 @@ async function officialAuto(){if(!logged())return;const me=CL.user.uid;
   /* conta oficial atende como personal e como nutricionista */
   if(PRO.me&&!(PRO.me.roles||[]).includes('nutri')){try{await FB.updateDoc(D_('pros',me),{roles:['trainer','nutri']});PRO.me.roles=['trainer','nutri'];}catch(e){}}
   /* cria (ou atualiza para a versão com todas as medidas) os alunos de demonstração uma vez */
-  if(proOn()&&!localStorage.getItem('gu:demo10v3:'+me)){localStorage.setItem('gu:demo10v3:'+me,'1');setTimeout(demoCreate,1500);}}
+  if(proOn()&&!localStorage.getItem('gu:demo10v4:'+me)){localStorage.setItem('gu:demo10v4:'+me,'1');setTimeout(demoCreate,1500);}}
 
 /* ---------- lado do ALUNO ---------- */
 async function myLinksLoad(){if(!logged())return;const me=CL.user.uid;
@@ -6614,23 +6621,65 @@ const RECIPES=[
  {id:'overnight',n:'Overnight oats proteico',t:'5 min',ing:[['Aveia em flocos',40],['Leite desnatado',200],['Whey protein concentrado',20],['Banana',90]],st:['Misture aveia, leite e whey num pote.','Deixe na geladeira durante a noite.','Pela manhã, cubra com a banana em rodelas.']}];
 function recMac(r){const t={kcal:0,p:0,c:0,f:0,g:0};r.ing.forEach(([n,g])=>{const f=FOODS.find(x=>x[0]===n);if(!f)return;const k=g/100;t.kcal+=f[1]*k;t.p+=f[2]*k;t.c+=f[3]*k;t.f+=f[4]*k;t.g+=g;});return t;}
 const fUnit=f=>f[7]==='b'||/^Leite/.test(f[0])?'ml':'g';
-function dxRecent(){const seen=[],out=[];[...(S.dietLog||[])].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,40).forEach(e=>(e.x||[]).forEach(x=>{const i=FOODS.findIndex(f=>f[0]===x.n);if(i>=0&&!seen.includes(i)){seen.push(i);out.push(i);}}));return out.slice(0,15);}
-function dietAdd(){const x=ui.dx=ui.dx||{q:'',tab:'all',sel:null,meal:''};const ms=dMeals(ui.ddate),fav=S.prefs.dfav||[];
-  let h=`<div class="card"><div class="field" style="margin:0"><label>${L('Adicionar ao','Add to','Añadir a')}</label><select id="dx-meal" data-dx="meal">${ms.map(m=>`<option value="${esc(m.id)}" ${x.meal===m.id?'selected':''}>${esc(m.name)}</option>`).join('')}<option value="" ${!x.meal?'selected':''}>${L('Fora do plano','Off-plan','Fuera del plan')}</option></select></div>
-    <div class="dt-meth"><button class="on">${svgSz(IC.list,18)}<span>${L('Buscar','Search','Buscar')}</span></button><button data-act="dpro" data-v="foto">${svgSz(IC.cam,18)}<span>${L('Foto','Photo','Foto')}</span>${proTag()}</button><button data-act="dpro" data-v="code"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg><span>${L('Código','Barcode','Código')}</span>${proTag()}</button><button data-act="dpro" data-v="voz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>${L('Falar','Voice','Hablar')}</span>${proTag()}</button></div>
-    <input id="dx-q" class="dt-search" placeholder="${L('Buscar alimento (ex.: frango, arroz, banana)','Search food (e.g. chicken, rice)','Buscar alimento')}" value="${esc(x.q||'')}" autocomplete="off"></div>`;
+/* ---------- base de alimentos: TACO + IBGE (alimentos.json, ~1.700 itens), carregada só quando a busca abre ---------- */
+let FDB=null,FDBP=null,FIDX=null,FBYN=null;
+const DGRP=['Cereais, pães e massas','Leguminosas','Carnes','Aves e ovos','Peixes e frutos do mar','Leite e derivados','Frutas','Verduras e legumes','Gorduras e óleos','Doces e sobremesas','Bebidas','Pratos e lanches','Castanhas e sementes','Outros'];
+const DGRP_EN=['Grains, breads & pasta','Legumes','Meat','Poultry & eggs','Fish & seafood','Dairy','Fruit','Vegetables','Fats & oils','Sweets & desserts','Drinks','Dishes & snacks','Nuts & seeds','Other'];
+function coreGroup(f){const n=dNorm(f[0]),t=f[7];
+  if(t==='c')return /feijao|lentilha/.test(n)?1:0;if(t==='p')return /frango|ovo|clara/.test(n)?3:/tilapia|atum/.test(n)?4:/whey/.test(n)?13:2;
+  if(t==='l')return 5;if(t==='f')return 6;if(t==='v')return 7;if(t==='g')return /amendoim/.test(n)?12:8;if(t==='x')return /pizza|hamburg|salgado|farofa|pao de alho/.test(n)?11:9;if(t==='b')return 10;return 13;}
+const coreItem=(f,i)=>({id:'f'+i,n:f[0],k:f[1],p:f[2],c:f[3],f:f[4],g:coreGroup(f),u:fUnit(f),por:f[5],pl:f[6]||'',src:'C',q:dNorm(f[0])});
+function foodIdx(){if(FIDX&&(FDB||!FDBP))return FIDX;FIDX=FOODS.map(coreItem).concat(FDB?FDB.itens:[]);FBYN=new Map();FIDX.forEach(it=>{if(!FBYN.has(it.n))FBYN.set(it.n,it);});return FIDX;}
+function foodDb(){if(FDB)return Promise.resolve(FDB);if(!FDBP)FDBP=fetch('alimentos.json').then(r=>{if(!r.ok)throw new Error('http');return r.json();}).then(j=>{
+    const Lb=j.rotulos||[];FDB={fontes:j.fontes||[],itens:(j.itens||[]).map((x,i)=>({id:'d'+i,n:x[0],k:x[1],p:x[2],c:x[3],f:x[4],fb:x[5],na:x[6],g:x[7],u:x[8]?'ml':'g',por:x[9]||100,pl:Lb[x[10]]||'',src:x[11],q:dNorm(x[0])}))};
+    FIDX=null;foodIdx();return FDB;}).catch(e=>{FDBP=null;throw e;});return FDBP;}
+const foodById=id=>{if(!id)return null;if(id[0]==='f'){const f=FOODS[+id.slice(1)];return f?coreItem(f,+id.slice(1)):null;}if(id[0]==='d')return FDB?FDB.itens[+id.slice(1)]||null:null;return null;};
+const foodByName=n=>{foodIdx();return FBYN.get(n)||null;};
+/* busca sem acento, por palavras (qualquer ordem), tolerante a plural; começo de palavra vale mais; o app e a TACO vêm antes */
+function dxRank(q,grp){const ws=dNorm(q).trim().split(/\s+/).filter(Boolean);const all=foodIdx();const out=[];const qq=' '+ws.join(' ')+' ';
+  const has=w=>qq.includes(' '+w);const RAW=!(has('cru')||has('crua')),OFF=/\b(coracao|figado|moela|lingua|bucho|miudo|tripa|rim|bofe|mocoto|pe de|pes de|cabeca)/;
+  for(const it of all){if(grp!=null&&it.g!==grp)continue;let sc=0,ok=true;
+    for(const w of ws){let i=it.q.indexOf(w),wl=w.length;if(i<0&&wl>3&&/s$/.test(w)){i=it.q.indexOf(w.slice(0,-1));wl--;}if(i<0){ok=false;break;}
+      const pc=i?it.q[i-1]:' ',nc=it.q[i+wl]||' ';sc+=(i===0?0:/[\s,(\-\/]/.test(pc)?300:1200)+(/[\s,()\-\/]/.test(nc)?0:150);}
+    if(!ok)continue;
+    sc+={C:-350,M:0,T:0,I:120}[it.src]||120;
+    if(RAW&&/\bcrua?s?\b/.test(it.q))sc+=260;
+    if(OFF.test(it.q)&&!ws.some(w=>OFF.test(w)))sc+=320;
+    if(/\b(light|diet|zero)\b/.test(it.q)&&!ws.some(w=>/^(light|diet|zero)$/.test(w)))sc+=90;
+    sc+=Math.min(it.q.length,110);out.push([sc,it]);}
+  out.sort((a,b)=>a[0]-b[0]||a[1].q.localeCompare(b[1].q));return out.map(x=>x[1]);}
+function dxRecent(){const seen=new Set(),out=[];[...(S.dietLog||[])].sort((a,b)=>b.date.localeCompare(a.date)).slice(0,60).forEach(e=>(e.x||[]).forEach(x=>{if(seen.has(x.n))return;const it=foodByName(x.n);if(it){seen.add(x.n);out.push(it);}}));return out.slice(0,20);}
+const dxRow=it=>`<button class="dt-frow" data-act="dxpick" data-v="${it.id}"><div class="grow"><b>${esc(it.n)}</b><span>100 ${it.u} · P ${fmtN(it.p)} · C ${fmtN(it.c)} · G ${fmtN(it.f)}</span></div><em>${dR(it.k)}<small>kcal</small></em></button>`;
+function dxListHtml(){const x=ui.dx||{};const fav=S.prefs.dfav||[];
+  if(x.tab==='rcp')return RECIPES.map((r,i)=>{const m=recMac(r);return `<button class="dt-frow" data-act="dxpick" data-v="r${i}"><div class="grow"><b>${esc(r.n)}</b><span>${r.t} · 1 ${L('porção','serving','porción')} · P ${dR(m.p)} g</span></div><em>${dR(m.kcal)}<small>kcal</small></em></button>`;}).join('');
+  if(x.tab==='rec'){const l=dxRecent();return l.map(dxRow).join('')||`<div class="empty">${L('Os alimentos que você registrar aparecem aqui.','Foods you log show up here.','Los alimentos que registres aparecen aquí.')}</div>`;}
+  if(x.tab==='fav'){const l=fav.map(foodByName).filter(Boolean);return l.map(dxRow).join('')||`<div class="empty">${L('Toque na estrela de um alimento para guardar aqui.','Tap the star on a food to keep it here.','Toca la estrella de un alimento para guardarlo.')}</div>`;}
+  const q=(x.q||'').trim(),grp=x.grp==null?null:x.grp;
+  if(!q&&grp==null)return `<div class="dt-lh">${L('Mais usados','Most used','Más usados')}</div>`+FOODS.map((f,i)=>dxRow(coreItem(f,i))).join('')+(FDB?'':`<div class="dt-lh">${L('Carregando a base completa…','Loading the full database…','Cargando la base completa…')}</div>`);
+  const res=dxRank(q,grp),max=80;
+  if(!res.length)return `<div class="empty">${FDB?L('Nada encontrado. Tente outra palavra ou digite as calorias abaixo.','Nothing found. Try another word or type the calories below.','Nada encontrado.'):L('Carregando a base de alimentos…','Loading the food database…','Cargando la base de alimentos…')}</div>`;
+  return `<div class="dt-lh">${res.length>max?L('Mostrando 80 de ','Showing 80 of ','Mostrando 80 de ')+res.length.toLocaleString(LOC())+L(' · refine a busca',' · refine your search',' · refina la búsqueda'):res.length+(res.length>1?L(' alimentos',' foods',' alimentos'):L(' alimento',' food',' alimento'))}</div>`+res.slice(0,max).map(dxRow).join('');}
+let dxT=0;
+function dxFilter(){clearTimeout(dxT);dxT=setTimeout(()=>{const x=ui.dx||{};
+  if((x.q||'').trim()&&x.tab!=='all'){x.tab='all';render();const i=document.getElementById('dx-q');if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length);}catch(e){}}return;}
+  const el=document.getElementById('dx-list');if(el)el.innerHTML=dxListHtml();},110);}
+function dietAdd(){const x=ui.dx=ui.dx||{q:'',tab:'all',sel:null,meal:''};const ms=dMeals(ui.ddate);
+  if(!FDB)foodDb().then(()=>{if(ui.tab==='diet'&&ui.dv==='add'){const g=document.getElementById('dx-grp');if(g)g.outerHTML=dxGrpHtml();dxFilter();}}).catch(()=>{const el=document.getElementById('dx-list');if(el&&!FDB)el.insertAdjacentHTML('afterbegin',`<div class="note-box">${L('Não foi possível carregar a base completa agora. A busca usa só os alimentos principais.','Could not load the full database now. Search uses the main foods only.','No se pudo cargar la base completa.')}</div>`);});
+  let h=`<div class="card"><div class="field" style="margin:0"><label>${L('Refeição','Meal','Comida')}</label><select id="dx-meal" data-dx="meal">${ms.map(m=>`<option value="${esc(m.id)}" ${x.meal===m.id?'selected':''}>${esc(m.name)}</option>`).join('')}<option value="" ${!x.meal?'selected':''}>${L('Fora do plano','Off-plan','Fuera del plan')}</option></select></div>
+    <div class="dt-meth"><button class="on">${svgSz(IC.list,18)}<span>${L('Buscar','Search','Buscar')}</span></button><button data-act="dpro" data-v="foto">${svgSz(IC.cam,18)}<span>${L('Foto','Photo','Foto')}</span>${proTag()}</button><button data-act="dpro" data-v="code"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg><span>${L('Código','Barcode','Código')}</span>${proTag()}</button><button data-act="dpro" data-v="voz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>${L('Falar','Voice','Hablar')}</span>${proTag()}</button></div>
+    <input id="dx-q" class="dt-search" type="search" enterkeyhint="search" placeholder="${L('Buscar entre 1.700 alimentos (ex.: frango, cuscuz, açaí)','Search 1,700 foods (e.g. chicken, rice)','Buscar entre 1.700 alimentos')}" value="${esc(x.q||'')}" autocomplete="off" aria-label="${L('Buscar alimento','Search food','Buscar alimento')}"></div>`;
   if(x.sel!=null)h+=dxDetail();
   h+=`<div class="seg dt-seg4">${[['all',L('Todos','All','Todos')],['rec',L('Recentes','Recent','Recientes')],['fav',L('Favoritos','Favorites','Favoritos')],['rcp',L('Receitas','Recipes','Recetas')]].map(t=>`<button data-act="dxtab" data-v="${t[0]}" class="${x.tab===t[0]?'on':''}">${t[1]}</button>`).join('')}</div>`;
-  const row=i=>{const f=FOODS[i],u=fUnit(f);return `<button class="dt-frow" data-act="dxpick" data-v="f${i}" data-q="${esc(dNorm(f[0]))}"><div class="grow"><b>${esc(f[0])}</b><span>100 ${u} · P ${fmtN(f[2])} · C ${fmtN(f[3])} · G ${fmtN(f[4])}</span></div><em>${f[1]}<small>kcal</small></em></button>`;};
-  let list='';
-  if(x.tab==='rcp')list=RECIPES.map((r,i)=>{const m=recMac(r);return `<button class="dt-frow" data-act="dxpick" data-v="r${i}" data-q="${esc(dNorm(r.n))}"><div class="grow"><b>${esc(r.n)}</b><span>${r.t} · 1 ${L('porção','serving','porción')} · P ${dR(m.p)} g</span></div><em>${dR(m.kcal)}<small>kcal</small></em></button>`;}).join('');
-  else{const ids=x.tab==='rec'?dxRecent():x.tab==='fav'?fav.map(n=>FOODS.findIndex(f=>f[0]===n)).filter(i=>i>=0):FOODS.map((_,i)=>i);
-    list=ids.map(row).join('')||`<div class="empty">${x.tab==='fav'?L('Toque na estrela de um alimento para guardar aqui.','Tap the star on a food to keep it here.','Toca la estrella de un alimento para guardarlo.'):L('Os alimentos que você registrar aparecem aqui.','Foods you log show up here.','Los alimentos que registres aparecen aquí.')}</div>`;}
-  h+=`<div class="card dt-flist" id="dx-list">${list}</div><button class="btn block outline" data-act="dxcustom">${L('Não achou? Digite as calorias','Not found? Type the calories','¿No lo encuentras? Escribe las calorías')}</button>`;
-  setTimeout(dxFilter,0);return h;}
-function dxFilter(){const q=dNorm((ui.dx||{}).q||'').trim();document.querySelectorAll('#dx-list .dt-frow').forEach(b=>{b.hidden=!!q&&!q.split(/\s+/).every(w=>b.dataset.q.includes(w));});}
+  if(x.tab==='all')h+=dxGrpHtml();
+  h+=`<div class="card dt-flist" id="dx-list">${dxListHtml()}</div><button class="btn block outline" data-act="dxcustom">${L('Não achou? Digite as calorias','Not found? Type the calories','¿No lo encuentras? Escribe las calorías')}</button>
+    <div class="sub dt-src">${L('Valores por 100 g (ou 100 ml). Fontes: TACO 4ª edição (NEPA/UNICAMP) e Tabela de Composição Nutricional dos Alimentos Consumidos no Brasil (IBGE, POF 2008–2009); poucos itens comuns, como whey, vêm da USDA e da média de rótulos.','Values per 100 g (or 100 ml). Sources: TACO 4th ed. (NEPA/UNICAMP) and IBGE POF 2008–2009 food composition table; a few common items, like whey, from USDA and label averages.','Valores por 100 g (o 100 ml). Fuentes: TACO (NEPA/UNICAMP) e IBGE POF 2008–2009.')}</div>`;
+  return h;}
+function dxGrpHtml(){const x=ui.dx||{};if(!FDB)return '<div id="dx-grp"></div>';
+  return `<div class="dt-grp" id="dx-grp">${[[null,L('Todos os grupos','All groups','Todos los grupos')]].concat(DGRP.map((g,i)=>[i,LANG==='en'?DGRP_EN[i]:g])).map(([v,t])=>`<button class="${(x.grp==null?null:x.grp)===v?'on':''}" data-act="dxgrp" data-v="${v==null?'':v}">${esc(t)}</button>`).join('')}</div>`;}
 function dxSelObj(){const v=(ui.dx||{}).sel;if(v==null)return null;if(v[0]==='r'){const r=RECIPES[+v.slice(1)],m=recMac(r);return{rec:true,n:r.n,per:{kcal:m.kcal/m.g*100,p:m.p/m.g*100,c:m.c/m.g*100,f:m.f/m.g*100},port:[[dR(m.g),L('1 porção','1 serving','1 porción')],[dR(m.g*1.5),'1,5'],[dR(m.g*2),'2']],u:'g',r};}
-  const f=FOODS[+v.slice(1)];return{n:f[0],per:{kcal:f[1],p:f[2],c:f[3],f:f[4]},port:[[100,'100 '+fUnit(f)],[f[5],f[6]||(f[5]+' '+fUnit(f))],[Math.round(f[5]*1.5),'1,5×']].filter((p,i,a)=>a.findIndex(q=>q[0]===p[0])===i),u:fUnit(f)};}
+  const it=foodById(v);if(!it)return null;const u=it.u,por=it.por||100;
+  const port=[[100,'100 '+u],[por,it.pl||(por+' '+u)],[Math.round(por*1.5),'1,5×'],[Math.round(por*2),'2×']].filter((p,i,a)=>p[0]>0&&a.findIndex(q=>q[0]===p[0])===i);
+  return{n:it.n,per:{kcal:it.k,p:it.p,c:it.c,f:it.f,fb:it.fb,na:it.na},port,u};}
 const dxDef=o=>o.rec?o.port[0][0]:o.port[Math.min(1,o.port.length-1)][0];
 function dxDetail(){const o=dxSelObj();if(!o)return '';const gg=ui.dx.g||dxDef(o);const fav=(S.prefs.dfav||[]).includes(o.n);const ms=dMeals(ui.ddate),mn=(ms.find(m=>m.id===ui.dx.meal)||{}).name||L('fora do plano','off-plan','fuera del plan');
   return `<div class="card dt-det"><div class="row"><div class="grow"><b class="dt-dn2">${esc(o.n)}</b></div>${o.rec?'':`<button class="iconbtn ${fav?'dt-fav':''}" data-act="dxfav" aria-label="${L('Favorito','Favorite','Favorito')}">★</button>`}</div>
@@ -6638,7 +6687,7 @@ function dxDetail(){const o=dxSelObj();if(!o)return '';const gg=ui.dx.g||dxDef(o
     <div class="chips">${o.port.map(p=>`<button class="chip ${gg===p[0]?'solid':''}" data-act="dxport" data-v="${p[0]}">${esc(p[1])}${/^\d/.test(p[1])?'':' · '+p[0]+' '+o.u}</button>`).join('')}</div>
     <div class="field" style="margin-top:10px"><label>${L('Quantidade','Amount','Cantidad')} (${o.u})</label><input id="dx-g" inputmode="decimal" value="${gg}"></div>
     <div class="dt-kvs" id="dx-m">${dxMacHtml(o,gg)}</div><div class="sub" id="dx-hint" style="margin-top:8px">${dxHint(o,gg)}</div>
-    <button class="btn primary block" data-act="dxadd2" style="margin-top:10px">${L('Adicionar ao ','Add to ','Añadir a ')}${esc(mn.toLowerCase())}</button></div>`;}
+    <button class="btn primary block" data-act="dxadd2" style="margin-top:10px">${L('Adicionar','Add','Añadir')} · ${esc(mn)}</button></div>`;}
 const dxMacHtml=(o,g)=>`<div class="dt-kv"><span>${L('Proteína','Protein','Proteína')}</span><b>${fmtN(o.per.p*g/100)} g</b></div><div class="dt-kv"><span>${L('Carbo','Carbs','Carbos')}</span><b>${fmtN(o.per.c*g/100)} g</b></div><div class="dt-kv"><span>${L('Gordura','Fat','Grasa')}</span><b>${fmtN(o.per.f*g/100)} g</b></div>`;
 function dxHint(o,g){const T=(S.diet&&S.diet.targets)||{};const t=dayTot(ui.ddate);const np=t.p+o.per.p*g/100,nk=t.kcal+o.per.kcal*g/100;
   return L('Com esse item, o dia fecha em ','With this item, the day reaches ','Con este ítem, el día llega a ')+dK(nk)+' / '+dK(T.kcal)+' kcal · '+L('proteína ','protein ','proteína ')+dR(np)+' / '+dR(T.p)+' g.';}
@@ -6777,11 +6826,12 @@ Object.assign(A,{
  dview:b=>{const v=b.dataset.v;if(DSUB[v]&&!DSUB[ui.dv])ui.dback=ui.dv;if(v==='add'&&!ui.dx)ui.dx={q:'',tab:'all',sel:null,meal:''};ui.dv=v;render();window.scrollTo(0,0);},
  dxgo:b=>{if(!DSUB[ui.dv])ui.dback=ui.dv;ui.dx={q:'',tab:'all',sel:null,meal:b.dataset.v||''};ui.dv='add';render();window.scrollTo(0,0);},
  dxtab:b=>{ui.dx.tab=b.dataset.v;render();},
+ dxgrp:b=>{ui.dx.grp=b.dataset.v===''?null:+b.dataset.v;const g=document.getElementById('dx-grp');if(g)g.outerHTML=dxGrpHtml();const el=document.getElementById('dx-list');if(el)el.innerHTML=dxListHtml();},
  dxpick:b=>{ui.dx.sel=b.dataset.v;ui.dx.g=null;render();window.scrollTo(0,0);},
  dxport:b=>{ui.dx.g=+b.dataset.v;render();},
  dxfav:()=>{const o=dxSelObj();if(!o)return;const f=S.prefs.dfav||[];S.prefs.dfav=f.includes(o.n)?f.filter(x=>x!==o.n):[o.n].concat(f).slice(0,40);persist('prefs');render();},
  dxadd2:()=>{const o=dxSelObj();if(!o)return;const g=num(($('#dx-g')||{}).value)||ui.dx.g||dxDef(o);if(!(g>0)){toast(L('Informe a quantidade','Enter the amount','Indica la cantidad'));return;}
-   const e=dlog(ui.ddate,true);e.x.push({n:o.n,g,u:o.u,kcal:o.per.kcal*g/100,p:o.per.p*g/100,c:o.per.c*g/100,f:o.per.f*g/100,mt:ui.dx.meal||''});ui.dv=ui.dback&&!DSUB[ui.dback]?ui.dback:'hoje';ui.dx=null;dSave(e);window.scrollTo(0,0);toast(L('Adicionado','Added','Añadido'));},
+   const e=dlog(ui.ddate,true);const it={n:o.n,g,u:o.u,kcal:o.per.kcal*g/100,p:o.per.p*g/100,c:o.per.c*g/100,f:o.per.f*g/100,mt:ui.dx.meal||''};if(o.per.fb!=null)it.fb=Math.round(o.per.fb*g)/100;if(o.per.na!=null)it.na=Math.round(o.per.na*g/100);e.x.push(it);ui.dv=ui.dback&&!DSUB[ui.dback]?ui.dback:'hoje';ui.dx=null;dSave(e);window.scrollTo(0,0);toast(L('Adicionado','Added','Añadido'));},
  dxcustom:()=>{dietAddFood();const f=$('#dx-f');if(f){f.value='c';f.dispatchEvent(new Event('change'));}},
  dpro:b=>{const t={foto:L('Foto do prato','Meal photo','Foto del plato'),code:L('Leitura de código de barras','Barcode scanning','Lectura de código de barras'),voz:L('Registro por voz','Voice logging','Registro por voz'),micro:L('Micronutrientes','Micronutrients','Micronutrientes')}[b.dataset.v]||'Pro';
    modal('Grow Up Pro',`<p><b>${esc(t)}</b> ${L('faz parte do Grow Up Pro, que reúne a foto do prato analisada por IA, o registro por voz (“2 ovos, 1 pão francês e café com leite”), a leitura de código de barras e os micronutrientes.','is part of Grow Up Pro, along with AI meal-photo analysis, voice logging, barcode scanning and micronutrients.','es parte de Grow Up Pro.')}</p><p class="sub" style="margin-top:8px">${L('O Pro ainda não foi lançado. Por enquanto, registre pela busca de alimentos.','Pro has not launched yet. For now, log with food search.','Pro aún no se lanzó.')}</p>`,[{l:L('Entendi','Got it','Entendido'),c:'primary',fn:closeModal}]);},
