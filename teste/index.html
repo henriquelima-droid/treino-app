@@ -1290,6 +1290,7 @@ html[data-theme=light] input::placeholder,html[data-theme=light] textarea::place
 @keyframes kRing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
 html[data-kit] .brand b{color:var(--lime)}
 #pk-c{height:46px;padding:4px 6px;cursor:pointer}
+.ed-alts{margin:8px 0 2px;gap:6px}.ed-altbar{display:flex;flex-wrap:wrap;align-items:center;gap:4px 12px;font-size:12px;color:var(--mut);margin:6px 0 0}.ed-altbar span{flex:1 1 100%}
 
 .eh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 </style>
@@ -5590,7 +5591,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261205.1448";
+const BUILD_AT="261205.1513";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
@@ -6731,7 +6732,7 @@ function dxFilter(){clearTimeout(dxT);dxT=setTimeout(()=>{const x=ui.dx||{};
   const el=document.getElementById('dx-list');if(el)el.innerHTML=dxListHtml();},110);}
 function dietAdd(){const x=ui.dx=ui.dx||{q:'',tab:'all',sel:null,meal:''};const ms=dMeals(ui.ddate);
   if(!FDB)foodDb().then(()=>{if(ui.tab==='diet'&&ui.dv==='add'){const g=document.getElementById('dx-grp');if(g)g.outerHTML=dxGrpHtml();dxFilter();}}).catch(()=>{const el=document.getElementById('dx-list');if(el&&!FDB)el.insertAdjacentHTML('afterbegin',`<div class="note-box">${L('Não foi possível carregar a base completa agora. A busca usa só os alimentos principais.','Could not load the full database now. Search uses the main foods only.','No se pudo cargar la base completa.')}</div>`);});
-  const em=x.ed!=null&&ui.ed?ui.ed.plan.meals[x.ed]:null;
+  const em=x.ed!=null&&ui.ed?edT(x.ed):null;
   let h=`<div class="card">${em?`<div class="lbl3">${L('Adicionando ao cardápio','Adding to the menu','Añadiendo al menú')}</div><div class="hd" style="font-size:18px">${esc(em.name)}</div>`:`<div class="field" style="margin:0"><label>${L('Refeição','Meal','Comida')}</label><select id="dx-meal" data-dx="meal">${ms.map(m=>`<option value="${esc(m.id)}" ${x.meal===m.id?'selected':''}>${esc(m.name)}</option>`).join('')}<option value="" ${!x.meal?'selected':''}>${L('Fora do plano','Off-plan','Fuera del plan')}</option></select></div>`}
     <div class="dt-meth"><button class="on">${svgSz(IC.list,18)}<span>${L('Buscar','Search','Buscar')}</span></button><button data-act="dpro" data-v="foto">${svgSz(IC.cam,18)}<span>${L('Foto','Photo','Foto')}</span>${proTag()}</button><button data-act="dpro" data-v="code"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 6v12M7 6v12M10 6v12M14 6v12M17 6v12M20 6v12"/></svg><span>${L('Código','Barcode','Código')}</span>${proTag()}</button><button data-act="dpro" data-v="voz"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><span>${L('Falar','Voice','Hablar')}</span>${proTag()}</button></div>
     <input id="dx-q" class="dt-search" type="search" enterkeyhint="search" placeholder="${L('Buscar entre 1.700 alimentos (ex.: frango, cuscuz, açaí)','Search 1,700 foods (e.g. chicken, rice)','Buscar entre 1.700 alimentos')}" value="${esc(x.q||'')}" autocomplete="off" aria-label="${L('Buscar alimento','Search food','Buscar alimento')}"></div>`;
@@ -6748,7 +6749,7 @@ function dxSelObj(){const v=(ui.dx||{}).sel;if(v==null)return null;if(v[0]==='r'
   const port=[[100,'100 '+u],[por,it.pl||(por+' '+u)],[Math.round(por*1.5),'1,5×'],[Math.round(por*2),'2×']].filter((p,i,a)=>p[0]>0&&a.findIndex(q=>q[0]===p[0])===i);
   return{n:it.n,per:{kcal:it.k,p:it.p,c:it.c,f:it.f,fb:it.fb,na:it.na},port,u};}
 const dxDef=o=>o.rec?o.port[0][0]:o.port[Math.min(1,o.port.length-1)][0];
-function dxDetail(){const o=dxSelObj();if(!o)return '';const gg=ui.dx.g||dxDef(o);const fav=(S.prefs.dfav||[]).includes(o.n);const ms=dMeals(ui.ddate),em=ui.dx.ed!=null&&ui.ed?ui.ed.plan.meals[ui.dx.ed]:null,mn=em?em.name:(ms.find(m=>m.id===ui.dx.meal)||{}).name||L('fora do plano','off-plan','fuera del plan');
+function dxDetail(){const o=dxSelObj();if(!o)return '';const gg=ui.dx.g||dxDef(o);const fav=(S.prefs.dfav||[]).includes(o.n);const ms=dMeals(ui.ddate),em=ui.dx.ed!=null&&ui.ed?edT(ui.dx.ed):null,mn=em?em.name:(ms.find(m=>m.id===ui.dx.meal)||{}).name||L('fora do plano','off-plan','fuera del plan');
   return `<div class="card dt-det"><div class="row"><div class="grow"><b class="dt-dn2">${esc(o.n)}</b></div>${o.rec?'':`<button class="iconbtn ${fav?'dt-fav':''}" data-act="dxfav" aria-label="${L('Favorito','Favorite','Favorito')}">★</button>`}</div>
     <div class="dt-big" id="dx-k">${dK(o.per.kcal*gg/100)}<small> kcal</small></div>
     <div class="chips">${o.port.map(p=>`<button class="chip ${gg===p[0]?'solid':''}" data-act="dxport" data-v="${p[0]}">${esc(p[1])}${/^\d/.test(p[1])?'':' · '+p[0]+' '+o.u}</button>`).join('')}</div>
@@ -6899,7 +6900,7 @@ Object.assign(A,{
  dxport:b=>{ui.dx.g=+b.dataset.v;render();},
  dxfav:()=>{const o=dxSelObj();if(!o)return;const f=S.prefs.dfav||[];S.prefs.dfav=f.includes(o.n)?f.filter(x=>x!==o.n):[o.n].concat(f).slice(0,40);persist('prefs');render();},
  dxadd2:()=>{const o=dxSelObj();if(!o)return;const g=num(($('#dx-g')||{}).value)||ui.dx.g||dxDef(o);if(!(g>0)){toast(L('Informe a quantidade','Enter the amount','Indica la cantidad'));return;}
-   if(ui.dx.ed!=null&&ui.ed){const mi=ui.dx.ed,m=ui.ed.plan.meals[mi];const add=o.rec?o.r.ing.map(([n,gg])=>[n,Math.round(gg*g/o.port[0][0])]):[[o.n,g,{k:o.per.kcal,p:o.per.p,c:o.per.c,f:o.per.f,u:o.u}]];
+   if(ui.dx.ed!=null&&ui.ed){const mi=ui.dx.ed,m=edT(mi);const add=o.rec?o.r.ing.map(([n,gg])=>[n,Math.round(gg*g/o.port[0][0])]):[[o.n,g,{k:o.per.kcal,p:o.per.p,c:o.per.c,f:o.per.f,u:o.u}]];
      add.forEach(a=>{const ex=m.ing.find(x=>x[0]===a[0]);if(ex)ex[1]+=a[1];else m.ing.push(a);});edSave();ui.dx=null;ui.dv='edit';render();const el=document.getElementById('ed-m-'+mi);if(el)el.scrollIntoView({block:'center'});toast(L('Adicionado a ','Added to ','Añadido a ')+m.name);return;}
    const e=dlog(ui.ddate,true);const it={n:o.n,g,u:o.u,kcal:o.per.kcal*g/100,p:o.per.p*g/100,c:o.per.c*g/100,f:o.per.f*g/100,mt:ui.dx.meal||''};if(o.per.fb!=null)it.fb=Math.round(o.per.fb*g)/100;if(o.per.na!=null)it.na=Math.round(o.per.na*g/100);e.x.push(it);ui.dv=ui.dback&&!DSUB[ui.dback]?ui.dback:'hoje';ui.dx=null;dSave(e);window.scrollTo(0,0);toast(L('Adicionado','Added','Añadido'));},
  dxcustom:()=>{dietAddFood();const f=$('#dx-f');if(f){f.value='c';f.dispatchEvent(new Event('change'));}},
@@ -6947,7 +6948,8 @@ function edMac(it){const k=(it.g||0)/100,p=it.per||{};return{kcal:(p.k||0)*k,p:(
 function edMealTot(m){const t={kcal:0,p:0,c:0,f:0};const ing=m.ing||[];
   if(!ing.length&&(m.items||[]).length)return{kcal:m.kcal||0,p:m.p||0,c:m.c||0,f:m.f||0,txt:true};
   ing.forEach(x=>{const a=edMac(edItem(x));t.kcal+=a.kcal;t.p+=a.p;t.c+=a.c;t.f+=a.f;});return t;}
-function edDayTot(P){return(P.meals||[]).reduce((a,m)=>{const t=edMealTot(m);return{kcal:a.kcal+t.kcal,p:a.p+t.p,c:a.c+t.c,f:a.f+t.f};},{kcal:0,p:0,c:0,f:0});}
+function edT(mi){const m=ui.ed.plan.meals[mi],s=((ui.ed.sel||{})[mi]);return m&&s!=null&&s>=0&&(m.alts||[])[s]?m.alts[s]:m;}
+function edDayTot(P){return(P.meals||[]).reduce((a,m,mi)=>{const t=edMealTot(ui.ed&&P===ui.ed.plan?edT(mi):m);return{kcal:a.kcal+t.kcal,p:a.p+t.p,c:a.c+t.c,f:a.f+t.f};},{kcal:0,p:0,c:0,f:0});}
 function edSave(){try{localStorage.setItem(ED_KEY,JSON.stringify(ui.ed));}catch(e){}}
 function edDrop(){ui.ed=null;try{localStorage.removeItem(ED_KEY);}catch(e){}}
 function edLoad(){if(ui.ed)return ui.ed;try{const j=JSON.parse(localStorage.getItem(ED_KEY)||'null');if(j&&j.plan)ui.ed=j;}catch(e){}return ui.ed;}
@@ -6972,30 +6974,44 @@ function dietEdit(){const E=edLoad();if(!E){ui.dv=S.diet?'plano':'hoje';return r
   if(need&&!FDB)foodDb().then(()=>{if(ui.dv==='edit')render();}).catch(()=>{});
   let h=`<div class="card ed-sum" id="ed-sum">${edSumHtml()}</div>
     <div class="sub ed-tip">${L('Ajuste as gramas com − e + ou digite o valor. O total lá em cima muda na hora.','Adjust grams with − and + or type the amount. The total above updates instantly.','Ajusta los gramos con − y + o escribe el valor. El total de arriba cambia al instante.')}</div>`;
-  ms.forEach((m,mi)=>{const t=edMealTot(m);
+  ms.forEach((m,mi)=>{const v=edT(mi),t=edMealTot(v),sel=(E.sel||{})[mi]??-1,alts=m.alts||[];
     h+=`<div class="card ed-meal" id="ed-m-${mi}"><div class="row"><div class="grow"><div class="dt-mt">${m.time?`<span class="dt-time">${esc(m.time)}</span>`:''}${esc(m.name||L('Refeição','Meal','Comida'))}</div><div class="sub" id="ed-ms-${mi}">${edMs(t)}</div></div>
       <button class="iconbtn" data-act="edmeal" data-m="${mi}" aria-label="${L('Opções da refeição','Meal options','Opciones de la comida')}">⋯</button></div>
-      ${t.txt?`<div class="ed-txt">${(m.items||[]).map(esc).join(' · ')}${t.kcal?'':`<small>${L('Itens do plano sem calorias contadas. Adicione alimentos para somar.','Plan items without counted calories. Add foods to count them.','Ítems sin calorías contadas.')}</small>`}</div>`:''}
-      <div class="ed-its">${(m.ing||[]).map((x,ii)=>edRow(m,mi,x,ii)).join('')}</div>
+      <div class="chips ed-alts">${[[-1,m.short||L('Padrão','Default','Estándar')]].concat(alts.map((a,i)=>[i,a.short||a.name])).map(([i,n])=>`<button class="chip ${sel===i?'solid':''}" data-act="edalt" data-m="${mi}" data-v="${i}">${esc(n)}</button>`).join('')}<button class="chip" data-act="edaltnew" data-m="${mi}">+ ${L('Opção','Option','Opción')}</button></div>
+      ${sel>=0?`<div class="ed-altbar"><span>${L('Opção de ','Option for ','Opción de ')}${esc(m.name)}: ${edMs(t)}</span><button class="linkbtn" data-act="edaltren" data-m="${mi}">${L('Renomear','Rename','Renombrar')}</button><button class="linkbtn" data-act="edaltdel" data-m="${mi}">${L('Apagar','Delete','Borrar')}</button></div>`:''}
+      ${t.txt?`<div class="ed-txt">${(v.items||[]).map(esc).join(' · ')}${t.kcal?'':`<small>${L('Itens do plano sem calorias contadas. Adicione alimentos para somar.','Plan items without counted calories. Add foods to count them.','Ítems sin calorías contadas.')}</small>`}</div>`:''}
+      <div class="ed-its">${(v.ing||[]).map((x,ii)=>edRow(v,mi,x,ii)).join('')}</div>
       <button class="btn sm outline block" data-act="edadd" data-m="${mi}">+ ${L('Adicionar alimento','Add food','Añadir alimento')}</button></div>`;});
   h+=`<button class="btn block outline" data-act="edmadd">+ ${L('Nova refeição','New meal','Nueva comida')}</button>
     <div class="ed-foot"><button class="btn" data-act="edcancel">${L('Descartar','Discard','Descartar')}</button><button class="btn primary grow" data-act="edsave">${E.isNew?L('Salvar e seguir esta dieta','Save and follow this diet','Guardar y seguir esta dieta'):L('Salvar dieta','Save diet','Guardar dieta')}</button></div>`;
   return h;}
 /* atualiza totais sem redesenhar a tela (enquanto digita) */
-function edLive(mi){const P=ui.ed.plan,s=$('#ed-sum');if(s)s.innerHTML=edSumHtml();const m=P.meals[mi];const el=$('#ed-ms-'+mi);if(m&&el)el.textContent=edMs(edMealTot(m));
+function edLive(mi){const P=ui.ed.plan,s=$('#ed-sum');if(s)s.innerHTML=edSumHtml();const m=edT(mi);const el=$('#ed-ms-'+mi);if(m&&el)el.textContent=edMs(edMealTot(m));
   (m&&m.ing||[]).forEach((x,ii)=>{const sp=$('#ed-im-'+mi+'-'+ii),it=edItem(x),a=edMac(it);if(sp&&it.per)sp.textContent=`${dR(a.kcal)} kcal · P ${fmtN(a.p)} · C ${fmtN(a.c)} · G ${fmtN(a.f)}`;});}
-document.addEventListener('input',ev=>{const t=ev.target;if(!t||!t.classList||!t.classList.contains('ed-g')||!ui.ed)return;const m=ui.ed.plan.meals[+t.dataset.m],x=m&&m.ing[+t.dataset.i];if(!x)return;const v=num(t.value);if(v>=0&&v!==null){x[1]=Math.min(5000,v);edSave();edLive(+t.dataset.m);}});
+document.addEventListener('input',ev=>{const t=ev.target;if(!t||!t.classList||!t.classList.contains('ed-g')||!ui.ed)return;const m=edT(+t.dataset.m),x=m&&m.ing[+t.dataset.i];if(!x)return;const v=num(t.value);if(v>=0&&v!==null){x[1]=Math.min(5000,v);edSave();edLive(+t.dataset.m);}});
 /* plano final: itens em texto e macros da refeição recalculados */
-function edFinal(P){P=clone(P);P.meals=(P.meals||[]).map(m=>{if(!(m.ing||[]).length)return m;const t=edMealTot(m);
+function edFinV(m){if(!(m.ing||[]).length)return m;const t=edMealTot(m);
   const items=m.ing.map(x=>{const it=edItem(x);return it.n+' — '+fmtN(it.g,0)+' '+((it.per&&it.per.u)||'g');});
-  return Object.assign({},m,{ing:m.ing.filter(x=>x[1]>0).map(x=>{const it=edItem(x);return it.per?[x[0],x[1],{k:it.per.k,p:it.per.p,c:it.per.c,f:it.per.f,u:it.per.u}]:[x[0],x[1]];}),items,kcal:dR(t.kcal),p:dR(t.p),c:dR(t.c),f:dR(t.f)});});
+  return Object.assign({},m,{ing:m.ing.filter(x=>x[1]>0).map(x=>{const it=edItem(x);return it.per?[x[0],x[1],{k:it.per.k,p:it.per.p,c:it.per.c,f:it.per.f,u:it.per.u}]:[x[0],x[1]];}),items,kcal:dR(t.kcal),p:dR(t.p),c:dR(t.c),f:dR(t.f)});}
+function edFinal(P){P=clone(P);P.meals=(P.meals||[]).map(m=>{const r=edFinV(m);if((r.alts||[]).length)r.alts=r.alts.map(a=>edFinV(Object.assign({},a,{ing:a.ing||[]})));return r;});
   delete P.gen;P.own=true;P.version=(P.version||1)+1;return P;}
-const edM=b=>ui.ed.plan.meals[+b.dataset.m];
+const edM=b=>edT(+b.dataset.m);
 function edMealModal(mi,isNew){const m=ui.ed.plan.meals[mi];
   modal(isNew?L('Nova refeição','New meal','Nueva comida'):L('Refeição','Meal','Comida'),`<div class="g2"><div class="field"><label>${L('Nome','Name','Nombre')}</label><input id="em-n" maxlength="40" value="${esc(m.name||'')}"></div><div class="field"><label>${L('Horário','Time','Hora')}</label><input id="em-t" type="time" value="${esc(m.time||'')}"></div></div>
     ${isNew?'':`<div class="chips" style="margin-top:10px"><button class="chip" data-act="edmv" data-m="${mi}" data-v="-1">↑ ${L('Subir','Move up','Subir')}</button><button class="chip" data-act="edmv" data-m="${mi}" data-v="1">↓ ${L('Descer','Move down','Bajar')}</button><button class="chip" data-act="eddup" data-m="${mi}">${L('Duplicar','Duplicate','Duplicar')}</button><button class="chip" data-act="edmdel" data-m="${mi}">${L('Apagar refeição','Delete meal','Borrar comida')}</button></div>`}`,
    [{l:L('Cancelar','Cancel','Cancelar'),fn:()=>{if(isNew){ui.ed.plan.meals.splice(mi,1);edSave();}closeModal();render();}},{l:L('Salvar','Save','Guardar'),c:'primary',fn:()=>{const n=($('#em-n').value||'').trim();if(!n){toast(L('Dê um nome à refeição','Name the meal','Ponle un nombre'));return;}m.name=n;m.time=$('#em-t').value||'';edSave();closeModal();render();}}]);}
+function edAltModal(mi,ai){const m=ui.ed.plan.meals[mi],a=ai!=null?m.alts[ai]:null;
+  modal(a?L('Renomear opção','Rename option','Renombrar opción'):L('Nova opção de ','New option for ','Nueva opción de ')+m.name,`<div class="field"><label>${L('Nome curto','Short name','Nombre corto')}</label><input id="ea-n" maxlength="24" placeholder="${L('Ex.: Marmita de frango, Sanduíche, Tapioca','E.g.: Chicken lunchbox, Sandwich','Ej.: Táper de pollo')}" value="${esc(a?(a.short||a.name):'')}"></div>
+    ${a?'':`<div class="pillset" style="margin-top:6px"><button class="pill on" data-act="eacp" data-v="0">${L('Começar vazia','Start empty','Empezar vacía')}</button><button class="pill" data-act="eacp" data-v="1">${L('Copiar a padrão','Copy the default','Copiar la estándar')}</button></div>`}`,
+   [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Salvar','Save','Guardar'),c:'primary',fn:()=>{const n=($('#ea-n').value||'').trim();if(!n){toast(L('Dê um nome à opção','Name the option','Ponle nombre'));return;}
+     if(a){a.name=n;a.short=n;}else{m.alts=m.alts||[];const cp=ui.eacp?clone(m.ing||[]):[];m.alts.push({id:'a'+Date.now().toString(36),name:n,short:n,items:[],ing:cp,kcal:0,p:0,c:0,f:0});ui.ed.sel=ui.ed.sel||{};ui.ed.sel[mi]=m.alts.length-1;}
+     ui.eacp=0;edSave();closeModal();render();}}]);ui.eacp=0;}
 Object.assign(A,{
+ edalt:b=>{ui.ed.sel=ui.ed.sel||{};ui.ed.sel[+b.dataset.m]=+b.dataset.v;edSave();render();},
+ edaltnew:b=>edAltModal(+b.dataset.m,null),
+ eacp:b=>{ui.eacp=+b.dataset.v;document.querySelectorAll('[data-act=eacp]').forEach(x=>x.classList.toggle('on',x===b));},
+ edaltren:b=>{const mi=+b.dataset.m;edAltModal(mi,ui.ed.sel[mi]);},
+ edaltdel:b=>{const mi=+b.dataset.m,ai=ui.ed.sel[mi];modal(L('Apagar esta opção?','Delete this option?','¿Borrar esta opción?'),'',[{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Apagar','Delete','Borrar'),c:'primary',fn:()=>{ui.ed.plan.meals[mi].alts.splice(ai,1);ui.ed.sel[mi]=-1;edSave();closeModal();render();}}]);},
  edopen:()=>{if(!S.diet)return;const d=edLoad();if(d&&!d.isNew&&d.base===S.diet.id){if(!DSUB[ui.dv])ui.dback=ui.dv;ui.dv='edit';render();window.scrollTo(0,0);toast(L('Voltando à edição que você deixou','Resuming your unsaved edit','Retomando tu edición'));return;}edOpen(S.diet,false);},
  edg:b=>{const x=edM(b).ing[+b.dataset.i];const st=x[1]<30?5:10;x[1]=Math.max(0,Math.round((x[1]+st*(+b.dataset.v))/st)*st);edSave();render();},
  edrm:b=>{edM(b).ing.splice(+b.dataset.i,1);edSave();render();},
@@ -7023,7 +7039,7 @@ const FORJA_HEX='M50.00 4.00L89.84 27.00L89.84 73.00L50.00 96.00L10.16 73.00L10.
 const forjaMark=(cls)=>`<svg class="${cls||''}" viewBox="0 0 100 100" aria-hidden="true"><path class="fx-hex" d="${FORJA_HEX}" fill="#E10600"/>${FORJA_CH.map((d,i)=>`<path class="fx-ch fx-ch${i+1}" d="${d}" fill="#F4F4EF"/>`).join('')}</svg>`;
 const forjaWord=(cls)=>`<svg class="${cls||''}" viewBox="0 -81 249 82" aria-hidden="true"><path d="${FORJA_WORD}" fill="currentColor"/></svg>`;
 const KITS0=[{id:'growup',name:'Grow Up',acc:'#C2EA4F',accL:'#8DBA4E',app:true},
-  {id:'forja',name:'Forja',acc:'#FF1E1E',accL:'#C40500',app:true,grant:()=>(typeof isOfficial==='function'&&isOfficial())||(typeof isAdmin==='function'&&isAdmin())}];
+  {id:'forja',name:'Forja',acc:'#FF1E1E',accL:'#C40500',app:true,grant:()=>{const e=String((typeof CL!=='undefined'&&CL.user&&CL.user.email)||'').toLowerCase();return e===ADMIN_EMAIL||e===OFFICIAL_EMAIL||(typeof isAdmin==='function'&&isAdmin());}}];
 function kitsAll(){const own=(S.prefs.kits||[]).filter(k=>k&&k.id&&k.acc);return KITS0.filter(k=>!k.grant||k.grant()).concat(own);}
 function kitCur(){const id=S.prefs.kit||'growup';return kitsAll().find(k=>k.id===id)||KITS0[0];}
 /* cores */
