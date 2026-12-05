@@ -441,7 +441,7 @@ body.noscroll{overflow:hidden}
 .exthumb.mm{display:flex;align-items:center;justify-content:center;background:var(--s2);overflow:hidden;color:var(--redTx)}.exthumb.mm .avsvg{height:100%;width:auto}
 .ib.th{width:46px;height:46px;padding:2px;border-radius:16px;border:2px solid var(--red);background:var(--s2);animation:thpulse 2.4s ease-in-out infinite}
 .ib.th.on{animation:none;border-color:var(--red2);box-shadow:0 0 0 3px var(--redSoft)}
-@keyframes thpulse{0%,100%{box-shadow:0 0 0 0 rgba(194,234,79,.0)}50%{box-shadow:0 0 0 4px rgba(194,234,79,.28)}}
+@keyframes thpulse{0%,100%{box-shadow:0 0 0 0 rgba(var(--accRgb),.0)}50%{box-shadow:0 0 0 4px rgba(var(--accRgb),.28)}}
 .swl{display:flex;flex-direction:column;gap:6px}.swr{display:flex;align-items:center;gap:10px;padding:8px;border-radius:16px;background:var(--s2);border:2px solid transparent;color:var(--tx);text-align:left}
 .swr.on{border-color:var(--red)}.swr b{display:block;font-size:14px}.swr small{display:block;color:var(--mut);font-size:11.5px;margin-top:2px}.swr svg{color:var(--redTx)}
 /* transições e microinterações */
@@ -455,7 +455,7 @@ body.noscroll{overflow:hidden}
 /* abertura */
 #splash{position:fixed;inset:0;z-index:500;background:#0A0A0A;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;transition:opacity .35s}
 #splash.out{opacity:0;pointer-events:none}
-#splash .sp-brand{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:39px;letter-spacing:-.01em;color:#fff;opacity:0;animation:spBrand .5s .55s forwards}#splash .sp-brand b{color:#C2EA4F}
+#splash .sp-brand{font-family:Archivo,Inter,sans-serif;font-weight:700;font-size:39px;letter-spacing:-.01em;color:#fff;opacity:0;animation:spBrand .5s .55s forwards}#splash .sp-brand b{color:var(--lime)}
 #splash svg{width:220px;height:80px}
 #splash .bar{transform-origin:center;animation:spBar .5s ease-out forwards}
 #splash .pl{animation:spPlate .45s cubic-bezier(.2,1.4,.4,1) both}#splash .pl.l1{animation-delay:.15s;--fx:-60px}#splash .pl.r1{animation-delay:.15s;--fx:60px}#splash .pl.l2{animation-delay:.3s;--fx:-60px}#splash .pl.r2{animation-delay:.3s;--fx:60px}
@@ -478,7 +478,7 @@ body.noscroll{overflow:hidden}
 .gymgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:12px}
 .gymc{background:var(--s1);border:1.5px solid var(--s3);border-radius:18px;padding:16px 8px;color:var(--tx);display:flex;flex-direction:column;align-items:center;gap:8px;font:inherit;cursor:pointer;transition:transform .15s,border-color .15s}
 .gymc b{font-family:var(--hdf,inherit);font-size:14px;text-transform:uppercase;letter-spacing:.02em;text-align:center}
-.gymc svg{color:var(--mut)}.gymc.on{border-color:var(--red);background:linear-gradient(160deg,rgba(194,234,79,.18),var(--s1))}.gymc.on svg{color:var(--redTx)}.gymc:active{transform:scale(.96)}
+.gymc svg{color:var(--mut)}.gymc.on{border-color:var(--red);background:linear-gradient(160deg,rgba(var(--accRgb),.18),var(--s1))}.gymc.on svg{color:var(--redTx)}.gymc:active{transform:scale(.96)}
 .weekpick{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
 .weekpick button{background:var(--s2);border:1px solid var(--s3);color:var(--tx);border-radius:14px;padding:10px 0;font:700 16px var(--hdf,inherit);cursor:pointer}
 .weekpick button.on{background:var(--red);border-color:var(--red);color:var(--onAcc)}
@@ -486,8 +486,8 @@ body.noscroll{overflow:hidden}
 .gbtn{background:#fff;color:#0A0A0A;border-color:#fff;font-weight:700}.gbtn svg path{fill:#0A0A0A}
 .cl-list{margin:8px 0 8px 18px;padding:0;display:grid;gap:6px;font-size:14px;color:var(--tx)}.cl-list li::marker{color:var(--redTx)}
 .sav{border-radius:50%;object-fit:cover;flex:none;background:var(--s3)}.sav.ini{display:inline-flex;align-items:center;justify-content:center;background:linear-gradient(140deg,var(--red),#6E8F00);color:var(--onAcc);font-family:Archivo,Inter,sans-serif;font-weight:700}
-.sochero{text-align:center;background:radial-gradient(120% 90% at 50% 0,rgba(194,234,79,.22),var(--s1) 70%)}.sochero .cl-list{text-align:left}
-.socic{width:64px;height:64px;border-radius:22px;margin:0 auto;background:var(--red);color:var(--onAcc);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(194,234,79,.35)}
+.sochero{text-align:center;background:radial-gradient(120% 90% at 50% 0,rgba(var(--accRgb),.22),var(--s1) 70%)}.sochero .cl-list{text-align:left}
+.socic{width:64px;height:64px;border-radius:22px;margin:0 auto;background:var(--red);color:var(--onAcc);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 28px rgba(var(--accRgb),.35)}
 .mycode{display:flex;align-items:center;gap:8px}.mycode .code{font:700 34px Archivo,Inter,sans-serif;letter-spacing:-.01em;color:var(--redTx)}
 .frow{display:flex;align-items:center;gap:10px}.frow+.frow{margin-top:10px}
 .seg3{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--s1);border:1px solid var(--s3);border-radius:18px;padding:4px;margin-bottom:12px}
@@ -499,10 +499,10 @@ body.noscroll{overflow:hidden}
 .pline{font-size:14px;color:var(--tx);padding:3px 0}
 .rxrow{display:flex;gap:6px;margin-top:10px;border-top:1px solid var(--s3);padding-top:10px;align-items:center}
 .rx{background:var(--s2);border:1px solid var(--s3);color:var(--tx);border-radius:20px;padding:6px 10px;font:inherit;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;gap:4px;transition:transform .12s}
-.rx.on{border-color:var(--red);background:rgba(194,234,79,.16)}.rx:active{transform:scale(.9)}.rx b{font-size:12px}
+.rx.on{border-color:var(--red);background:rgba(var(--accRgb),.16)}.rx:active{transform:scale(.9)}.rx b{font-size:12px}
 .d7{display:inline-flex;gap:4px}.d7 i{width:14px;height:14px;border-radius:4px;background:var(--s3)}.d7 i.on{background:var(--red)}
 .fcard{cursor:pointer}.msg.unread{border-color:var(--red)}.mtxt{margin-top:4px;white-space:pre-wrap;word-break:break-word}
-.chkl{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14px}.chkl input{-webkit-appearance:checkbox;appearance:auto;width:20px;height:20px;padding:0;margin:0;flex:none;accent-color:#C2EA4F}
+.chkl{display:flex;gap:10px;align-items:center;padding:8px 0;font-size:14px}.chkl input{-webkit-appearance:checkbox;appearance:auto;width:20px;height:20px;padding:0;margin:0;flex:none;accent-color:var(--lime)}
 .cm+.cm{margin-top:10px}#cm-list{max-height:50vh;overflow:auto}
 #soc-code::placeholder{letter-spacing:.02em;text-transform:none;font-weight:500}
 .gstrip{display:flex;align-items:center;gap:12px;width:100%;background:var(--s1);border:1px solid var(--s3);border-radius:22px;padding:10px 12px;margin-bottom:12px;color:var(--tx);font:inherit;text-align:left;cursor:pointer}
@@ -523,7 +523,7 @@ body.noscroll{overflow:hidden}
 .bnav{align-items:flex-end;border-top:1px solid var(--s2);border-radius:26px 26px 0 0}
 .bnav button.on{color:var(--redTx)}
 .bnav .nvc{position:relative;color:var(--tx)}
-.nvb{width:58px;height:58px;margin-top:-30px;border-radius:20px;background:var(--red);color:var(--onAcc);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(194,234,79,.28),0 0 0 5px var(--bg);transition:transform .15s}
+.nvb{width:58px;height:58px;margin-top:-30px;border-radius:20px;background:var(--red);color:var(--onAcc);display:flex;align-items:center;justify-content:center;box-shadow:0 8px 24px rgba(var(--accRgb),.28),0 0 0 5px var(--bg);transition:transform .15s}
 .nvb svg{width:28px!important;height:28px!important}
 .bnav .nvc.on{color:var(--redTx)}.bnav .nvc:active .nvb{transform:scale(.92)}
 .bnav button.on svg{animation:none}.bnav .nvc.on .nvb svg{animation:navpop .35s cubic-bezier(.2,1.6,.4,1)}
@@ -542,15 +542,15 @@ html[data-theme=light] .nvb{box-shadow:0 8px 20px rgba(120,160,0,.25),0 0 0 5px 
 .artfx{position:fixed;inset:0;z-index:300;background:radial-gradient(120% 80% at 50% 35%,#1b2310 0,#0A0A0A 62%);display:flex;align-items:center;justify-content:center;overflow:hidden;animation:afIn .3s ease both;color:#fff}
 .artfx.out{animation:afOut .3s ease both}
 @keyframes afIn{from{opacity:0}to{opacity:1}}@keyframes afOut{to{opacity:0;transform:scale(1.04)}}
-.art-rays{position:absolute;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(194,234,79,.10) 0 9deg,transparent 9deg 20deg);animation:spin 18s linear infinite;mask:radial-gradient(circle,#000 0,transparent 62%);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%)}
+.art-rays{position:absolute;left:50%;top:38%;width:900px;height:900px;margin:-450px 0 0 -450px;background:repeating-conic-gradient(from 0deg,rgba(var(--accRgb),.10) 0 9deg,transparent 9deg 20deg);animation:spin 18s linear infinite;mask:radial-gradient(circle,#000 0,transparent 62%);-webkit-mask:radial-gradient(circle,#000 0,transparent 62%)}
 @keyframes spin{to{transform:rotate(360deg)}}
 .art-in{position:relative;text-align:center;padding:24px;display:flex;flex-direction:column;align-items:center}
 .art-ring{width:190px;height:190px;transform:rotate(-90deg)}
-.art-ring circle{fill:none;stroke-width:9}.art-ring .bg{stroke:#262626}.art-ring .fg{stroke:#C2EA4F;stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;animation:ring 1.1s .25s cubic-bezier(.3,1,.4,1) forwards}
+.art-ring circle{fill:none;stroke-width:9}.art-ring .bg{stroke:#262626}.art-ring .fg{stroke:var(--lime);stroke-linecap:round;stroke-dasharray:327;stroke-dashoffset:327;animation:ring 1.1s .25s cubic-bezier(.3,1,.4,1) forwards}
 @keyframes ring{to{stroke-dashoffset:calc(327 - 327 * var(--p) / 100)}}
-.wo .art-ic{position:absolute;top:24px;width:190px;height:190px;display:flex;align-items:center;justify-content:center;color:#C2EA4F;animation:pop .6s .5s cubic-bezier(.2,1.6,.4,1) both}
+.wo .art-ic{position:absolute;top:24px;width:190px;height:190px;display:flex;align-items:center;justify-content:center;color:var(--lime);animation:pop .6s .5s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes pop{from{transform:scale(0) rotate(-30deg)}to{transform:none}}
-.art-k{margin-top:18px;font:700 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#C2EA4F;animation:up .5s .7s both}
+.art-k{margin-top:18px;font:700 13px Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);animation:up .5s .7s both}
 .art-t{font:800 30px Archivo,Inter,sans-serif;letter-spacing:-.03em;line-height:1.1;margin-top:6px;max-width:320px;animation:up .5s .8s both}
 .art-sub{margin-top:8px;color:#A3A3A3;font-size:14px;animation:up .5s .9s both}
 .art-st{display:flex;gap:10px;margin-top:22px;animation:up .5s 1s both}
@@ -560,7 +560,7 @@ html[data-theme=light] .nvb{box-shadow:0 8px 20px rgba(120,160,0,.25),0 0 0 5px 
 @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 .art-medal{position:relative;margin-top:22px;width:170px;height:200px;animation:drop .8s .15s cubic-bezier(.2,1.5,.4,1) both}
 @keyframes drop{from{transform:translateY(-120px) scale(.6);opacity:0}to{transform:none;opacity:1}}
-.am-rib{position:absolute;left:50%;top:0;width:80px;height:70px;margin-left:-40px;background:linear-gradient(90deg,#36451A 0 33%,#C2EA4F 33% 66%,#36451A 66%);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
+.am-rib{position:absolute;left:50%;top:0;width:80px;height:70px;margin-left:-40px;background:linear-gradient(90deg,var(--wine) 0 33%,var(--lime) 33% 66%,var(--wine) 66%);clip-path:polygon(0 0,100% 0,72% 100%,28% 100%)}
 .am-coin{position:absolute;left:0;bottom:0;width:170px;height:170px;border-radius:50%;padding:10px;background:conic-gradient(from 210deg,var(--m1),var(--m2),var(--m1),var(--m2),var(--m1));box-shadow:0 18px 50px rgba(0,0,0,.6),0 0 60px var(--mg)}
 .am-ic{width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#2a2a2a,#0e0e0e);display:flex;align-items:center;justify-content:center;color:var(--m2);border:2px solid rgba(255,255,255,.08);position:relative;overflow:hidden}
 .am-ic::after{content:'';position:absolute;top:-60%;left:-60%;width:60%;height:220%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.22),transparent);transform:rotate(25deg);animation:shine 1.6s .9s ease-in-out}
@@ -774,7 +774,7 @@ body.simmode #app{padding-top:34px}
 .mhow summary{list-style:none;cursor:pointer;padding:11px 14px;font-weight:700;display:flex;align-items:center;gap:8px;color:var(--red)}
 .mhow summary::-webkit-details-marker{display:none}
 .mhowb{padding:0 14px 10px}.mhowb p{margin:8px 0;font-size:13.5px;line-height:1.45;color:var(--mut,#bbb)}.mhowb p b{display:block;color:var(--tx);margin-bottom:2px}
-.conf{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(194,234,79,.08);border:1px solid rgba(194,234,79,.35);margin-bottom:12px}
+.conf{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border-radius:16px;background:rgba(var(--accRgb),.08);border:1px solid rgba(var(--accRgb),.35);margin-bottom:12px}
 .conf svg{flex:none;color:var(--red);margin-top:2px}.conf b{display:block;font-size:15px}.conf span{display:block;font-size:13px;line-height:1.4;opacity:.85;margin-top:2px}
 .tscroll{max-height:46vh;overflow:auto;border:1px solid var(--s2);border-radius:14px;padding:4px 14px;background:rgba(0,0,0,.25)}
 .terms h4{margin:14px 0 4px;font-size:14.5px}.terms p{margin:0 0 6px;font-size:13.5px;line-height:1.5;opacity:.88}
@@ -844,7 +844,7 @@ body.stv-on{overflow:hidden}body:has(#stv) .modal-bg{z-index:300}
 .stepmini.off{padding:0 4px 0 0}.stepmini .smain{display:flex;align-items:center;gap:7px;background:none;border:0;color:var(--mut);font:inherit;font-size:13px;padding:8px 14px;cursor:pointer;text-align:left}
 .stepmini .sx{background:none;border:0;color:var(--mut);font-size:18px;padding:4px 10px;cursor:pointer}
 /* chama animada */
-.flm{display:inline-flex;width:24px;height:30px;margin-top:-6px;filter:drop-shadow(0 0 7px rgba(194,234,79,.6))}
+.flm{display:inline-flex;width:24px;height:30px;margin-top:-6px;filter:drop-shadow(0 0 7px rgba(var(--accRgb),.6))}
 .flm svg{overflow:visible}.flm .f1,.flm .f2{transform-origin:16px 38px;transform-box:view-box}
 .flm .f1{animation:flk1 1.6s ease-in-out infinite}.flm .f2{animation:flk2 1.1s ease-in-out infinite}
 .flm.ign svg{animation:ign 1.2s cubic-bezier(.2,.9,.3,1.2) both}
@@ -945,14 +945,14 @@ html[data-theme=light] .wkstrip .wd.today.done i,.wkstrip .wd.today.done i{box-s
 .dhero.noimg .dh-tx{padding:0}
 .dhero:not(.noimg) .dh-tx{color:#fff}
 .dhero .dh-ey{font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--redTx)}
-.dhero:not(.noimg) .dh-ey{color:#C2EA4F}
+.dhero:not(.noimg) .dh-ey{color:var(--lime)}
 .dhero .wk{font-size:34px}
-.dhero:not(.noimg) .wk span{color:#C2EA4F}
+.dhero:not(.noimg) .wk span{color:var(--lime)}
 .dhero .dh-sub{font-size:13px;color:var(--mut)}
 .dhero:not(.noimg) .dh-sub{color:#D6D6D2}
 .dhero .chips{margin-top:2px}
 .dhero:not(.noimg) .chip{background:rgba(10,10,10,.6);border-color:transparent;color:#F4F4F2}
-.dhero:not(.noimg) .chip.red{background:#C2EA4F;color:#0A0A0A}
+.dhero:not(.noimg) .chip.red{background:var(--lime);color:var(--onLime)}
 .dhero .dh-done{position:absolute;top:12px;right:12px}
 .dhero.noimg .dh-done{top:0;right:0}
 
@@ -975,7 +975,7 @@ html[data-theme=light] .thopt.on{border-color:#141414;background:#FFFFFF;color:#
 .thsw{display:flex;width:100%;max-width:84px;height:44px;border-radius:10px;overflow:hidden;border:1px solid var(--s3)}
 .thsw i{flex:1;display:block}
 .th-auto .thsw i:first-child,.th-light .thsw i{background:linear-gradient(180deg,#ECEBE7 0 34%,#FFFFFF 34% 70%,#141414 70% 82%,#ECEBE7 82%)}
-.th-auto .thsw i:last-child,.th-dark .thsw i{background:linear-gradient(180deg,#0A0A0A 0 34%,#1F1F1F 34% 70%,#C2EA4F 70% 82%,#0A0A0A 82%)}
+.th-auto .thsw i:last-child,.th-dark .thsw i{background:linear-gradient(180deg,#0A0A0A 0 34%,#1F1F1F 34% 70%,var(--lime) 70% 82%,#0A0A0A 82%)}
 .th-light .thsw i+i,.th-dark .thsw i+i{display:none}
 /* avisos de atraso (medidas/fotos): tom brasa, legível nos dois temas */
 .banner[style*="--wine"]{background:var(--embBg)!important;color:var(--embTx)!important;border:1px solid transparent}
@@ -1263,6 +1263,33 @@ html[data-theme=light] input::placeholder,html[data-theme=light] textarea::place
 .ed-txt{margin-top:8px;font-size:14px}.ed-txt small{display:block;font-size:12px;color:var(--mut);margin-top:2px}
 .ed-b .dt-bar{display:block}
 .ed-step input.ed-g{background:transparent!important;box-shadow:none!important;border:0!important;height:auto!important;min-height:0!important;padding:0!important;width:46px!important}
+
+/* kits visuais */
+:root{--lime:#C2EA4F;--onLime:#0A0A0A;--accRgb:194,234,79}
+.kbrand{display:inline-flex;align-items:center;gap:8px;line-height:1}.kbrand .kb-mark{width:28px;height:28px}.kbrand .kb-word{height:19px;width:auto;color:var(--tx)}
+.kbrand .kb-img{width:30px;height:30px;object-fit:contain;border-radius:8px}.kbrand .kb-name{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:21px;letter-spacing:-.02em;color:var(--tx)}
+.kts{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:10px}
+.kt{display:flex;flex-direction:column;align-items:flex-start;gap:3px;padding:8px;border-radius:16px;border:2px solid var(--s2);background:var(--s1);color:var(--tx);text-align:left;font:inherit;cursor:pointer}
+.kt.on{border-color:var(--red)}.kt b{font-size:13px;margin-top:4px}.kt small{font-size:11px;color:var(--mut)}
+.kt-pv{position:relative;display:flex;align-items:center;justify-content:center;width:100%;aspect-ratio:1.25;border-radius:12px;background:#0A0A0A;overflow:hidden}
+.kt-pv i{position:absolute;left:10px;right:10px;bottom:8px;height:6px;border-radius:3px;background:var(--ka)}
+.kt-pv.sm{width:54px;flex:none;aspect-ratio:1}.kt-pv .kt-logo{display:flex;align-items:center;justify-content:center;height:58%;margin-bottom:8px}
+.kt-pv img,.kt-pv .kt-svg{height:100%;width:auto;max-width:80%;object-fit:contain}.kt-gu{font-family:Archivo,Inter,sans-serif;font-weight:800;font-size:15px;color:#F4F4F2}.kt-gu b{color:#C2EA4F}
+.kt-ini{display:flex;align-items:center;justify-content:center;width:36px;height:36px;border-radius:10px;font-size:18px}
+.kinv{display:flex;align-items:center;gap:10px;margin-top:10px;padding:10px;border-radius:16px;background:var(--redSoft)}.kinv .grow{min-width:0}.kinv b{display:block;font-size:14px}.kinv span{font-size:12px;color:var(--mut)}
+#splash.ksp{gap:18px}#splash.ksp .ksp-mark{width:120px;height:120px;display:flex;align-items:center;justify-content:center}
+#splash.ksp .ksp-mark svg{width:120px;height:120px}#splash.ksp .ksp-word{opacity:0;animation:spBrand .5s 1s forwards}#splash.ksp .ksp-word svg{height:38px;width:auto}
+#splash .fx .fx-hex{transform-origin:50% 50%;animation:kHex .55s cubic-bezier(.2,1.3,.4,1) both}
+#splash .fx .fx-ch{opacity:0;animation:kCh .35s ease-out forwards}#splash .fx .fx-ch3{animation-delay:.45s}#splash .fx .fx-ch2{animation-delay:.62s}#splash .fx .fx-ch1{animation-delay:.79s}
+@keyframes kHex{0%{transform:scale(.3) rotate(-30deg);opacity:0}100%{transform:none;opacity:1}}
+@keyframes kCh{0%{opacity:0;transform:translateY(14px)}100%{opacity:1;transform:none}}
+#splash .ksp-pop{animation:kPop .6s cubic-bezier(.2,1.4,.4,1) both}#splash .ksp-pop img{max-width:120px;max-height:120px;object-fit:contain}#splash .ksp-pop b{display:flex;align-items:center;justify-content:center;width:110px;height:110px;border-radius:30px;font:800 54px Archivo,Inter,sans-serif}
+#splash .ksp-ring{position:absolute;width:150px;height:150px;border-radius:50%;border:3px solid var(--ka);top:50%;left:50%;margin:-115px 0 0 -75px;opacity:0;animation:kRing 1.1s .35s ease-out}
+#splash .ksp-name{font:800 30px Archivo,Inter,sans-serif;color:#fff;letter-spacing:-.02em;opacity:0;animation:spBrand .5s .7s forwards}#splash .ksp-by{font-size:12px;color:#8a8a86;opacity:0;animation:spBrand .5s 1s forwards}
+@keyframes kPop{0%{transform:scale(.2);opacity:0}100%{transform:none;opacity:1}}
+@keyframes kRing{0%{transform:scale(.6);opacity:.9}100%{transform:scale(1.6);opacity:0}}
+html[data-kit] .brand b{color:var(--lime)}
+#pk-c{height:46px;padding:4px 6px;cursor:pointer}
 
 .eh{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 </style>
@@ -1894,7 +1921,7 @@ const dowName=i=>DOW[LANG][i].toLowerCase();
 /* tema: 'auto' segue o celular; sem escolha (contas antigas) = escuro */
 function themeRes(){const t=S.prefs.theme;if(t==='light'||t==='dark')return t;if(t==='auto'){try{return matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';}catch(e){}}return 'dark';}
 try{matchMedia('(prefers-color-scheme: light)').addEventListener('change',()=>{if(S.prefs.theme==='auto')applyTheme();});}catch(e){}
-function applyTheme(){const th=themeRes();if(NATIVE)setTimeout(statusBarTheme,0);{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=th==='light'?'#ECEBE7':'#0A0A0A';}document.documentElement.setAttribute('data-theme',th);document.documentElement.lang=LOC();LANG=langOf(S.prefs.lang);}
+function applyTheme(){const th=themeRes();if(NATIVE)setTimeout(statusBarTheme,0);{const m=document.querySelector('meta[name=theme-color]');if(m)m.content=th==='light'?'#ECEBE7':'#0A0A0A';}document.documentElement.setAttribute('data-theme',th);document.documentElement.lang=LOC();LANG=langOf(S.prefs.lang);if(typeof kitApply==='function')kitApply();}
 
 function themePills(){const cur=S.prefs.theme==='auto'||S.prefs.theme==='light'?S.prefs.theme:(S.prefs.theme==='dark'||S.prefs.onboarded?'dark':'auto');
   const ic={auto:'<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 3.5a8.5 8.5 0 0 1 0 17z" fill="currentColor"/></svg>',
@@ -1930,7 +1957,7 @@ function navSync(show){let r=document.getElementById('navroot');if(!r){r=documen
 function softRender(){const a=document.activeElement;if(a&&(a.tagName==='INPUT'||a.tagName==='TEXTAREA'))return;render();}
 function topBar(){if(ui.tab==='social')return '';
   const pf=PROFILE_PAGES.includes(ui.tab);
-  return `<div class="top"><div class="brand">GROW<b>UP</b></div><div class="topr">${syncHtml()}${ui.tab==='profile'?`<button class="iconbtn" data-act="tab" data-v="set" aria-label="${L('Ajustes','Settings','Ajustes')}">${IC.gear}</button>`:pf?'':`<button class="topav" data-act="tab" data-v="profile" aria-label="${L('Seu perfil','Your profile','Tu perfil')}">${pfPhoto(34)}</button>`}</div></div>`;}
+  return `<div class="top">${typeof brandHtml==='function'?brandHtml():'<div class="brand">GROW<b>UP</b></div>'}<div class="topr">${syncHtml()}${ui.tab==='profile'?`<button class="iconbtn" data-act="tab" data-v="set" aria-label="${L('Ajustes','Settings','Ajustes')}">${IC.gear}</button>`:pf?'':`<button class="topav" data-act="tab" data-v="profile" aria-label="${L('Seu perfil','Your profile','Tu perfil')}">${pfPhoto(34)}</button>`}</div></div>`;}
 function activeBanner(){const a=S.active;const done=a.exercises.reduce((n,e)=>n+e.sets.filter(s=>s.done).length,0),tot=a.exercises.reduce((n,e)=>n+e.sets.length,0);
   return `<button class="banner" data-act="resume"><i class="pulse"></i><div class="grow"><b>${esc(woTitle(a))} ${L('em andamento','in progress')}</b><span>${done}/${tot} ${L('séries · toque para continuar','sets · tap to continue')}</span></div>${svgSz(IC.r,20)}</button>`;}
 
@@ -2444,7 +2471,7 @@ function cardRemind(){const p=S.profile,pl=S.plan;const f=(id,l,v,im)=>`<div cla
 function cardPrefs(){const p=S.profile,pl=S.plan;const f=(id,l,v,im)=>`<div class="field"><label>${l}</label><input id="${id}" value="${esc(v)}" ${im?`inputmode="${im}"`:''}></div>`;
   let h='';h+=`<div class="card"><div class="hd" style="font-size:19px">${L('Preferências','Preferences')}</div>
    ${NATIVE?`<button class="toggle" data-act="pref" data-k="workoutReminder"><span>${L('Lembrete nos dias de treino (6h)','Reminder on training days (6 am)')}</span><i class="sw ${S.prefs.workoutReminder?'on':''}"></i></button>`:''}
-   <div class="lbl2">${L('Aparência','Appearance','Apariencia')}</div>${themePills()}
+   <div class="lbl2">${L('Aparência','Appearance','Apariencia')}</div>${themePills()}${typeof kitPicker==='function'?kitPicker():''}
    <button class="toggle" data-act="pref" data-k="vibrate"><span>${L('Vibração','Vibration','Vibración')}<small class="sub" style="display:block">${L('Fim do descanso, início do treino, séries e conquistas','Rest end, workout start, sets and achievements','Fin del descanso, inicio del entreno, series y logros')}</small></span><i class="sw ${S.prefs.vibrate!==false?'on':''}"></i></button>
    <div class="lbl2">${L('Descanso entre séries','Rest between sets','Descanso entre series')}</div><div class="pillset">${[['short',L('Mais curto','Shorter','Más corto')],['std',L('Padrão','Default','Estándar')],['long',L('Mais longo','Longer','Más largo')]].map(o=>`<button class="pill ${(S.prefs.restAdj||'std')===o[0]?'on':''}" data-act="restadj" data-v="${o[0]}">${o[1]}</button>`).join('')}</div>
    <div class="sub" style="font-size:12px;margin:6px 0 4px">${{short:L('−25% em todos os descansos (mínimo 30 s). Bom para treinos com pouco tempo; nos compostos pesados a carga pode cair um pouco.','−25% on every rest (30 s minimum). Good when short on time; heavy compound loads may drop a little.','−25 % en todos los descansos (mínimo 30 s). Útil con poco tiempo; en los compuestos pesados la carga puede bajar un poco.'),std:L('Descansos do programa: mais longos nos compostos pesados, mais curtos nos isoladores.','Program rests: longer on heavy compounds, shorter on isolation work.','Descansos del programa: más largos en los compuestos pesados y más cortos en los aislados.'),long:L('+25% em todos os descansos. Útil em fases de força ou quando o fôlego limita as séries.','+25% on every rest. Useful in strength phases or when breathing limits your sets.','+25 % en todos los descansos. Útil en fases de fuerza o cuando el aliento limita las series.')}[S.prefs.restAdj||'std']}</div>
@@ -3955,7 +3982,7 @@ function subHead(title,back){return `<div class="subhd"><button class="iconbtn" 
 function navBar(){const t=[['progs',L('Fichas','Plans','Rutinas'),IC.clip]].concat(typeof proOn==='function'&&proOn()?[['alunos',L('Alunos','Students','Alumnos'),IC.coach]]:[]).concat([['social',L('Social','Social','Social'),IC.users],['home',L('Treino','Workout','Entreno'),IC.dumb],['diet',L('Dieta','Diet','Dieta'),IC.food],['profile',L('Perfil','Profile','Perfil'),IC.user]]);
   const on=x=>ui.tab===x||(x==='profile'&&PROFILE_PAGES.includes(ui.tab))||(x==='home'&&ui.tab==='workout');
   const dot=x=>(x==='profile'&&(photoPending()||measurePending()))||(x==='social'&&typeof socUnread==='function'&&socUnread()>0);
-  return `<nav class="bnav fnav"><div class="fnbrand" aria-hidden="true">GROW<b>UP</b></div>${t.map(x=>`<button data-act="tab" data-v="${x[0]}" class="${x[0]==='home'&&S.active?'live ':''}${on(x[0])?'on':''} ${dot(x[0])?'bdot':''}" aria-label="${esc(x[1])}"${on(x[0])?' aria-current="page"':''}>${x[2]}<span class="nl">${x[1]}</span></button>`).join('')}</nav>`;}
+  return `<nav class="bnav fnav"><div class="fnbrand" aria-hidden="true">${typeof kitCur==='function'&&kitCur().id!=='growup'?esc(kitCur().name):'GROW<b>UP</b>'}</div>${t.map(x=>`<button data-act="tab" data-v="${x[0]}" class="${x[0]==='home'&&S.active?'live ':''}${on(x[0])?'on':''} ${dot(x[0])?'bdot':''}" aria-label="${esc(x[1])}"${on(x[0])?' aria-current="page"':''}>${x[2]}<span class="nl">${x[1]}</span></button>`).join('')}</nav>`;}
 function pageBody(){const pg={home:renderHome,prog:()=>subHead(L('Evolução','Progress','Evolución'))+renderProg(),diet:()=>renderDiet(),photos:()=>subHead(L('Fotos','Photos','Fotos'))+renderPhotos(),hist:()=>subHead(L('Histórico','History','Historial'))+renderHist(),
   progs:()=>pageTitle(L('Fichas','Plans','Rutinas'))+(typeof coachBanner==='function'?coachBanner():'')+renderPrograms()+cardPlanImport(),
   alunos:()=>typeof renderAlunos==='function'?renderAlunos():'',pro:()=>typeof renderProPage==='function'?renderProPage():'',
@@ -4012,6 +4039,7 @@ function closeViewer(){const v=$('#viewer');if(v){v.classList.add('out');setTime
 function hydrateImgs(root){root.querySelectorAll('img[data-img]').forEach(im=>{getImg(im.dataset.img).then(src=>{if(src)im.src=src;});});}
 /* abertura animada (barra recebendo anilhas) */
 function splash(){if(document.getElementById('splash'))return;const el=document.createElement('div');el.id='splash';setTimeout(()=>vib([90,130,90,130,90]),350);
+  if(typeof kitCur==='function'&&kitCur().id!=='growup'){kitSplash(el);document.body.appendChild(el);setTimeout(()=>{el.classList.add('out');setTimeout(()=>el.remove(),400);},1900);return;}
   el.innerHTML=`<svg viewBox="0 0 220 80"><rect class="bar" x="10" y="36" width="200" height="8" rx="4" fill="#9a9a9a"/>
    <rect class="pl l1" x="38" y="10" width="14" height="60" rx="3" fill="#C2EA4F"/><rect class="pl r1" x="168" y="10" width="14" height="60" rx="3" fill="#C2EA4F"/>
    <rect class="pl l2" x="54" y="18" width="10" height="44" rx="3" fill="#ffffff"/><rect class="pl r2" x="156" y="18" width="10" height="44" rx="3" fill="#ffffff"/></svg>
@@ -5562,7 +5590,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261205.1417";
+const BUILD_AT="261205.1448";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
@@ -5920,14 +5948,14 @@ function renderProPage(){let h=subHead(L('Personal trainer','Personal trainer','
      <button class="btn block ghost" data-act="prounlink" style="margin-top:12px;color:var(--emb)">${L('Encerrar vínculo','End link','Terminar vínculo')}</button>`;}
   h+=`</div>`;
   /* pedir acesso profissional */
-  h+=`<div class="card"><div class="hd" style="font-size:19px">${L('Você é personal trainer?','Are you a personal trainer?','¿Eres entrenador personal?')}</div>`;
-  if(proOn())h+=`<div class="sub" style="margin:6px 0 10px">${nutriOn()?L('Seu acesso de personal e nutricionista está ativo. Seus alunos ficam na aba Alunos.','Your trainer and nutritionist access is active. Your students are in the Students tab.','Tu acceso de entrenador y nutricionista está activo. Tus alumnos están en la pestaña Alumnos.'):L('Seu acesso de personal está ativo. Seus alunos ficam na aba Alunos.','Your trainer access is active. Your students are in the Students tab.','Tu acceso de entrenador está activo. Tus alumnos están en la pestaña Alumnos.')}</div><button class="btn primary block" data-act="tab" data-v="alunos">${L('Abrir meus alunos','Open my students','Abrir mis alumnos')}</button>`;
+  h+=`<div class="card"><div class="hd" style="font-size:19px">${L('Você é personal ou nutricionista?','Are you a trainer or nutritionist?','¿Eres entrenador o nutricionista?')}</div>`;
+  if(proOn())h+=`<div class="sub" style="margin:6px 0 10px">${nutriOn()?L('Seu acesso de personal e nutricionista está ativo. Seus alunos ficam na aba Alunos.','Your trainer and nutritionist access is active. Your students are in the Students tab.','Tu acceso de entrenador y nutricionista está activo. Tus alumnos están en la pestaña Alumnos.'):L('Seu acesso de personal está ativo. Seus alunos ficam na aba Alunos.','Your trainer access is active. Your students are in the Students tab.','Tu acceso de entrenador está activo. Tus alumnos están en la pestaña Alumnos.')}</div><button class="btn primary block" data-act="tab" data-v="alunos">${L('Abrir meus alunos','Open my students','Abrir mis alumnos')}</button>`+(nutriOn()?'':PRO.req&&PRO.req.status==='pending'&&(PRO.req.roles||[]).includes('nutri')?`<div class="note-box" style="margin-top:10px">${L('Pedido de acesso de nutricionista enviado. Você será avisado quando for aprovado.','Nutritionist access requested. You will be notified once approved.','Solicitud de nutricionista enviada.')}</div>`:`<button class="btn block outline" data-act="proreq" data-v="both" style="margin-top:8px">${L('Solicitar também acesso de nutricionista','Also request nutritionist access','Solicitar también acceso de nutricionista')}</button>`);
   else if(PRO.req&&PRO.req.status==='pending')h+=`<div class="note-box" style="margin-top:8px">${L('Pedido enviado em ','Request sent on ','Solicitud enviada el ')}${fmtD(localYmd(PRO.req.at||Date.now()))}. ${L('Você será avisado quando for aprovado.','You will be notified once approved.','Te avisaremos cuando sea aprobada.')}</div>`;
-  else h+=`${PRO.req&&PRO.req.status==='rejected'?`<div class="note-box" style="margin-top:8px">${L('Seu último pedido não foi aprovado. Você pode enviar outro com mais informações.','Your last request was not approved. You can send another with more details.','Tu última solicitud no fue aprobada. Puedes enviar otra con más información.')}</div>`:''}<div class="sub" style="margin:6px 0 10px">${L('Gerencie sua carteira de alunos e as fichas de cada um, acompanhe os treinos e, se o aluno autorizar, peso e medidas.','Manage your students and their plans, follow their workouts and, if the student allows, weight and measurements.','Gestiona tus alumnos y sus rutinas, sigue sus entrenos y, si el alumno lo autoriza, peso y medidas.')}</div><button class="btn primary block" data-act="proreq">${L('Solicitar acesso de personal','Request trainer access','Solicitar acceso de entrenador')}</button>`;
+  else h+=`${PRO.req&&PRO.req.status==='rejected'?`<div class="note-box" style="margin-top:8px">${L('Seu último pedido não foi aprovado. Você pode enviar outro com mais informações.','Your last request was not approved. You can send another with more details.','Tu última solicitud no fue aprobada. Puedes enviar otra con más información.')}</div>`:''}<div class="sub" style="margin:6px 0 10px">${L('Gerencie sua carteira de alunos e as fichas de cada um, acompanhe os treinos e, se o aluno autorizar, peso e medidas.','Manage your students and their plans, follow their workouts and, if the student allows, weight and measurements.','Gestiona tus alumnos y sus rutinas, sigue sus entrenos y, si el alumno lo autoriza, peso y medidas.')}</div><button class="btn primary block" data-act="proreq" data-v="trainer">${L('Solicitar acesso de personal','Request trainer access','Solicitar acceso de entrenador')}</button><button class="btn block outline" data-act="proreq" data-v="nutri" style="margin-top:8px">${L('Solicitar acesso de nutricionista','Request nutritionist access','Solicitar acceso de nutricionista')}</button>`;
   return h+`</div>`;}
-function proRequestForm(){const p=S.profile,r=PRO.req||{};
-  modal(L('Acesso de personal trainer','Personal trainer access','Acceso de entrenador personal'),`
-   <div class="field"><label>${L('Você atende como','You work as','Trabajas como')}</label><select id="pr-kd">${[['trainer',L('Personal trainer','Personal trainer','Entrenador personal')],['nutri',L('Nutricionista','Nutritionist','Nutricionista')],['both',L('Personal e nutricionista','Trainer and nutritionist','Entrenador y nutricionista')]].map(o=>`<option value="${o[0]}" ${(r.roles&&r.roles.length>1?'both':(r.kind||'trainer'))===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
+function proRequestForm(kd0){const p=S.profile,r=PRO.req||{};
+  modal(kd0==='nutri'?L('Acesso de nutricionista','Nutritionist access','Acceso de nutricionista'):L('Acesso profissional','Professional access','Acceso profesional'),`
+   <div class="field"><label>${L('Você atende como','You work as','Trabajas como')}</label><select id="pr-kd">${[['trainer',L('Personal trainer','Personal trainer','Entrenador personal')],['nutri',L('Nutricionista','Nutritionist','Nutricionista')],['both',L('Personal e nutricionista','Trainer and nutritionist','Entrenador y nutricionista')]].map(o=>`<option value="${o[0]}" ${(kd0||(r.roles&&r.roles.length>1?'both':(r.kind||'trainer')))===o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></div>
    <div class="field"><label>${L('Nome profissional','Professional name','Nombre profesional')}</label><input id="pr-nm" value="${esc(r.name||p.name||(CL.user&&CL.user.name)||'')}"></div>
    <div class="g2"><div class="field"><label>${L('País','Country','País')}</label><input id="pr-ct" value="${esc(r.country||(LANG==='pt'?'Brasil':''))}"></div><div class="field"><label>${L('Cidade','City','Ciudad')}</label><input id="pr-cy" value="${esc(r.city||'')}"></div></div>
    <div class="field"><label>${L('Registro profissional (opcional)','Professional registration (optional)','Registro profesional (opcional)')}</label><input id="pr-rg" value="${esc(r.reg||'')}" placeholder="${L('Ex.: CREF 012345-G/SP ou CRN-3 12345','E.g.: certification / license number','Ej.: número de colegiado o certificación')}"></div>
@@ -5985,6 +6013,7 @@ function renderAlunos(){if(!proOn())return pageTitle(L('Alunos','Students','Alum
   h+=`<div class="alist">${ls.map(l=>{const m=l.meta||{},s=m.sum||{};const d=daysAgo(s.last);const st=d==null?'nd':d<=3?'ok':d<=7?'warn':'bad';
     return `<button class="alrow" data-act="alsel" data-id="${esc(l.id)}">${uPhoto(l.studentPhoto||m.photo||null,l.studentName||m.name||'?',46)}<div class="grow"><b>${esc(l.studentName||m.name||L('Aluno','Student','Alumno'))}${l.demo?' <span class="chip sm">DEMO</span>':''}</b><span>${nutriOn()&&s.diet!=null?`<em class="aldiet ${s.diet>=80?'ok':s.diet>=60?'warn':'bad'}">${L('dieta','diet','dieta')} ${s.diet}%</em>`:''}${l.kind==='nutri'?`<em class="aldiet">${L('só dieta','diet only','solo dieta')}</em>`:''}${(s.drq||0)>0&&nutriOn()?`<em class="aldiet bad">${s.drq} ${s.drq>1?L('pedidos','requests','pedidos'):L('pedido','request','pedido')}</em>`:''}${l.rating&&l.rating.stars?`<em class="aldiet">★ ${l.rating.stars}</em>`:''}${s.plan?esc(s.plan)+' · ':''}${s.last?L('último treino ','last workout ','último entreno ')+agoDay(s.last):m.at?L('ainda sem treinos','no workouts yet','aún sin entrenos'):L('aguardando o app do aluno sincronizar','waiting for the student\'s app to sync','esperando que la app del alumno sincronice')}</span></div>
       <div class="alst ${st}"><b>${s.week||0}/${s.weekPlan||0}</b><small>${L('semana','week','semana')}</small></div></button>`;}).join('')}</div>`;
+  if(typeof proKitCard==='function')h+=proKitCard();
   return h;}
 function wName2(w,c){const n=P(w,'name')||'';return /^(treino|workout|entreno)\b/i.test(n)?n:L('Treino','Workout','Entreno')+' '+(w.label||c)+(n?' · '+n:'');}
 function plW(pl,c){return pl&&pl.workouts&&pl.workouts[c];}
@@ -6133,7 +6162,7 @@ Object.assign(A,{
  prolink:()=>linkByCode(($('#pro-code')||{}).value),
  prounlink:b=>{const l=(b&&b.dataset.id&&linkById(b.dataset.id))||myTrainer();if(!l)return;modal(L('Encerrar vínculo?','End link?','¿Terminar vínculo?'),`<p>${esc(l.proName||'')} ${L('deixa de ver seus dados e de editar suas fichas. Sua ficha atual e seu histórico continuam com você.','will no longer see your data or edit your plans. Your current plan and history stay with you.','dejará de ver tus datos y de editar tus rutinas. Tu rutina actual y tu historial se quedan contigo.')}</p>`,[{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Encerrar','End','Terminar'),c:'primary',fn:()=>{closeModal();unlink(l,false);}}]);},
  probody:b=>{const l=(b.dataset.id&&linkById(b.dataset.id))||myTrainer();if(!l||((l.perms&&l.perms.body)||'none')===b.dataset.v)return;setBodyPerm(b.dataset.v,l);},
- proreq:()=>proRequestForm(),
+ proreq:b=>proRequestForm(b&&b.dataset&&b.dataset.v),
  procopy:()=>copyText(CL.code||''),
  proinvite:async()=>{const t=L('Treine comigo pelo Grow Up! Baixe o app, entre na sua conta e, em Perfil → Personal trainer, digite meu código: ','Train with me on Grow Up! Get the app, sign in and, in Profile → Personal trainer, enter my code: ','¡Entrena conmigo en Grow Up! Descarga la app, inicia sesión y, en Perfil → Entrenador personal, escribe mi código: ')+(CL.code||'')+'\n'+WEB_URL;
    if(!(await nativeShareText(t))){if(navigator.share){try{await navigator.share({text:t});return;}catch(e){}}copyText(t);}},
@@ -6984,6 +7013,90 @@ Object.assign(A,{
  edsave:()=>{const E=ui.ed;if(!E)return;const P=edFinal(E.plan);if(!(P.meals||[]).some(m=>(m.ing||[]).length||(m.items||[]).length)){toast(L('Adicione ao menos um alimento','Add at least one food','Añade al menos un alimento'));return;}
    edDrop();if(!E.isNew&&S.diet&&S.diet.id===E.base){S.diet=P;persist('diet');ui.dv='plano';render();window.scrollTo(0,0);toast(L('Dieta salva','Diet saved','Dieta guardada'));}
    else dietFollow(P,L('Sua dieta está pronta','Your diet is ready','Tu dieta está lista'));}
+});
+
+const FORJA_HEX='M50.00 4.00L89.84 27.00L89.84 73.00L50.00 96.00L10.16 73.00L10.16 27.00Z',FORJA_CH=["M50.00 12.24L76.00 27.25L76.00 38.75L50.00 23.74L24.00 38.75L24.00 27.25Z", "M50.00 29.24L76.00 44.25L76.00 55.75L50.00 40.74L24.00 55.75L24.00 44.25Z", "M50.00 46.24L76.00 61.25L76.00 72.75L50.00 57.74L24.00 72.75L24.00 61.25Z"],FORJA_WORD='M4.0 0.0V-80.0H38.6V-66.8H19.0V-47.300000000000004H37.6V-34.1H19.0V0.0ZM69.9 1.0Q58.900000000000006 1.0 53.97500000000001 -3.6500000000000004Q49.050000000000004 -8.3 48.800000000000004 -19.1Q48.7 -24.0 48.650000000000006 -29.3Q48.6 -34.6 48.6 -40.05Q48.6 -45.5 48.650000000000006 -50.8Q48.7 -56.1 48.800000000000004 -61.0Q49.050000000000004 -71.75 53.97500000000001 -76.375Q58.900000000000006 -81.0 69.9 -81.0Q80.95 -81.0 85.75 -76.375Q90.55000000000001 -71.75 90.9 -61.0Q91.1 -56.0 91.2 -50.7Q91.30000000000001 -45.400000000000006 91.30000000000001 -39.97500000000001Q91.30000000000001 -34.550000000000004 91.2 -29.275000000000002Q91.1 -24.0 90.9 -19.1Q90.55000000000001 -8.3 85.75 -3.6500000000000004Q80.95 1.0 69.9 1.0ZM69.9 -11.200000000000001Q72.85 -11.200000000000001 74.35 -12.525000000000002Q75.85 -13.850000000000001 75.9 -16.3Q76.15 -21.400000000000002 76.25 -27.5Q76.35 -33.6 76.35 -40.05Q76.35 -46.5 76.25 -52.6Q76.15 -58.7 75.9 -63.800000000000004Q75.85 -66.2 74.3 -67.5Q72.75 -68.8 69.9 -68.8Q67.05000000000001 -68.8 65.47500000000001 -67.5Q63.900000000000006 -66.2 63.8 -63.800000000000004Q63.6 -58.7 63.475 -52.6Q63.35 -46.5 63.35 -40.05Q63.35 -33.6 63.475 -27.5Q63.6 -21.400000000000002 63.8 -16.3Q63.900000000000006 -13.850000000000001 65.47500000000001 -12.525000000000002Q67.05000000000001 -11.200000000000001 69.9 -11.200000000000001ZM103.75 0.0V-80.0H123.05Q134.25 -80.0 139.225 -75.475Q144.2 -70.95 144.55 -60.5Q144.65 -57.7 144.675 -55.6Q144.7 -53.5 144.675 -51.400000000000006Q144.65 -49.300000000000004 144.55 -46.5Q144.35 -40.0 142.375 -35.85Q140.4 -31.700000000000003 136.25 -29.5L145.65 0.0H129.75L122.15 -27.0H118.75V0.0ZM118.75 -40.2H123.05Q126.2 -40.2 127.80000000000001 -41.650000000000006Q129.4 -43.1 129.55 -45.7Q129.7 -48.150000000000006 129.75 -50.825Q129.8 -53.5 129.75 -56.175Q129.7 -58.85 129.55 -61.300000000000004Q129.4 -63.95 127.80000000000001 -65.375Q126.2 -66.8 123.05 -66.8H118.75ZM172.60000000000002 1.0Q165.25000000000003 1.0 160.97500000000002 -1.0250000000000001Q156.70000000000002 -3.0500000000000003 154.8 -7.4750000000000005Q152.9 -11.9 152.70000000000002 -19.1Q152.65 -21.5 152.65 -24.55Q152.65 -27.6 152.70000000000002 -30.0H166.8Q166.75000000000003 -28.200000000000003 166.72500000000002 -25.675000000000004Q166.70000000000002 -23.150000000000002 166.72500000000002 -20.625Q166.75000000000003 -18.1 166.8 -16.3Q166.9 -13.850000000000001 168.3 -12.525000000000002Q169.70000000000002 -11.200000000000001 172.60000000000002 -11.200000000000001Q175.55 -11.200000000000001 176.82500000000002 -12.525000000000002Q178.10000000000002 -13.850000000000001 178.10000000000002 -16.3V-80.0H193.10000000000002V-19.1Q193.10000000000002 -8.3 188.52500000000003 -3.6500000000000004Q183.95000000000002 1.0 172.60000000000002 1.0ZM202.20000000000002 0.0 213.3 -80.0H236.90000000000003L248.00000000000003 0.0H232.60000000000002L230.90000000000003 -16.7H219.3L217.60000000000002 0.0ZM220.70000000000002 -29.900000000000002H229.50000000000003L227.70000000000002 -47.6L226.50000000000003 -66.8H223.70000000000002L222.50000000000003 -47.6Z';
+/* ---------- Kits visuais: a mesma base do app com cores, logo e abertura de cada marca ----------
+   · Kits do app (fixos): Grow Up (padrão) e Forja (por enquanto só para a conta oficial e o desenvolvedor).
+   · Kit de um personal ou academia: publicado em codes/{código}.kit; os alunos vinculados recebem o convite.
+   · O aluno guarda os kits aceitos em S.prefs.kits e escolhe o ativo em S.prefs.kit; claro/escuro continua valendo. */
+const forjaMark=(cls)=>`<svg class="${cls||''}" viewBox="0 0 100 100" aria-hidden="true"><path class="fx-hex" d="${FORJA_HEX}" fill="#E10600"/>${FORJA_CH.map((d,i)=>`<path class="fx-ch fx-ch${i+1}" d="${d}" fill="#F4F4EF"/>`).join('')}</svg>`;
+const forjaWord=(cls)=>`<svg class="${cls||''}" viewBox="0 -81 249 82" aria-hidden="true"><path d="${FORJA_WORD}" fill="currentColor"/></svg>`;
+const KITS0=[{id:'growup',name:'Grow Up',acc:'#C2EA4F',accL:'#8DBA4E',app:true},
+  {id:'forja',name:'Forja',acc:'#FF1E1E',accL:'#C40500',app:true,grant:()=>(typeof isOfficial==='function'&&isOfficial())||(typeof isAdmin==='function'&&isAdmin())}];
+function kitsAll(){const own=(S.prefs.kits||[]).filter(k=>k&&k.id&&k.acc);return KITS0.filter(k=>!k.grant||k.grant()).concat(own);}
+function kitCur(){const id=S.prefs.kit||'growup';return kitsAll().find(k=>k.id===id)||KITS0[0];}
+/* cores */
+const hx=h=>{h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return isNaN(n)?[194,234,79]:[n>>16&255,n>>8&255,n&255];};
+const toHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
+const mixC=(a,b,t)=>{const x=hx(a),y=hx(b);return toHex(x.map((v,i)=>v+(y[i]-v)*t));};
+const lumC=h=>{const c=hx(h).map(v=>{v/=255;return v<=.03928?v/12.92:Math.pow((v+.055)/1.055,2.4);});return .2126*c[0]+.7152*c[1]+.0722*c[2];};
+const onC=h=>lumC(h)>.33?'#0A0A0A':'#FFFFFF';
+function kitVars(k){const a=k.acc,l=k.accL||mixC(a,'#000000',.25),r=hx(a).join(','),rl=hx(l).join(',');
+  const dk={'--red':a,'--red2':mixC(a,'#FFFFFF',.25),'--red3':mixC(a,'#000000',.15),'--wine':mixC(a,'#0A0A0A',.72),'--onAcc':onC(a),'--redSoft':`rgba(${r},.14)`,'--redTx':lumC(a)<.18?mixC(a,'#FFFFFF',.3):mixC(a,'#FFFFFF',.12),
+    '--heroA':mixC(a,'#0A0A0A',.92),'--doneBg':mixC(a,'#0A0A0A',.9),'--doneLine':mixC(a,'#0A0A0A',.68),'--pri':a,'--onPri':onC(a),'--navOn':a,'--navOnTx':onC(a),'--navOnIc':onC(a),'--lime':a,'--onLime':onC(a),'--accRgb':r};
+  const lt={'--red':l,'--red2':mixC(l,'#000000',.35),'--red3':mixC(l,'#FFFFFF',.12),'--wine':mixC(l,'#000000',.55),'--onAcc':onC(l),'--redSoft':`rgba(${rl},.14)`,'--redTx':mixC(l,'#000000',.3),
+    '--heroA':mixC(l,'#F8F7F4',.9),'--heroLine':mixC(l,'#F8F7F4',.72),'--doneBg':mixC(l,'#F8F7F4',.9),'--doneLine':mixC(l,'#F8F7F4',.6),'--pri':'#141414','--onPri':'#F8F7F4','--navOn':'#141414','--navOnTx':'#F8F7F4','--priIc':lumC(a)>.2?a:mixC(a,'#FFFFFF',.35),'--navOnIc':lumC(a)>.2?a:mixC(a,'#FFFFFF',.35),'--lime':a,'--onLime':onC(a),'--accRgb':r};
+  const css=o=>Object.keys(o).map(x=>x+':'+o[x]).join(';');
+  return `html[data-kit="${k.id}"]{${css(dk)}}html[data-kit="${k.id}"][data-theme=light]{${css(lt)}}`;}
+function kitApply(){const k=kitCur(),de=document.documentElement;let st=document.getElementById('kitcss');
+  if(k.id==='growup'){de.removeAttribute('data-kit');if(st)st.textContent='';return;}
+  if(!st){st=document.createElement('style');st.id='kitcss';document.head.appendChild(st);}st.textContent=kitVars(k);de.setAttribute('data-kit',k.id);}
+/* logo no topo */
+function brandHtml(sz){const k=kitCur();sz=sz||0;
+  if(k.id==='growup')return `<div class="brand"${sz?` style="font-size:${sz}px"`:''}>GROW<b>UP</b></div>`;
+  if(k.id==='forja')return `<div class="brand kbrand" aria-label="Forja">${forjaMark('kb-mark')}${forjaWord('kb-word')}</div>`;
+  return `<div class="brand kbrand" aria-label="${esc(k.name)}">${k.logo?`<img class="kb-img" src="${esc(k.logo)}" alt="">`:''}<span class="kb-name">${esc(k.name)}</span></div>`;}
+/* abertura */
+function kitSplash(el){const k=kitCur();el.classList.add('ksp');
+  if(k.id==='forja')el.innerHTML=`<div class="ksp-mark">${forjaMark('fx')}</div><div class="ksp-word" style="color:#F4F4EF">${forjaWord()}</div>`;
+  else el.innerHTML=`<div class="ksp-ring" style="--ka:${esc(k.acc)}"></div><div class="ksp-mark ksp-pop">${k.logo?`<img src="${esc(k.logo)}" alt="">`:`<b style="background:${esc(k.acc)};color:${onC(k.acc)}">${esc((k.name||'?').slice(0,1).toUpperCase())}</b>`}</div><div class="ksp-name">${esc(k.name)}</div>${k.by?`<div class="ksp-by">${L('com Grow Up','with Grow Up','con Grow Up')}</div>`:''}`;}
+function kitPreviewSplash(){const old=document.getElementById('splash');if(old)old.remove();splash(true);}
+/* seletor (Ajustes) */
+function kitTile(k){const on=kitCur().id===k.id,a=k.acc;
+  const logo=k.id==='growup'?`<span class="kt-gu">GROW<b>UP</b></span>`:k.id==='forja'?forjaMark('kt-svg'):k.logo?`<img src="${esc(k.logo)}" alt="">`:`<b class="kt-ini" style="background:${esc(a)};color:${onC(a)}">${esc((k.name||'?').slice(0,1).toUpperCase())}</b>`;
+  return `<button class="kt ${on?'on':''}" data-act="kitset" data-v="${esc(k.id)}" aria-pressed="${on}"><span class="kt-pv" style="--ka:${esc(a)}"><span class="kt-logo">${logo}</span><i></i></span><b>${esc(k.name)}</b><small>${k.app?L('Do app','App','De la app'):esc(k.by||L('Convite','Invite','Invitación'))}</small></button>`;}
+function kitPicker(){if(!ui.kitInvLoaded)kitInvLoad();const ks=kitsAll();
+  let h=`<div class="lbl2">${L('Visual do app','App look','Aspecto de la app')}</div><div class="kts">${ks.map(kitTile).join('')}</div>`;
+  const inv=(ui.kitInv||[]).filter(k=>!(S.prefs.kits||[]).some(x=>x.id===k.id));
+  inv.forEach(k=>{h+=`<div class="kinv"><span class="kt-pv sm" style="--ka:${esc(k.acc)}"><span class="kt-logo">${k.logo?`<img src="${esc(k.logo)}" alt="">`:''}</span><i></i></span><div class="grow"><b>${esc(k.by||k.name)}</b><span>${L('convidou você para usar o visual da marca','invited you to use their brand look','te invitó a usar el aspecto de su marca')} ${esc(k.name)}</span></div><button class="btn sm play" data-act="kitacc" data-v="${esc(k.id)}">${L('Usar','Use','Usar')}</button></div>`;});
+  const k=kitCur();
+  h+=`<div class="row" style="gap:8px;margin-top:8px"><button class="btn sm outline grow" data-act="kitprev">${L('Ver a abertura','Preview the intro','Ver la apertura')}</button><button class="btn sm outline grow" data-act="kitcode">${L('Tenho um código','I have a code','Tengo un código')}</button></div>
+    ${!k.app?`<button class="linkbtn" data-act="kitrm" data-v="${esc(k.id)}" style="margin-top:6px">${L('Remover o visual ','Remove the look ','Quitar el aspecto ')}${esc(k.name)}</button>`:''}
+    <div class="sub" style="font-size:12px;margin-top:6px">${L('Cada visual muda cores, logo e abertura do app. Claro e escuro continuam valendo em todos.','Each look changes the app colors, logo and intro. Light and dark still apply to all.','Cada aspecto cambia colores, logo y apertura. Claro y oscuro siguen valiendo.')}</div>`;
+  return h;}
+/* convites dos profissionais vinculados */
+async function kitInvLoad(){ui.kitInvLoaded=true;if(typeof logged!=='function'||!logged()||typeof PRO==='undefined')return;
+  try{await cloudInit();const pros=[...new Set((PRO.myLinks||[]).map(l=>l.pro).filter(Boolean))];const out=[];
+    for(const u of pros){const sn=await FB.getDocs(FB.query(FB.collection(fbDb,'codes'),FB.where('uid','==',u)));sn.docs.forEach(d=>{const x=d.data();if(x.kit&&x.kit.acc)out.push(kitClean(x.kit,d.id));});}
+    ui.kitInv=out;let ch=false;S.prefs.kits=(S.prefs.kits||[]).map(k=>{const n=out.find(x=>x.id===k.id);if(n&&(n.v||0)>(k.v||0)){ch=true;return n;}return k;});
+    if(ch){persist('prefs');kitApply();}if(out.length&&ui.tab==='set')render();}catch(e){}}
+function kitClean(k,code){const ok=s=>typeof s==='string'&&/^#[0-9a-fA-F]{6}$/.test(s);const lg=typeof k.logo==='string'&&/^data:image\/(png|jpeg|webp);base64,/.test(k.logo)&&k.logo.length<200000?k.logo:'';
+  return{id:'k_'+code,code,name:String(k.name||'').slice(0,24)||L('Minha academia','My gym','Mi gimnasio'),by:String(k.by||'').slice(0,40),acc:ok(k.acc)?k.acc:'#C2EA4F',accL:ok(k.accL)?k.accL:'',logo:lg,v:+k.v||0};}
+async function kitByCode(code){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<4){toast(L('Código inválido','Invalid code','Código inválido'));return;}
+  try{await cloudInit();const d=await FB.getDoc(FB.doc(fbDb,'codes',code));const x=d.exists()?d.data():null;if(!x||!x.kit||!x.kit.acc){toast(L('Esse código não tem um visual publicado','This code has no published look','Este código no tiene un aspecto publicado'));return;}
+    closeModal();kitAccept(kitClean(x.kit,code));}catch(e){toast(typeof cErr==='function'?cErr(e):L('Não foi possível buscar','Could not fetch','No se pudo buscar'));}}
+function kitAccept(k){S.prefs.kits=[k].concat((S.prefs.kits||[]).filter(x=>x.id!==k.id)).slice(0,12);S.prefs.kit=k.id;persist('prefs');applyTheme();render();kitPreviewSplash();toast(L('Visual ','Look ','Aspecto ')+k.name+L(' ativado',' on',' activado'));}
+/* editor do profissional: o visual da marca dele */
+function proKitCard(){const me=(typeof PRO!=='undefined'&&PRO.me)||{};const k=ui.pk||(ui.pk=Object.assign({name:'',acc:'#C2EA4F',logo:''},PRO.myKit||{}));if(!PRO.myKitLoaded)proKitLoad();
+  return `<div class="card"><div class="hd" style="font-size:19px">${L('Visual da sua marca','Your brand look','El aspecto de tu marca')}</div><div class="sub" style="margin:4px 0 10px">${L('Seus alunos podem usar o app com a sua logo, as suas cores e a sua abertura. Quem é vinculado a você recebe o convite; os outros entram pelo seu código.','Your students can use the app with your logo, colors and intro. Linked students get the invite; others join with your code.','Tus alumnos pueden usar la app con tu logo, colores y apertura.')}</div>
+    <div class="g2"><div class="field"><label>${L('Nome da marca','Brand name','Nombre de la marca')}</label><input id="pk-n" maxlength="24" value="${esc(k.name||me.name||'')}"></div><div class="field"><label>${L('Cor principal','Main color','Color principal')}</label><input id="pk-c" type="color" value="${esc(k.acc)}"></div></div>
+    <div class="row" style="gap:10px;margin:6px 0 10px"><span class="kt-pv" style="--ka:${esc(k.acc)}"><span class="kt-logo">${k.logo?`<img src="${esc(k.logo)}" alt="">`:''}</span><i></i></span><div class="grow"><label class="btn sm outline" style="display:inline-flex">${L('Enviar logo','Upload logo','Subir logo')}<input id="pk-f" type="file" accept="image/png,image/jpeg,image/webp" hidden></label><div class="sub" style="font-size:12px;margin-top:4px">${L('PNG com fundo transparente, quadrado, de preferência.','A square PNG with a transparent background works best.','PNG cuadrado con fondo transparente, de preferencia.')}</div></div></div>
+    <button class="btn primary block" data-act="pksave">${PRO.myKit?L('Atualizar visual','Update look','Actualizar aspecto'):L('Publicar visual','Publish look','Publicar aspecto')}</button>
+    ${PRO.myKit&&CL.code?`<div class="sub" style="margin-top:8px">${L('Código para convidar: ','Invite code: ','Código para invitar: ')}<b>${esc(CL.code)}</b></div>`:''}</div>`;}
+async function proKitLoad(){PRO.myKitLoaded=true;if(!CL.code)return;try{const d=await FB.getDoc(FB.doc(fbDb,'codes',CL.code));const x=d.exists()?d.data():{};if(x.kit){PRO.myKit=x.kit;ui.pk=Object.assign({},x.kit);render();}}catch(e){}}
+function pkLogo(file){if(!file)return;const r=new FileReader();r.onload=()=>{const im=new Image();im.onload=()=>{const M=256,s=Math.min(1,M/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    let u=c.toDataURL('image/png');if(u.length>150000)u=c.toDataURL('image/webp',.85);if(u.length>190000){toast(L('Imagem muito grande','Image too large','Imagen muy grande'));return;}ui.pk.logo=u;render();};im.src=r.result;};r.readAsDataURL(file);}
+document.addEventListener('change',ev=>{const t=ev.target;if(!t)return;if(t.id==='pk-f')pkLogo(t.files&&t.files[0]);if(t.id==='pk-c'&&ui.pk){ui.pk.acc=t.value;render();}if(t.id==='pk-n'&&ui.pk)ui.pk.name=t.value;});
+Object.assign(A,{
+ kitset:b=>{S.prefs.kit=b.dataset.v;persist('prefs');applyTheme();render();},
+ kitprev:()=>kitPreviewSplash(),
+ kitacc:b=>{const k=(ui.kitInv||[]).find(x=>x.id===b.dataset.v);if(k)kitAccept(k);},
+ kitrm:b=>{const id=b.dataset.v;modal(L('Remover este visual?','Remove this look?','¿Quitar este aspecto?'),'',[{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Remover','Remove','Quitar'),c:'primary',fn:()=>{S.prefs.kits=(S.prefs.kits||[]).filter(x=>x.id!==id);if(S.prefs.kit===id)S.prefs.kit='growup';persist('prefs');applyTheme();closeModal();render();}}]);},
+ kitcode:()=>{modal(L('Código do visual','Look code','Código del aspecto'),`<div class="field"><label>${L('Código do personal ou da academia','Trainer or gym code','Código del entrenador o gimnasio')}</label><input id="kc-c" autocapitalize="characters" maxlength="12"></div>`,[{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Buscar','Find','Buscar'),c:'primary',fn:()=>kitByCode($('#kc-c').value)}]);},
+ pksave:async()=>{if(!logged()||!CL.code){toast(L('Entre na sua conta primeiro','Sign in first','Inicia sesión primero'));return;}const n=(($('#pk-n')||{}).value||'').trim();if(n.length<2){toast(L('Dê um nome à marca','Name your brand','Ponle nombre a tu marca'));return;}
+   const k={name:n.slice(0,24),acc:ui.pk.acc,logo:ui.pk.logo||'',by:(PRO.me&&PRO.me.name)||n,v:Date.now()};
+   try{await FB.setDoc(FB.doc(fbDb,'codes',CL.code),{uid:CL.user.uid,kit:k},{merge:true});PRO.myKit=k;S.prefs.kits=[kitClean(k,CL.code)].concat((S.prefs.kits||[]).filter(x=>x.id!=='k_'+CL.code));persist('prefs');toast(L('Visual publicado. Seus alunos já podem usar.','Look published. Your students can use it now.','Aspecto publicado.'));render();}catch(e){toast(cErr(e));}}
 });
 
 /* ---------- boot ---------- */
