@@ -4576,7 +4576,7 @@ function cloudInit(){if(!cloudOn())return Promise.resolve(false);if(fbInitP)retu
   fbInitP=(async()=>{FB=await loadSdk();fbApp=FB.initializeApp(FBCFG);
     fbAuth=FB.initializeAuth(fbApp,{persistence:[FB.indexedDBLocalPersistence,FB.browserLocalPersistence],popupRedirectResolver:NATIVE?undefined:FB.browserPopupRedirectResolver});
     try{fbDb=FB.initializeFirestore(fbApp,{localCache:FB.persistentLocalCache()});}catch(e){fbDb=FB.initializeFirestore(fbApp,{});}
-    await new Promise(r=>{let first=true;FB.onAuthStateChanged(fbAuth,u=>{CL.user=u?{uid:u.uid,email:u.email,name:u.displayName,photo:u.photoURL,google:(u.providerData||[]).some(p=>p.providerId==='google.com')}:null;CL.ready=true;
+    await new Promise(r=>{let first=true;FB.onAuthStateChanged(fbAuth,u=>{CL.user=u?{uid:u.uid,email:u.email,name:u.displayName,photo:u.photoURL,google:(u.providerData||[]).some(p=>p.providerId==='google.com'),pw:(u.providerData||[]).some(p=>p.providerId==='password')}:null;CL.ready=true;
       if(u)afterLogin(u).catch(()=>{CL.switching=false;});else{if(typeof socStop==='function')socStop();if(owner()!=='local'&&!CL.switching)switchSlot('local');}
       if(first){first=false;r();}softRender();});});
     return true;})().catch(e=>{fbInitP=null;throw e;});
@@ -4803,8 +4803,19 @@ function accountCard(){let h=`<div class="card"><div class="hd" style="font-size
   return h+`<div class="row" style="margin:10px 0">${pfPhoto(48)}<div class="grow"><b>${esc(u.name||S.profile.name||'')}</b><div class="sub">${esc(u.email||'')}${u.google?' · Google':''}</div></div></div>
    <button class="toggle" data-act="clauto"><span>${L('Sincronizar automaticamente','Sync automatically','Sincronizar automáticamente')}<small class="sub" style="display:block">${L('Celular, iPhone e computador ficam iguais. Última: ','Phone, iPhone and computer stay the same. Last: ','Móvil, iPhone y ordenador quedan iguales. Última: ')}${last?agoTxt(last):L('nunca','never','nunca')}${CL.up?' · '+L('sincronizando…','syncing…','sincronizando…'):''}</small></span><i class="sw ${S.prefs.cloudAuto!==false?'on':''}"></i></button>
    <div class="row" style="gap:8px;margin-top:10px"><button class="btn grow" data-act="clbk" ${CL.up?'disabled':''}>${svgSz(IC.cloud,16)} ${L('Sincronizar agora','Sync now','Sincronizar ahora')}</button><button class="btn grow" data-act="clrs">${L('Restaurar','Restore','Restaurar')}</button></div>
+   ${u.pw?`<button class="btn ghost block" data-act="clpw" style="margin-top:8px">${svgSz(IC.lock||IC.cloud,16)} ${L('Trocar senha','Change password','Cambiar contraseña')}</button>`:''}
    <div class="row" style="gap:8px;margin-top:8px"><button class="btn ghost grow" data-act="clout">${svgSz(IC.logout,16)} ${L('Sair','Sign out','Salir')}</button><button class="btn ghost grow" data-act="cldel" style="color:var(--red2,#FF1E1E)">${L('Excluir conta','Delete account','Eliminar cuenta')}</button></div></div>`;}
+function clPwModal(){const em=(CL.user&&CL.user.email)||'';const f=(id,lb,ac)=>`<div class="field"><label>${lb}</label><input id="${id}" type="password" autocomplete="${ac}"></div>`;
+  modal(L('Trocar senha','Change password','Cambiar contraseña'),`<p class="sub" style="margin-bottom:8px">${esc(em)}</p>${f('cp-o',L('Senha atual','Current password','Contraseña actual'),'current-password')}${f('cp-n',L('Nova senha (mínimo 6 caracteres)','New password (at least 6 characters)','Nueva contraseña (mínimo 6 caracteres)'),'new-password')}${f('cp-c',L('Repita a nova senha','Repeat the new password','Repite la nueva contraseña'),'new-password')}
+    <button class="btn ghost sm" data-act="clpwforgot" style="margin-top:4px">${L('Não lembro a senha atual','I don\'t remember my current password','No recuerdo la contraseña actual')}</button>`,
+   [{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Salvar nova senha','Save new password','Guardar nueva contraseña'),c:'primary',fn:async()=>{const o=$('#cp-o').value,n=$('#cp-n').value,c=$('#cp-c').value;
+     if(!o){toast(L('Digite a senha atual','Enter your current password','Escribe la contraseña actual'));return;}if(n.length<6){toast(L('A nova senha precisa ter pelo menos 6 caracteres','The new password needs at least 6 characters','La nueva contraseña necesita al menos 6 caracteres'));return;}
+     if(n!==c){toast(L('As duas senhas novas não são iguais','The new passwords don\'t match','Las contraseñas nuevas no coinciden'));return;}if(n===o){toast(L('A nova senha é igual à atual','The new password is the same as the current one','La nueva contraseña es igual a la actual'));return;}
+     try{await cloudInit();const u=fbAuth.currentUser;if(!u)throw{code:'auth/no-user'};await FB.reauthenticateWithCredential(u,FB.EmailAuthProvider.credential(u.email,o));await FB.updatePassword(u,n);closeModal();toast(L('Senha alterada','Password changed','Contraseña cambiada'));}
+     catch(e){const k=(e&&e.code)||'';toast(k==='auth/invalid-credential'||k==='auth/wrong-password'?L('Senha atual incorreta','Current password is wrong','Contraseña actual incorrecta'):k==='auth/too-many-requests'?L('Muitas tentativas. Tente de novo mais tarde.','Too many attempts. Try again later.','Demasiados intentos. Inténtalo más tarde.'):cErr(e));}}}]);}
 Object.assign(A,{
+ clpw:()=>clPwModal(),
+ clpwforgot:async()=>{const em=(CL.user&&CL.user.email)||'';if(!em)return;try{await cloudInit();await FB.sendPasswordResetEmail(fbAuth,em);closeModal();toast(L('Enviamos um link para ','We sent a link to ','Enviamos un enlace a ')+em);}catch(e){toast(cErr(e));}},
  clgoogle:()=>withConsent(loginGoogle),
  clemail:()=>withConsent(()=>loginEmail('in')),
  clmode:b=>{closeModal();loginEmail(b.dataset.v);},
@@ -5551,7 +5562,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261205.1316";
+const BUILD_AT="261205.1325";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
