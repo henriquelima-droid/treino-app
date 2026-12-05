@@ -758,7 +758,7 @@ body.simmode #app{padding-top:34px}
 .cbko{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:4px;font:inherit;cursor:pointer}.cbko b{display:flex;align-items:center;gap:8px;font:700 15.5px Archivo,Inter,sans-serif}.cbko b svg{color:var(--red)}.cbko span{font-size:13px;color:#bdbdbd;line-height:1.4}.cbko em{font-style:normal;font-size:11px;background:var(--red);color:#0A0A0A;padding:2px 8px;border-radius:99px;margin-left:auto}
 .cbko.rec{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
 .obanim.obduo{width:auto;display:flex;justify-content:center}
-.obduo img{height:min(42vh,340px);width:auto;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.obduo img{height:min(42vh,340px);width:auto;display:block}
 .xanim.xst{background:#111}
 .mmav{margin:10px 0 6px}.avhi.s polygon{fill:#FF6A2B;opacity:.55}
 .ml.p{background:#E10600;color:#fff}.ml.s{background:rgba(255,106,43,.22);color:#FFB08A;border:1px solid rgba(255,106,43,.45)}
@@ -4620,7 +4620,7 @@ function cloudInit(){if(!cloudOn())return Promise.resolve(false);if(fbInitP)retu
   fbInitP=(async()=>{FB=await loadSdk();fbApp=FB.initializeApp(FBCFG);
     fbAuth=FB.initializeAuth(fbApp,{persistence:[FB.indexedDBLocalPersistence,FB.browserLocalPersistence],popupRedirectResolver:NATIVE?undefined:FB.browserPopupRedirectResolver});
     try{fbDb=FB.initializeFirestore(fbApp,{localCache:FB.persistentLocalCache()});}catch(e){fbDb=FB.initializeFirestore(fbApp,{});}
-    await new Promise(r=>{let first=true;FB.onAuthStateChanged(fbAuth,u=>{CL.user=u?{uid:u.uid,email:u.email,name:u.displayName,photo:u.photoURL,google:(u.providerData||[]).some(p=>p.providerId==='google.com'),pw:(u.providerData||[]).some(p=>p.providerId==='password')}:null;CL.ready=true;
+    await new Promise(r=>{let first=true;FB.onAuthStateChanged(fbAuth,u=>{CL.user=u?{uid:u.uid,email:u.email,name:u.displayName,photo:u.photoURL,google:(u.providerData||[]).some(p=>p.providerId==='google.com'),pw:(u.providerData||[]).some(p=>p.providerId==='password')}:null;CL.ready=true;try{applyTheme();}catch(e){}
       if(u)afterLogin(u).catch(()=>{CL.switching=false;});else{if(typeof socStop==='function')socStop();if(owner()!=='local'&&!CL.switching)switchSlot('local');}
       if(first){first=false;r();}softRender();});});
     return true;})().catch(e=>{fbInitP=null;throw e;});
@@ -5606,7 +5606,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261205.1629";
+const BUILD_AT="261205.1819";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
@@ -7080,8 +7080,14 @@ const forjaWord=(cls)=>`<svg class="${cls||''}" viewBox="0 -81 249 82" aria-hidd
 const KITS0=[{id:'growup',name:'Grow Up',acc:'#C2EA4F',accL:'#8DBA4E',app:true},
   {id:'loudfit',name:'Loud Fit',acc:'#F6C700',accL:'#B89400',app:true,logo:LOUD_MARK,word:LOUD_WORD,wr:LOUD_WR,grant:()=>String((typeof CL!=='undefined'&&CL.user&&CL.user.email)||'').toLowerCase()===ADMIN_EMAIL},
   {id:'forja',name:'Forja',acc:'#FF1E1E',accL:'#C40500',app:true,grant:()=>{const e=String((typeof CL!=='undefined'&&CL.user&&CL.user.email)||'').toLowerCase();return e===ADMIN_EMAIL||e===OFFICIAL_EMAIL||(typeof isAdmin==='function'&&isAdmin());}}];
-function kitsAll(){const own=(S.prefs.kits||[]).filter(k=>k&&k.id&&k.acc);return KITS0.filter(k=>!k.grant||k.grant()).concat(own);}
-function kitCur(){const id=S.prefs.kit||'growup';return kitsAll().find(k=>k.id===id)||KITS0[0];}
+/* o visual escolhido e a liberação dos visuais do app ficam guardados no aparelho, para valer já na abertura (antes do login terminar) */
+const kitLS=(k,v)=>{try{k=k+':'+(typeof owner==='function'?owner():'local');if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v);}catch(e){return null;}};
+function kitGrants(){try{return JSON.parse(kitLS('gu:kitg')||'[]');}catch(e){return [];}}
+function kitsAll(){const own=(S.prefs.kits||[]).filter(k=>k&&k.id&&k.acc);const g=kitGrants();let add=false;
+  const app=KITS0.filter(k=>{if(!k.grant)return true;if(k.grant()){if(!g.includes(k.id)){g.push(k.id);add=true;}return true;}return g.includes(k.id);});
+  if(add)kitLS('gu:kitg',JSON.stringify(g));return app.concat(own);}
+function kitSet(id){S.prefs.kit=id;kitLS('gu:kit',id);persist('prefs');}
+function kitCur(){const id=kitLS('gu:kit')||S.prefs.kit||'growup';return kitsAll().find(k=>k.id===id)||KITS0[0];}
 /* cores */
 const hx=h=>{h=String(h||'').replace('#','');if(h.length===3)h=h.split('').map(c=>c+c).join('');const n=parseInt(h,16);return isNaN(n)?[194,234,79]:[n>>16&255,n>>8&255,n&255];};
 const toHex=a=>'#'+a.map(v=>Math.max(0,Math.min(255,Math.round(v))).toString(16).padStart(2,'0')).join('');
@@ -7134,7 +7140,7 @@ function kitClean(k,code){const ok=s=>typeof s==='string'&&/^#[0-9a-fA-F]{6}$/.t
 async function kitByCode(code){code=String(code||'').trim().toUpperCase().replace(/[^A-Z0-9]/g,'');if(code.length<4){toast(L('Código inválido','Invalid code','Código inválido'));return;}
   try{await cloudInit();const d=await FB.getDoc(FB.doc(fbDb,'codes',code));const x=d.exists()?d.data():null;if(!x||!x.kit||!x.kit.acc){toast(L('Esse código não tem um visual publicado','This code has no published look','Este código no tiene un aspecto publicado'));return;}
     closeModal();kitAccept(kitClean(x.kit,code));}catch(e){toast(typeof cErr==='function'?cErr(e):L('Não foi possível buscar','Could not fetch','No se pudo buscar'));}}
-function kitAccept(k){S.prefs.kits=[k].concat((S.prefs.kits||[]).filter(x=>x.id!==k.id)).slice(0,12);S.prefs.kit=k.id;persist('prefs');applyTheme();render();kitPreviewSplash();toast(L('Visual ','Look ','Aspecto ')+k.name+L(' ativado',' on',' activado'));}
+function kitAccept(k){S.prefs.kits=[k].concat((S.prefs.kits||[]).filter(x=>x.id!==k.id)).slice(0,12);kitSet(k.id);applyTheme();render();kitPreviewSplash();toast(L('Visual ','Look ','Aspecto ')+k.name+L(' ativado',' on',' activado'));}
 /* editor do profissional: o visual da marca dele */
 function proKitCard(){const me=(typeof PRO!=='undefined'&&PRO.me)||{};const k=ui.pk||(ui.pk=Object.assign({name:'',acc:'#C2EA4F',logo:''},PRO.myKit||{}));if(!PRO.myKitLoaded)proKitLoad();
   return `<div class="card"><div class="hd" style="font-size:19px">${L('Visual da sua marca','Your brand look','El aspecto de tu marca')}</div><div class="sub" style="margin:4px 0 10px">${L('Seus alunos podem usar o app com a sua logo, as suas cores e a sua abertura. Quem é vinculado a você recebe o convite; os outros entram pelo seu código.','Your students can use the app with your logo, colors and intro. Linked students get the invite; others join with your code.','Tus alumnos pueden usar la app con tu logo, colores y apertura.')}</div>
@@ -7147,10 +7153,10 @@ function pkLogo(file){if(!file)return;const r=new FileReader();r.onload=()=>{con
     let u=c.toDataURL('image/png');if(u.length>150000)u=c.toDataURL('image/webp',.85);if(u.length>190000){toast(L('Imagem muito grande','Image too large','Imagen muy grande'));return;}ui.pk.logo=u;render();};im.src=r.result;};r.readAsDataURL(file);}
 document.addEventListener('change',ev=>{const t=ev.target;if(!t)return;if(t.id==='pk-f')pkLogo(t.files&&t.files[0]);if(t.id==='pk-c'&&ui.pk){ui.pk.acc=t.value;render();}if(t.id==='pk-n'&&ui.pk)ui.pk.name=t.value;});
 Object.assign(A,{
- kitset:b=>{S.prefs.kit=b.dataset.v;persist('prefs');applyTheme();render();},
+ kitset:b=>{kitSet(b.dataset.v);applyTheme();render();},
  kitprev:()=>kitPreviewSplash(),
  kitacc:b=>{const k=(ui.kitInv||[]).find(x=>x.id===b.dataset.v);if(k)kitAccept(k);},
- kitrm:b=>{const id=b.dataset.v;modal(L('Remover este visual?','Remove this look?','¿Quitar este aspecto?'),'',[{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Remover','Remove','Quitar'),c:'primary',fn:()=>{S.prefs.kits=(S.prefs.kits||[]).filter(x=>x.id!==id);if(S.prefs.kit===id)S.prefs.kit='growup';persist('prefs');applyTheme();closeModal();render();}}]);},
+ kitrm:b=>{const id=b.dataset.v;modal(L('Remover este visual?','Remove this look?','¿Quitar este aspecto?'),'',[{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Remover','Remove','Quitar'),c:'primary',fn:()=>{S.prefs.kits=(S.prefs.kits||[]).filter(x=>x.id!==id);if(kitCur().id===id)kitSet('growup');persist('prefs');applyTheme();closeModal();render();}}]);},
  kitcode:()=>{modal(L('Código do visual','Look code','Código del aspecto'),`<div class="field"><label>${L('Código do personal ou da academia','Trainer or gym code','Código del entrenador o gimnasio')}</label><input id="kc-c" autocapitalize="characters" maxlength="12"></div>`,[{l:L('Cancelar','Cancel','Cancelar'),fn:closeModal},{l:L('Buscar','Find','Buscar'),c:'primary',fn:()=>kitByCode($('#kc-c').value)}]);},
  pksave:async()=>{if(!logged()||!CL.code){toast(L('Entre na sua conta primeiro','Sign in first','Inicia sesión primero'));return;}const n=(($('#pk-n')||{}).value||'').trim();if(n.length<2){toast(L('Dê um nome à marca','Name your brand','Ponle nombre a tu marca'));return;}
    const k={name:n.slice(0,24),acc:ui.pk.acc,logo:ui.pk.logo||'',by:(PRO.me&&PRO.me.name)||n,v:Date.now()};
