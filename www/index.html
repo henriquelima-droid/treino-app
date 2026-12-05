@@ -758,7 +758,7 @@ body.simmode #app{padding-top:34px}
 .cbko{text-align:left;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:14px;color:#fff;display:flex;flex-direction:column;gap:4px;font:inherit;cursor:pointer}.cbko b{display:flex;align-items:center;gap:8px;font:700 15.5px Archivo,Inter,sans-serif}.cbko b svg{color:var(--red)}.cbko span{font-size:13px;color:#bdbdbd;line-height:1.4}.cbko em{font-style:normal;font-size:11px;background:var(--red);color:#0A0A0A;padding:2px 8px;border-radius:99px;margin-left:auto}
 .cbko.rec{border-color:var(--red);background:color-mix(in srgb,var(--red) 12%,transparent)}
 .obanim.obduo{width:auto;display:flex;justify-content:center}
-.obduo img{height:min(42vh,340px);width:auto;display:block;filter:drop-shadow(0 10px 24px rgba(0,0,0,.6))}
+.obduo img{height:min(42vh,340px);width:auto;display:block}
 .xanim.xst{background:#111}
 .mmav{margin:10px 0 6px}.avhi.s polygon{fill:#FF6A2B;opacity:.55}
 .ml.p{background:#E10600;color:#fff}.ml.s{background:rgba(255,106,43,.22);color:#FFB08A;border:1px solid rgba(255,106,43,.45)}
@@ -5606,7 +5606,7 @@ const ADMIN_EMAIL='guimaraeswin@gmail.com';
 /* desenvolvedor: contas com documento em admins/{uid} (conta oficial do Grow Up);
    o e-mail pessoal antigo só vale enquanto a conta oficial não trancar esse acesso (config/adminLock) */
 const isAdmin=()=>!!(CL.user&&owner()!=='sim'&&(CL.dev||(String(CL.user.email||'').toLowerCase()===ADMIN_EMAIL&&!CL.adminLock)));
-const BUILD_AT="261205.1658";
+const BUILD_AT="261205.1819";
 const appPlat=()=>NATIVE?'android':WEBAPP?(IOS?'ios':'webapp'):'web';
 const appVer=()=>NATIVE?((typeof APPV!=='undefined'&&APPV&&APPV.version)||'?'):'web-'+(BUILD_AT||'dev');
 
