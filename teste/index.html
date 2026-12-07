@@ -2225,7 +2225,7 @@ function finishWorkout(){const a=S.active;const done=a.exercises.reduce((n,e)=>n
      ui.tab='home';ui.filter='day';ui.date=s.date;render();window.scrollTo(0,0);showSummary(s,a.mode==='log'||!!a.editing);}}]);}
 
 /* ---------- timer / audio / wake ---------- */
-let T=null,tickI=null,AC=null,WL=null;
+let T=null,tickI=null,AC=null,WL=null,APP_ON=true;/* APP_ON: estado real do app no Android (com a tela bloqueada a página pode continuar “visível”) */
 function unlockAudio(){try{if(!AC){const C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C();}if(AC&&AC.state==='suspended')AC.resume();}catch(e){}}
 function beep(){if(!S.prefs.sound||!AC)return;try{if(AC.state!=='running')AC.resume();const t0=AC.currentTime;[0,.25,.5].forEach((o,k)=>{const os=AC.createOscillator(),g=AC.createGain();os.type='square';os.frequency.value=k===2?1320:880;g.gain.setValueAtTime(.0001,t0+o);g.gain.exponentialRampToValueAtTime(.25,t0+o+.02);g.gain.exponentialRampToValueAtTime(.0001,t0+o+.18);os.connect(g).connect(AC.destination);os.start(t0+o);os.stop(t0+o+.2);});}catch(e){}}
 function startTimer(sec,label,next){ensureTick();try{unlockAudio();}catch(e){}if(T&&T.cto)clearTimeout(T.cto);T={end:Date.now()+sec*1000,total:sec,label,next,fired:false};const t1=T;Promise.resolve(restPerm()).then(()=>{if(T===t1)restNotifSchedule();});armFg();const tb=$('#timerbar');tb.classList.remove('hidden','done');document.body.classList.add('has-timer');$('#tlb').textContent=label;$('#tls').textContent=next||L('Descanso','Rest');ensureTick();tick();}
@@ -2235,14 +2235,14 @@ function tick(){try{tick0();}catch(e){if(!tick.err){tick.err=1;if(typeof logErr=
 function tick0(){const ck=$('#clock');if(ck&&S.active){const s=Math.floor((Date.now()-S.active.startedAt)/1000);ck.textContent=(s>=3600?Math.floor(s/3600)+':'+pad(Math.floor(s%3600/60)):Math.floor(s/60))+':'+pad(s%60);}
   if(!T)return;const left=Math.max(0,Math.ceil((T.end-Date.now())/1000));$('#tt').textContent=mmss(left);$('#tp').style.width=(100-left/T.total*100)+'%';
   if(left>0&&left<=3&&T.lt!==left&&T.total>=10){T.lt=left;vib('tick');}
-  if(left===0&&!T.fired){T.fired=true;if(Date.now()-T.end<3000){beep();vib('rest');}$('#timerbar').classList.add('done');$('#tlb').textContent=L('Bora! Próxima série','Go! Next set');const t0=T;setTimeout(()=>{if(T===t0)stopTimer();},7000);}}
+  if(left===0&&!T.fired){T.fired=true;if(APP_ON&&Date.now()-T.end<3000){beep();vib('rest');}$('#timerbar').classList.add('done');$('#tlb').textContent=L('Bora! Próxima série','Go! Next set');const t0=T;setTimeout(()=>{if(T===t0&&APP_ON)stopTimer();},7000);}}
 const keepAwake=()=>S.prefs.keepAwake!=null?!!S.prefs.keepAwake:!NATIVE;
 async function wake(on){try{if(on&&!keepAwake())on=false;if(on&&navigator.wakeLock){WL=await navigator.wakeLock.request('screen');}else if(!on&&WL){await WL.release();WL=null;}}catch(e){}}
 /* alarme do descanso: o alarme do sistema fica agendado desde o início do descanso (toca mesmo se o app congelar em segundo plano).
    Com o app aberto na tela e o áudio funcionando, ele é cancelado 0,7 s antes e o próprio app toca e vibra. */
 function armFg(){if(!T)return;clearTimeout(T.cto);const t0=T,ms=T.end-Date.now()-700;if(ms<=0)return;
-  T.cto=setTimeout(()=>{if(T!==t0||T.fired)return;if(document.visibilityState==='visible'&&(!S.prefs.sound||(AC&&AC.state==='running')))restNotifCancel();},ms);}
-function restOnVisible(){unlockAudio();if(!T||T.fired||T.end-Date.now()<900)restNotifCancel();else armFg();}
+  T.cto=setTimeout(()=>{if(T!==t0||T.fired)return;if(APP_ON&&document.visibilityState==='visible'&&(!S.prefs.sound||(AC&&AC.state==='running')))restNotifCancel();},ms);}
+function restOnVisible(){if(!APP_ON)return;unlockAudio();if(T&&T.end<=Date.now()){const t0=T;setTimeout(()=>{if(T===t0)stopTimer();},4000);return;}if(!T||T.fired||T.end-Date.now()<900)restNotifCancel();else armFg();}
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){restOnVisible();if(S.active&&ui.tab==='workout')wake(true);}else restNotifSchedule();});
 
 /* ---------- alarme do descanso com a tela bloqueada (notificação agendada) ---------- */
@@ -2811,7 +2811,7 @@ function nativeInit(){if(!NATIVE)return;const P=CP();hLoad();
     P.App.exitApp&&P.App.exitApp();});}catch(e){}
   try{P.LocalNotifications&&P.LocalNotifications.addListener('localNotificationActionPerformed',a=>{const id=a&&a.notification&&a.notification.id;if(id===100){ui.tab='photos';ui.photoDate=today();render();}else if(id===101){ui.tab='prog';render();openMeasureForm();}else{ui.tab='home';ui.date=today();ui.filter='day';render();}});}catch(e){}
   appVersion().then(()=>{if(ui.tab==='set')render();});autoUpdateCheck();setTimeout(()=>hRefresh(true),400);
-  try{P.App&&P.App.addListener('resume',()=>{restOnVisible();autoUpdateCheck();try{devPing();annLoad();}catch(e){}ui.hcSt=null;hRefresh(false);});P.App&&P.App.addListener('pause',()=>{restNotifSchedule();});}catch(e){}
+  try{P.App&&P.App.addListener('resume',()=>{APP_ON=true;restOnVisible();autoUpdateCheck();try{devPing();annLoad();}catch(e){}ui.hcSt=null;hRefresh(false);});P.App&&P.App.addListener('pause',()=>{APP_ON=false;if(T&&T.cto)clearTimeout(T.cto);restNotifSchedule();});P.App&&P.App.addListener('appStateChange',st=>{const on=!!(st&&st.isActive);if(on===APP_ON)return;APP_ON=on;if(on)restOnVisible();else{if(T&&T.cto)clearTimeout(T.cto);restNotifSchedule();}});}catch(e){}
   if(S.prefs.onboarded)scheduleReminders(false);}
 function statusBarTheme(){const P=CP();if(!P.StatusBar)return;const light=themeRes()==='light';try{P.StatusBar.setStyle({style:light?'LIGHT':'DARK'});P.StatusBar.setBackgroundColor({color:light?'#ECEBE7':'#0A0A0A'});}catch(e){}}
 
