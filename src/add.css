@@ -13,14 +13,14 @@
 .cfb{border-left:4px solid var(--lime)!important;margin-top:8px}.cfb-pro{padding:8px 4px 4px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.cfbtag{vertical-align:middle}
 .tchk.thc{margin-top:10px;padding:10px;border:1px solid var(--lime);border-radius:12px;align-items:flex-start}.tchk.thc span{font-size:13px;line-height:1.4}
 /* kit Kalo */
-#splash.kl{gap:0}
-#splash.kl .kl-medal{position:relative;width:min(94vw,400px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
-#splash.kl .kl-medal img{width:76%;height:76%;border-radius:50%;animation:kPop .6s cubic-bezier(.2,1.4,.4,1) both}
-#splash.kl .kl-ring,#splash.kl .kl-laurel{position:absolute;inset:0;width:100%;height:100%}
-#splash.kl .kl-ring{transform:rotate(-90deg)}
-#splash.kl .kl-ring circle{fill:none;stroke:#D2A84A;stroke-width:2.5;stroke-dasharray:780;stroke-dashoffset:780;animation:klDraw .9s .25s ease-out forwards}
+#splash.kl{gap:14px}
+#splash.kl .kl-medal{position:relative;width:min(80vw,330px);aspect-ratio:1;display:flex;align-items:center;justify-content:center}
+#splash.kl .kl-medal img{width:93%;height:93%;border-radius:50%;animation:kPop .6s cubic-bezier(.2,1.4,.4,1) both}
+#splash.kl .kl-ring{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+#splash.kl .kl-ring circle{fill:none;stroke:#D2A84A;stroke-width:2.5;stroke-dasharray:920;stroke-dashoffset:920;animation:klDraw .9s .25s ease-out forwards}
 @keyframes klDraw{to{stroke-dashoffset:0}}
-#splash.kl .kl-laurel .st{fill:none;stroke:#B8903A;stroke-width:1.6;stroke-linecap:round;opacity:0;animation:klFade .5s .3s forwards}
+#splash.kl .kl-laurel{width:min(80vw,330px);height:auto}
+#splash.kl .kl-laurel .st{fill:none;stroke:#B8903A;stroke-width:1.6;stroke-linecap:round;opacity:0;animation:klFade .4s .65s forwards}
 #splash.kl .kl-laurel .lv path{fill:#D2A84A;opacity:0;animation:klLeaf .35s ease-out forwards}
 @keyframes klFade{to{opacity:1}}
 @keyframes klLeaf{from{opacity:0}to{opacity:1}}
