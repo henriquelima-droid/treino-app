@@ -12,3 +12,17 @@
 .proal-r{display:flex;width:100%;justify-content:space-between;gap:10px;padding:7px 0;background:none;border:0;border-bottom:1px solid var(--line,rgba(127,127,127,.15));color:var(--tx);font:inherit;text-align:left;cursor:pointer}.proal-r span{color:var(--mut);font-size:13px;text-align:right}
 .cfb{border-left:4px solid var(--lime)!important;margin-top:8px}.cfb-pro{padding:8px 4px 4px;display:flex;flex-direction:column;gap:6px;align-items:flex-start}.cfbtag{vertical-align:middle}
 .tchk.thc{margin-top:10px;padding:10px;border:1px solid var(--lime);border-radius:12px;align-items:flex-start}.tchk.thc span{font-size:13px;line-height:1.4}
+/* kit Kalo */
+#splash.kl{gap:16px}
+#splash.kl .kl-medal{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
+#splash.kl .kl-medal img{width:128px;height:128px;border-radius:50%;animation:kPop .6s cubic-bezier(.2,1.4,.4,1) both}
+#splash.kl .kl-ring{position:absolute;inset:0;width:150px;height:150px;transform:rotate(-90deg)}
+#splash.kl .kl-ring circle{fill:none;stroke:#D2A84A;stroke-width:2.5;stroke-dasharray:478;stroke-dashoffset:478;animation:klDraw .9s .3s ease-out forwards}
+@keyframes klDraw{to{stroke-dashoffset:0}}
+#splash.kl .kl-wm{display:block;height:42px;background:#F4F1E8;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;opacity:0;animation:spBrand .5s .8s forwards}
+#splash.kl .kl-key{width:200px;height:16px;clip-path:inset(0 100% 0 0);-webkit-clip-path:inset(0 100% 0 0);animation:klWipe .8s 1s ease-out forwards}
+#splash.kl .kl-key svg{width:200px;height:16px;display:block}
+#splash.kl .kl-key path{fill:none;stroke:#D2A84A;stroke-width:1.6;stroke-linecap:square}
+@keyframes klWipe{to{clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}}
+#splash.kl .kl-gr{font:600 12px/1 Georgia,'Times New Roman',serif;letter-spacing:.5em;margin-left:.5em;color:#D2A84A;opacity:0;animation:spBrand .5s 1.2s forwards}
+.kbrand .kb-img[src^="data:image/webp"]{border-radius:50%}
