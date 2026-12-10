@@ -232,5 +232,4 @@ if(/[?&]gutest=1/.test(location.search))window.__T={S,ui,A,suggestion,alerts,dAd
 
 /* ---------- Kit Kalo: abertura grega (medalhão, anel de ouro, KALO e faixa grega) ---------- */
 function kaloSplash(k){return `<div class="kl-medal"><svg class="kl-ring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="76"/></svg><img src="${k.logo}" alt=""></div>`
-  +`<span class="kl-wm" style="-webkit-mask-image:url(${k.word});mask-image:url(${k.word});width:${Math.round(42*k.wr)}px"></span>`
-  +`<div class="kl-key"><svg viewBox="-2 0 200 16" aria-hidden="true"><path d="${KALO_KEY}"/></svg></div><div class="kl-gr">ΚΑΛΟΣ</div>`;}
+  +`<div class="kl-key"><svg viewBox="-2 0 200 16" aria-hidden="true"><path d="${KALO_KEY}"/></svg></div>`;}

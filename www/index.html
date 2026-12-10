@@ -1713,13 +1713,13 @@ function(t){t.__bidiEngine__=t.prototype.__bidiEngine__=function(t){var n,r,i,a,
 .tchk.thc{margin-top:10px;padding:10px;border:1px solid var(--lime);border-radius:12px;align-items:flex-start}.tchk.thc span{font-size:13px;line-height:1.4}
 /* kit Kalo */
 #splash.kl{gap:16px}
-#splash.kl .kl-medal{position:relative;width:150px;height:150px;display:flex;align-items:center;justify-content:center}
-#splash.kl .kl-medal img{width:128px;height:128px;border-radius:50%;animation:kPop .6s cubic-bezier(.2,1.4,.4,1) both}
-#splash.kl .kl-ring{position:absolute;inset:0;width:150px;height:150px;transform:rotate(-90deg)}
+#splash.kl .kl-medal{position:relative;width:180px;height:180px;display:flex;align-items:center;justify-content:center}
+#splash.kl .kl-medal img{width:154px;height:154px;border-radius:50%;animation:kPop .6s cubic-bezier(.2,1.4,.4,1) both}
+#splash.kl .kl-ring{position:absolute;inset:0;width:180px;height:180px;transform:rotate(-90deg)}
 #splash.kl .kl-ring circle{fill:none;stroke:#D2A84A;stroke-width:2.5;stroke-dasharray:478;stroke-dashoffset:478;animation:klDraw .9s .3s ease-out forwards}
 @keyframes klDraw{to{stroke-dashoffset:0}}
 #splash.kl .kl-wm{display:block;height:42px;background:#F4F1E8;-webkit-mask-size:contain;mask-size:contain;-webkit-mask-repeat:no-repeat;mask-repeat:no-repeat;-webkit-mask-position:center;mask-position:center;opacity:0;animation:spBrand .5s .8s forwards}
-#splash.kl .kl-key{width:200px;height:16px;clip-path:inset(0 100% 0 0);-webkit-clip-path:inset(0 100% 0 0);animation:klWipe .8s 1s ease-out forwards}
+#splash.kl .kl-key{width:200px;height:16px;clip-path:inset(0 100% 0 0);-webkit-clip-path:inset(0 100% 0 0);animation:klWipe .8s .8s ease-out forwards}
 #splash.kl .kl-key svg{width:200px;height:16px;display:block}
 #splash.kl .kl-key path{fill:none;stroke:#D2A84A;stroke-width:1.6;stroke-linecap:square}
 @keyframes klWipe{to{clip-path:inset(0 0 0 0);-webkit-clip-path:inset(0 0 0 0)}}
@@ -7505,8 +7505,7 @@ if(/[?&]gutest=1/.test(location.search))window.__T={S,ui,A,suggestion,alerts,dAd
 
 /* ---------- Kit Kalo: abertura grega (medalhão, anel de ouro, KALO e faixa grega) ---------- */
 function kaloSplash(k){return `<div class="kl-medal"><svg class="kl-ring" viewBox="0 0 160 160" aria-hidden="true"><circle cx="80" cy="80" r="76"/></svg><img src="${k.logo}" alt=""></div>`
-  +`<span class="kl-wm" style="-webkit-mask-image:url(${k.word});mask-image:url(${k.word});width:${Math.round(42*k.wr)}px"></span>`
-  +`<div class="kl-key"><svg viewBox="-2 0 200 16" aria-hidden="true"><path d="${KALO_KEY}"/></svg></div><div class="kl-gr">ΚΑΛΟΣ</div>`;}
+  +`<div class="kl-key"><svg viewBox="-2 0 200 16" aria-hidden="true"><path d="${KALO_KEY}"/></svg></div>`;}
 
 })();
 
